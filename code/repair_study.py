@@ -406,7 +406,7 @@ def real_tests(oc):
     return {k: v for k, v in oc.items() if ".py::" in k or re.fullmatch(r"\S+\.py", k)}
 
 
-def run_one(arm, aid, files):
+def run_one(arm, aid, files, keep=None):
     base = Path(tempfile.gettempdir()) / f"icais_ext_{os.getpid()}" / arm / aid.replace("/", "__")
     ex.shutil.rmtree(base, ignore_errors=True)
     for n, c in files.items():
@@ -418,6 +418,8 @@ def run_one(arm, aid, files):
     for rel in ("creditcard.csv", "data/creditcard.csv", "data/raw/creditcard.csv"):
         q = base / rel; q.parent.mkdir(parents=True, exist_ok=True); ex.shutil.copy(ex.DATA, q)
     r = ex.run_pytest(base, 600)
+    if keep is not None:
+        keep["out"] = r.get("tail_full") or r.get("tail", "")
     ex.shutil.rmtree(base, ignore_errors=True)
     oc = real_tests(r["outcomes"])
     ok = sum(v == "PASSED" for v in oc.values())

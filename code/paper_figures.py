@@ -26,15 +26,16 @@ fig.tight_layout(); fig.savefig(P / "fig_criteria.pdf"); fig.savefig(P / "fig_cr
 fig, ax = plt.subplots(figsize=(6.3, 2.3))
 for i, a in enumerate(reversed(ORDER)):
     s = S[a]; ok = s["clean"] - s["clean_not_working"]; left = 0
-    for v, col, tc in ((ok, "#12406f", "white"), (s["clean_not_working"], "#e8943a", "#222"), (149 - s["clean"], "#dcdcdc", "#222")):
+    for v, col, tc in ((ok, "#12406f", "white"), (s["clean_altered"], "#a9cbea", "#222"),
+                       (s["clean_not_working"] - s["clean_altered"], "#e8943a", "#222"), (149 - s["clean"], "#dcdcdc", "#222")):
         ax.barh(i, v, .62, left=left, color=col, edgecolor="white", linewidth=1.5)
         if v:
             ax.text(left + v / 2, i, v, ha="center", va="center", fontsize=8.5, color=tc)
         left += v
 ax.set_yticks(range(5), [LAB[a].replace("\n", ", ") for a in reversed(ORDER)]); ax.tick_params(axis="y", length=0)
 ax.set_xlim(0, 149); ax.set_xlabel("Artifacts (149)")
-h = [plt.Rectangle((0, 0), 1, 1, color=c) for c in ("#12406f", "#e8943a", "#dcdcdc")]
-fig.legend(h, ["Clean and working", "Clean but not working", "Still flagged"], frameon=False, ncol=3, loc="upper center", fontsize=8.5)
+h = [plt.Rectangle((0, 0), 1, 1, color=c) for c in ("#12406f", "#a9cbea", "#e8943a", "#dcdcdc")]
+fig.legend(h, ["Clean and working", "Clean, passes only with altered tests", "Clean, fails", "Still flagged"], frameon=False, ncol=4, loc="upper center", fontsize=8.5)
 fig.tight_layout(rect=(0, 0, 1, .92)); fig.savefig(P / "fig_clean.pdf"); fig.savefig(P / "fig_clean.png", dpi=150)
 
 # ---------------------------------------------------------------- tables
@@ -65,3 +66,14 @@ for (a, b), x in q["fair"].items():
     T += f"{n3[a]} vs {n3[b]} & {x['a_only']}/{x['b_only']} & ${x['diff_points']:+.1f}$ (${x['ci'][0]:.1f}$ to ${x['ci'][1]:.1f}$) & {pv(x['holm'])}"
     T += "".join(f" & {q[k][a, b]['a_only']}/{q[k][a, b]['b_only']} & {pv(q[k][a, b]['holm'])}" for k in ("own", "orig")) + "\\\\\n"
 (P / "tab_pairs.tex").write_text(T, encoding="utf-8")
+
+# successes by defect class (content-preserving criterion); an artifact counts in every class that it carries
+C3 = (("RVH", "RVH: missing seed"), ("X1", "X1: project module that does not exist"), ("X2", "X2: package outside the environment"))
+T = "".join(f"{lab} & {N['by_class'][c]['possible']} & " + " & ".join(str(N["by_class"][c][a]) for a in ORDER) + "\\\\\n" for c, lab in C3)
+(P / "tab_class.tex").write_text(T, encoding="utf-8")
+
+# causes of the failures that remain in clean artifacts
+F = N["failures"]; A3 = ("R2x", "R1G", "R1H")
+T = "".join(f"{k} & " + " & ".join(f"{F[a]['tests'].get(k, 0)} & {F[a]['artifacts'].get(k, 0)}" for a in A3) + "\\\\\n" for k in F["order"])
+T += "\\midrule\nAll & " + " & ".join(f"{F[a]['n_tests']} & {F[a]['n_artifacts']}" for a in A3) + "\\\\\n"
+(P / "tab_failures.tex").write_text(T, encoding="utf-8")

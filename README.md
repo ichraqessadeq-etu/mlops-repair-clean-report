@@ -27,6 +27,7 @@ code/repair_study.py       corpus, detectors, rules, model repairs, execution, r
 code/icais_rules.py        rules of the conference paper (R2)
 code/source_edit.py        seed insertion that keeps the source text
 code/original_tests.py     runs the original tests on the repaired code
+code/failure_messages.py   runs again the clean artifacts that still fail and keeps their error messages
 code/compare_models.py     three success criteria and paired comparisons
 code/paper_numbers.py      every number of the article -> paper/numbers.json
 code/paper_figures.py      figures and table rows of the article
@@ -37,6 +38,7 @@ code/data/corpus.json      the 380 artifacts as named files, with their defects
 code/data/repairs/         one file per strategy and artifact: repaired files, remaining defects, tokens, cost, model answers
 code/data/execution/       pytest results before repair (`before`) and after each strategy
 code/data/original_tests/  pytest results with the original tests put back
+code/data/failure_messages.json   error messages of these artifacts
 paper/                     numbers, figures and table rows
 manual_check/              sheet key and answers of the manual check (`oui` yes, `non` no, `doute` undecided)
 ```
@@ -61,6 +63,7 @@ credit-card data (not redistributed; `prepare_fraud.py` of the generation study 
 ```
 python repair_study.py --execute
 python original_tests.py
+python failure_messages.py      # always runs its 224 artifacts again
 ```
 
 **The artifacts are code written by language models. Run them in an isolated environment.**
@@ -81,6 +84,8 @@ python repair_study.py --llm haiku --strategy R1 --budget-usd 1.8
   `repair_study.py` removes these lines, and all published counts use the filtered outcomes.
 - **Seeds of R2.** The published rules import NumPy under an alias that the detector does not follow. `paper_numbers.py` rewrites
   the alias before counting; `repair_study.py --report` gives the raw count.
+- **Relative imports.** The X1 detector reads absolute imports only. `paper_numbers.py` counts the relative imports of missing modules
+  separately (`missing_relative`).
 - **Repeated repairs.** The files of five artifacts were first extracted incorrectly. They were corrected and their repairs repeated;
   only the corrected versions are given.
 - **Paths.** The user name of the machine was replaced by `user` in the pytest messages. Nothing else was edited.

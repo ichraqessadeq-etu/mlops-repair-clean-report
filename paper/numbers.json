@@ -88,6 +88,7 @@
    "preserved": 149,
    "self_tested": 0,
    "self_tested_own": 0,
+   "clean_altered": 0,
    "clean_not_working": 20,
    "dirty_success": 0,
    "fair_by_class": {
@@ -171,6 +172,7 @@
    "preserved": 149,
    "self_tested": 0,
    "self_tested_own": 0,
+   "clean_altered": 0,
    "clean_not_working": 68,
    "dirty_success": 1,
    "fair_by_class": {
@@ -254,6 +256,7 @@
    "preserved": 5,
    "self_tested": 0,
    "self_tested_own": 0,
+   "clean_altered": 61,
    "clean_not_working": 72,
    "dirty_success": 4,
    "fair_by_class": {
@@ -339,6 +342,7 @@
    "preserved": 107,
    "self_tested": 20,
    "self_tested_own": 9,
+   "clean_altered": 15,
    "clean_not_working": 92,
    "dirty_success": 1,
    "fair_by_class": {
@@ -403,6 +407,7 @@
    "preserved": 131,
    "self_tested": 2,
    "self_tested_own": 1,
+   "clean_altered": 5,
    "clean_not_working": 84,
    "dirty_success": 2,
    "fair_by_class": {
@@ -717,6 +722,149 @@
     "timeout": 2
    },
    "usd": 0.341
+  }
+ },
+ "by_class": {
+  "RVH": {
+   "possible": 56,
+   "R2": 0,
+   "R2x": 7,
+   "R0": 4,
+   "R1G": 6,
+   "R1H": 9
+  },
+  "X1": {
+   "possible": 111,
+   "R2": 0,
+   "R2x": 28,
+   "R0": 22,
+   "R1G": 29,
+   "R1H": 46
+  },
+  "X2": {
+   "possible": 10,
+   "R2": 0,
+   "R2x": 1,
+   "R0": 2,
+   "R1G": 1,
+   "R1H": 3
+  }
+ },
+ "missing_relative": {
+  "R2": {
+   "artifacts": 2,
+   "imports": 7,
+   "in_clean": 0,
+   "that_work": 0
+  },
+  "R2x": {
+   "artifacts": 2,
+   "imports": 7,
+   "in_clean": 0,
+   "that_work": 0
+  },
+  "R0": {
+   "artifacts": 0,
+   "imports": 0,
+   "in_clean": 0,
+   "that_work": 0
+  },
+  "R1G": {
+   "artifacts": 8,
+   "imports": 29,
+   "in_clean": 8,
+   "that_work": 0
+  },
+  "R1H": {
+   "artifacts": 0,
+   "imports": 0,
+   "in_clean": 0,
+   "that_work": 0
+  },
+  "before": {
+   "artifacts": 2,
+   "imports": 7,
+   "in_clean": 0,
+   "that_work": 0
+  }
+ },
+ "failures": {
+  "order": [
+   "Missing file",
+   "Failed check",
+   "Undefined name or module",
+   "Wrong type or attribute",
+   "Invalid data or value",
+   "Test fixture error",
+   "Other"
+  ],
+  "reruns": 224,
+  "rerun_same_category": 223,
+  "R2x": {
+   "n_artifacts": 66,
+   "n_tests": 145,
+   "tests": {
+    "Missing file": 50,
+    "Failed check": 30,
+    "Invalid data or value": 21,
+    "Test fixture error": 10,
+    "Undefined name or module": 16,
+    "Other": 6,
+    "Wrong type or attribute": 12
+   },
+   "artifacts": {
+    "Missing file": 27,
+    "Failed check": 23,
+    "Invalid data or value": 9,
+    "Test fixture error": 6,
+    "Undefined name or module": 13,
+    "Other": 4,
+    "Wrong type or attribute": 6
+   }
+  },
+  "R1G": {
+   "n_artifacts": 76,
+   "n_tests": 151,
+   "tests": {
+    "Missing file": 46,
+    "Failed check": 32,
+    "Invalid data or value": 21,
+    "Undefined name or module": 30,
+    "Test fixture error": 5,
+    "Wrong type or attribute": 12,
+    "Other": 5
+   },
+   "artifacts": {
+    "Missing file": 27,
+    "Failed check": 25,
+    "Invalid data or value": 9,
+    "Undefined name or module": 21,
+    "Test fixture error": 5,
+    "Wrong type or attribute": 6,
+    "Other": 3
+   }
+  },
+  "R1H": {
+   "n_artifacts": 78,
+   "n_tests": 155,
+   "tests": {
+    "Missing file": 55,
+    "Failed check": 34,
+    "Other": 7,
+    "Invalid data or value": 27,
+    "Test fixture error": 10,
+    "Undefined name or module": 9,
+    "Wrong type or attribute": 13
+   },
+   "artifacts": {
+    "Missing file": 33,
+    "Failed check": 27,
+    "Other": 5,
+    "Invalid data or value": 10,
+    "Test fixture error": 6,
+    "Undefined name or module": 7,
+    "Wrong type or attribute": 7
+   }
   }
  }
 }
