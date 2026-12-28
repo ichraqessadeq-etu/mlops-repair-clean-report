@@ -1,0 +1,15 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_12",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 4,
+ "seconds": 4.2,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_load_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_train_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_evaluate_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_save_model": "FAILED"
+ },
+ "tail": "---------------------------- Captured stdout call -----------------------------\nModel trained successfully.\n_____________________________ test_evaluate_model _____________________________\n---------------------------- Captured stdout call -----------------------------\nModel evaluated successfully.\n=========================== short test summary info ===========================\nPASSED test_fraud_detection_pipeline.py::test_load_data\nPASSED test_fraud_detection_pipeline.py::test_preprocess_data\nPASSED test_fraud_detection_pipeline.py::test_train_model\nPASSED test_fraud_detection_pipeline.py::test_evaluate_model\nFAILED test_fraud_detection_pipeline.py::test_save_model - NameError: name 'o...\n1 failed, 4 passed in 3.18s"
+}

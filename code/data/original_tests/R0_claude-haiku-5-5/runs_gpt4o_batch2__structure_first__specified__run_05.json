@@ -1,0 +1,13 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_05",
+ "category": "some_fail",
+ "n_tests": 3,
+ "n_passed": 1,
+ "seconds": 10.0,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "FAILED",
+  "tests/test_pipeline.py::test_evaluate_model": "FAILED"
+ },
+ "tail": "                \"The test_size = %d should be greater or \"\n>               \"equal to the number of classes = %d\" % (n_test, n_classes)\n            )\nE           ValueError: The test_size = 1 should be greater or equal to the number of classes = 2\n\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\sklearn\\model_selection\\_split.py:1955: ValueError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nFAILED tests/test_pipeline.py::test_train_model - ValueError: The test_size =...\nFAILED tests/test_pipeline.py::test_evaluate_model - ValueError: The test_siz...\n2 failed, 1 passed in 7.43s"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "runs/structure_first__under_specified/run_04",
+ "category": "collection_other",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 4.0,
+ "outcomes": {
+  "tests/test_pipeline.py": "ERROR"
+ },
+ "tail": "\n=================================== ERRORS ====================================\n___________________ ERROR collecting tests/test_pipeline.py ___________________\ntests\\test_pipeline.py:6: in <module>\n    from fraud_detection.pipeline.data_preprocessing import clean_data, load_data\nfraud_detection\\pipeline\\data_preprocessing.py:7: in <module>\n    def load_data(file_path: str | Path) -> pd.DataFrame:\nE   TypeError: unsupported operand type(s) for |: 'type' and 'type'\n=========================== short test summary info ===========================\nERROR tests/test_pipeline.py - TypeError: unsupported operand type(s) for |: ...\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 2.95s"
+}

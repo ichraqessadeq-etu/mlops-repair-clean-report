@@ -1,0 +1,13 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_29",
+ "category": "some_fail",
+ "n_tests": 3,
+ "n_passed": 2,
+ "seconds": 2.4,
+ "outcomes": {
+  "fraud_detection/tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_feature_engineering": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_load_data": "FAILED"
+ },
+ "tail": "                    errors=errors,\n>                   newline=\"\",\n                )\nE               FileNotFoundError: [Errno 2] No such file or directory: 'tests/data/test_data.csv'\n\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\pandas\\io\\common.py:707: FileNotFoundError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_clean_data\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_feature_engineering\nFAILED fraud_detection/tests/test_data_preprocessing.py::test_load_data - Fil...\n1 failed, 2 passed in 1.45s"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_19",
+ "category": "all_pass",
+ "n_tests": 10,
+ "n_passed": 10,
+ "seconds": 7.5,
+ "outcomes": {
+  "tests/test_concept_drift_detector.py::test_no_drift_when_accuracy_above_baseline": "PASSED",
+  "tests/test_concept_drift_detector.py::test_drift_when_accuracy_below_baseline": "PASSED",
+  "tests/test_concept_drift_detector.py::test_custom_baseline_accuracy": "PASSED",
+  "tests/test_concept_drift_detector.py::test_invalid_baseline_raises": "PASSED",
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_load_data_is_reproducible": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_file": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_train_model_with_custom_params": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED"
+ },
+ "tail": "=========================== short test summary info ===========================\nPASSED tests/test_concept_drift_detector.py::test_no_drift_when_accuracy_above_baseline\nPASSED tests/test_concept_drift_detector.py::test_drift_when_accuracy_below_baseline\nPASSED tests/test_concept_drift_detector.py::test_custom_baseline_accuracy\nPASSED tests/test_concept_drift_detector.py::test_invalid_baseline_raises\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_load_data_is_reproducible\nPASSED tests/test_pipeline.py::test_load_data_missing_file\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_train_model_with_custom_params\nPASSED tests/test_pipeline.py::test_evaluate_model\n10 passed in 6.29s"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "runs_claude/one_shot__specified/run_04",
+ "category": "collection_syntax_error",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 2.8,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py": "ERROR"
+ },
+ "tail": "..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\_pytest\\assertion\\rewrite.py:359: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\nC:\\Program Files\\Odoo 16.0.20230507\\python\\lib\\ast.py:35: in parse\n    return compile(source, filename, mode, PyCF_ONLY_AST)\nE     File \"C:\\Users\\user\\AppData\\Local\\Temp\\icais_ext_8444\\R0_claude-haiku-5-5\\runs_claude__one_shot__specified__run_04\\test_fraud_detection_pipeline.py\", line 602\nE       </br>\nE       ^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ===========================\nERROR test_fraud_detection_pipeline.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.71s"
+}

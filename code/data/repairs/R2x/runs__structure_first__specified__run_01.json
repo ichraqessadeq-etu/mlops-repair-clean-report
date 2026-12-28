@@ -1,0 +1,24 @@
+{
+ "id": "runs/structure_first__specified/run_01",
+ "arm": "R2x",
+ "files": {
+  "src/pipeline.py": "# src/pipeline.py\n\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import classification_report, accuracy_score\nimport mlflow\nfrom utils import handle_imbalanced_data, save_model\n\ndef load_data(file_path: str):\n    \"\"\"Load and preprocess the dataset.\"\"\"\n    # Load the data\n    data = pd.read_csv(file_path)\n    # Basic preprocessing and feature selection\n    # Assuming 'label' is the target column\n    X = data.drop(columns=['label'])\n    y = data['label']\n    return X, y\n\ndef check_concept_drift():\n    \"\"\"Check for concept drift in the dataset.\"\"\"\n    # Placeholder for concept drift detection logic\n    # This could involve checking statistical properties over time\n    print(\"Checking for concept drift...\")\n    # Example: return True if concept drift detected, otherwise False\n    return False\n\ndef train_model(X_train, y_train):\n    \"\"\"Train the RandomForestClassifier model.\"\"\"\n    # Handle imbalanced data if necessary\n    X_train_balanced, y_train_balanced = handle_imbalanced_data(X_train, y_train)\n    \n    # Initialize and train the model\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train_balanced, y_train_balanced)\n    return model\n\ndef evaluate_model(model, X_test, y_test):\n    \"\"\"Evaluate the model and return metrics.\"\"\"\n    predictions = model.predict(X_test)\n    accuracy = accuracy_score(y_test, predictions)\n    report = classification_report(y_test, predictions)\n    print(\"Model Accuracy:\", accuracy)\n    print(\"Classification Report:\\n\", report)\n    return {\"accuracy\": accuracy, \"report\": report}\n\ndef log_to_mlflow(model, metrics):\n    \"\"\"Log the model and metrics to MLflow.\"\"\"\n    mlflow.log_metric(\"accuracy\", metrics[\"accuracy\"])\n    # Log the classification report as a text artifact\n    mlflow.log_text(metrics[\"report\"], \"classification_report.txt\")\n    mlflow.sklearn.log_model(model, \"random_forest_model\")\n\ndef main():\n    \"\"\"Execute the full pipeline.\"\"\"\n    # Load and preprocess data\n    X, y = load_data('data/fraud_data.csv')\n    \n    # Check for concept drift\n    if check_concept_drift():\n        print(\"Concept drift detected. Consider retraining the model.\")\n    \n    # Split the data\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    \n    # Train the model\n    model = train_model(X_train, y_train)\n    \n    # Evaluate the model\n    metrics = evaluate_model(model, X_test, y_test)\n    \n    # Log the model and metrics to MLflow\n    log_to_mlflow(model, metrics)\n    \n    # Save the trained model to a file\n    save_model(model, 'models/random_forest_model.pkl')\n\nif __name__ == \"__main__\":\n    main()\n",
+  "tests/test_pipeline.py": "# tests/test_pipeline.py\n\nimport pytest\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom src.pipeline import load_data, train_model, evaluate_model, check_concept_drift\n\n@pytest.fixture\ndef sample_data():\n    \"\"\"Fixture to provide a sample dataframe.\"\"\"\n    data = {\n        'feature1': [0.1, 0.2, 0.3, 0.4],\n        'feature2': [1, 2, 3, 4],\n        'label': [0, 1, 0, 1]\n    }\n    return pd.DataFrame(data)\n\ndef test_load_data(sample_data):\n    \"\"\"Test the data loading and preprocessing function.\"\"\"\n    sample_data.to_csv('test_data.csv', index=False)\n    X, y = load_data('test_data.csv')\n    assert X.shape[0] == 4\n    assert y.shape[0] == 4\n    assert 'label' not in X.columns\n\ndef test_check_concept_drift():\n    \"\"\"Test the concept drift detection function.\"\"\"\n    drifted = check_concept_drift()\n    assert drifted == False\n\ndef test_train_model(sample_data):\n    \"\"\"Test the model training function.\"\"\"\n    X = sample_data.drop(columns=['label'])\n    y = sample_data['label']\n    model = train_model(X, y)\n    assert isinstance(model, RandomForestClassifier)\n    assert model.n_estimators == 100\n\ndef test_evaluate_model(sample_data):\n    \"\"\"Test the model evaluation function.\"\"\"\n    X = sample_data.drop(columns=['label'])\n    y = sample_data['label']\n    model = train_model(X, y)\n    metrics = evaluate_model(model, X, y)\n    assert 'accuracy' in metrics\n    assert 'report' in metrics\n    assert isinstance(metrics['accuracy'], float)\n    assert isinstance(metrics['report'], str)\n"
+ },
+ "findings": [
+  {
+   "file": "src/pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "utils",
+   "line": 8
+  }
+ ],
+ "stats": {
+  "statements": 83,
+  "functions": 7,
+  "tests": 4,
+  "asserts": 10
+ },
+ "changed": false
+}

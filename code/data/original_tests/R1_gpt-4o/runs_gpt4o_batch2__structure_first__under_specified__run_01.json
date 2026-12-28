@@ -1,0 +1,17 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_01",
+ "category": "all_pass",
+ "n_tests": 7,
+ "n_passed": 7,
+ "seconds": 7.0,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_clean_data": "PASSED",
+  "tests/test_pipeline.py::test_feature_engineering": "PASSED",
+  "tests/test_pipeline.py::test_split_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_save_and_load_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED"
+ },
+ "tail": "\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_clean_data\nPASSED tests/test_pipeline.py::test_feature_engineering\nPASSED tests/test_pipeline.py::test_split_data\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_save_and_load_model\nPASSED tests/test_pipeline.py::test_evaluate_model\n7 passed, 1 warning in 5.24s"
+}

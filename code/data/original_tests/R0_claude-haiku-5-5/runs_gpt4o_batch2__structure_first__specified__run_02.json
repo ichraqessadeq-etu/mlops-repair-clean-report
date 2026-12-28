@@ -1,0 +1,15 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_02",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 4,
+ "seconds": 11.4,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift": "FAILED"
+ },
+ "tail": ">       return object.__getattribute__(self, name)\nE       AttributeError: 'Series' object has no attribute 'columns'\n\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\pandas\\core\\generic.py:5487: AttributeError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_preprocess_data\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nFAILED tests/test_pipeline.py::test_detect_concept_drift - AttributeError: 'S...\n1 failed, 4 passed in 8.89s"
+}

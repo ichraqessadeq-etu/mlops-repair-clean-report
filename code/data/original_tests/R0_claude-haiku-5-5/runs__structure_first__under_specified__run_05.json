@@ -1,0 +1,17 @@
+{
+ "id": "runs/structure_first__under_specified/run_05",
+ "category": "all_pass",
+ "n_tests": 7,
+ "n_passed": 7,
+ "seconds": 9.6,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_clean_data": "PASSED",
+  "tests/test_pipeline.py::test_feature_engineering": "PASSED",
+  "tests/test_pipeline.py::test_split_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_generate_report": "PASSED"
+ },
+ "tail": ".......                                                                  [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_clean_data\nPASSED tests/test_pipeline.py::test_feature_engineering\nPASSED tests/test_pipeline.py::test_split_data\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_generate_report\n7 passed in 7.37s"
+}

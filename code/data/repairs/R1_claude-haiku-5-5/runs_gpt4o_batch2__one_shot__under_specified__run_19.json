@@ -1,0 +1,31 @@
+{
+ "id": "runs_gpt4o_batch2/one_shot__under_specified/run_19",
+ "arm": "R1_claude-haiku-5-5",
+ "files": {
+  "fraud_detection_pipeline.py": "\nimport joblib\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\nimport pandas as pd\n\nclass FraudDetectionPipeline:\n    def __init__(self, model=None):\n        self.model = model if model else RandomForestClassifier(random_state=42)\n\n    def load_data(self, file_path):\n        data = pd.read_csv(file_path)\n        X = data.drop('label', axis=1)\n        y = data['label']\n        return train_test_split(X, y, test_size=0.2, random_state=42)\n\n    def train(self, X_train, y_train):\n        self.model.fit(X_train, y_train)\n\n    def evaluate(self, X_test, y_test):\n        y_pred = self.model.predict(X_test)\n        return accuracy_score(y_test, y_pred)\n\n    def save_model(self, file_path):\n        joblib.dump(self.model, file_path)\n\n    def load_model(self, file_path):\n        self.model = joblib.load(file_path)\n\n    def predict(self, X):\n        return self.model.predict(X)\n\nif __name__ == \"__main__\":\n    pipeline = FraudDetectionPipeline()\n    \n    X_train, X_test, y_train, y_test = pipeline.load_data('fraud_data.csv')\n    pipeline.train(X_train, y_train)\n    \n    accuracy = pipeline.evaluate(X_test, y_test)\n    print(f'Model accuracy: {accuracy}')\n    \n    pipeline.save_model('fraud_detection_model.pkl')\n",
+  "test_fraud_detection_pipeline.py": "# test_fraud_detection_pipeline.py\n\nimport pytest\nfrom fraud_detection_pipeline import FraudDetectionPipeline\nfrom sklearn.datasets import make_classification\n\n@pytest.fixture\ndef data():\n    X, y = make_classification(n_samples=1000, n_features=20, random_state=42)\n    return X, y\n\ndef test_train_and_evaluate(data):\n    X, y = data\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    \n    pipeline = FraudDetectionPipeline()\n    pipeline.train(X_train, y_train)\n    \n    accuracy = pipeline.evaluate(X_test, y_test)\n    assert accuracy > 0.7  # Example threshold for test pass\n\ndef test_save_and_load_model(data, tmp_path):\n    X, y = data\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    \n    pipeline = FraudDetectionPipeline()\n    pipeline.train(X_train, y_train)\n    \n    model_path = tmp_path / \"test_model.pkl\"\n    pipeline.save_model(model_path)\n    \n    new_pipeline = FraudDetectionPipeline()\n    new_pipeline.load_model(model_path)\n    \n    accuracy = new_pipeline.evaluate(X_test, y_test)\n    assert accuracy > 0.7\n\ndef test_predict(data):\n    X, y = data\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    \n    pipeline = FraudDetectionPipeline()\n    pipeline.train(X_train, y_train)\n    \n    predictions = pipeline.predict(X_test)\n    assert len(predictions) == len(y_test)\n"
+ },
+ "findings": [],
+ "stats": {
+  "statements": 62,
+  "functions": 8,
+  "tests": 3,
+  "asserts": 3
+ },
+ "changed": true,
+ "rounds": 1,
+ "usd": 0.00053,
+ "log": [
+  {
+   "round": 1,
+   "prompt_tokens": 1560,
+   "completion_tokens": 755,
+   "truncated": false,
+   "stop_reason": "end_turn",
+   "snapshot": "claude-haiku-5-5",
+   "answer": "```python\n# fraud_detection_pipeline.py\n\nimport joblib\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\nimport pandas as pd\n\nclass FraudDetectionPipeline:\n    def __init__(self, model=None):\n        self.model = model if model else RandomForestClassifier(random_state=42)\n\n    def load_data(self, file_path):\n        data = pd.read_csv(file_path)\n        X = data.drop('label', axis=1)\n        y = data['label']\n        return train_test_split(X, y, test_size=0.2, random_state=42)\n\n    def train(self, X_train, y_train):\n        self.model.fit(X_train, y_train)\n\n    def evaluate(self, X_test, y_test):\n        y_pred = self.model.predict(X_test)\n        return accuracy_score(y_test, y_pred)\n\n    def save_model(self, file_path):\n        joblib.dump(self.model, file_path)\n\n    def load_model(self, file_path):\n        self.model = joblib.load(file_path)\n\n    def predict(self, X):\n        return self.model.predict(X)\n\nif __name__ == \"__main__\":\n    pipeline = FraudDetectionPipeline()\n    \n    X_train, X_test, y_train, y_test = pipeline.load_data('fraud_data.csv')\n    pipeline.train(X_train, y_train)\n    \n    accuracy = pipeline.evaluate(X_test, y_test)\n    print(f'Model accuracy: {accuracy}')\n    \n    pipeline.save_model('fraud_detection_model.pkl')\n```",
+   "blocks_without_name": 0,
+   "left": 0
+  }
+ ]
+}

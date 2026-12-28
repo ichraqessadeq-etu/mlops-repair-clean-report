@@ -1,0 +1,45 @@
+{
+ "id": "runs/one_shot__under_specified/run_11",
+ "arm": "R2",
+ "files": {
+  "fraud_detection_pipeline.py": "# fraud_detection_pipeline.py\n\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\nimport joblib\n\nclass FraudDetectionModel:\n    def __init__(self):\n        self.model = RandomForestClassifier(n_estimators=100, random_state=42)\n\n    def load_data(self, filepath):\n        data = pd.read_csv(filepath)\n        X = data.drop('label', axis=1)\n        y = data['label']\n        return X, y\n\n    def train(self, X, y):\n        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n        self.model.fit(X_train, y_train)\n        predictions = self.model.predict(X_test)\n        accuracy = accuracy_score(y_test, predictions)\n        print(f\"Model accuracy: {accuracy}\")\n        return accuracy\n\n    def save_model(self, filepath):\n        joblib.dump(self.model, filepath)\n\n    def load_model(self, filepath):\n        self.model = joblib.load(filepath)\n\n    def predict(self, X):\n        return self.model.predict(X)\n\nif __name__ == \"__main__\":\n    model = FraudDetectionModel()\n    X, y = model.load_data('path/to/your/data.csv')\n    model.train(X, y)\n    model.save_model('fraud_detection_model.pkl')\n",
+  "test_fraud_detection_pipeline.py": "import numpy as _np_seed\n_np_seed.random.seed(42)\nimport random as _r_seed\n_r_seed.seed(42)\n# test_fraud_detection_pipeline.py\n\nimport pytest\nfrom fraud_detection_pipeline import FraudDetectionModel\nimport pandas as pd\nimport numpy as np\n\n@pytest.fixture\ndef sample_data():\n    \"\"\"This fixture provides sample data for testing.\"\"\"\n    data = {\n        'feature1': np.random.rand(10),\n        'feature2': np.random.rand(10),\n        'feature3': np.random.rand(10),\n        'label': np.random.randint(0, 2, 10)\n    }\n    return pd.DataFrame(data)\n\ndef test_model_training(sample_data):\n    model = FraudDetectionModel()\n    X = sample_data.drop('label', axis=1)\n    y = sample_data['label']\n    accuracy = model.train(X, y)\n    assert accuracy >= 0.5, \"Model accuracy should be at least 0.5\"\n\ndef test_model_prediction(sample_data):\n    model = FraudDetectionModel()\n    X = sample_data.drop('label', axis=1)\n    y = sample_data['label']\n    model.train(X, y)\n    predictions = model.predict(X)\n    assert len(predictions) == len(y), \"Number of predictions should equal number of samples\"\n"
+ },
+ "findings": [
+  {
+   "file": "test_fraud_detection_pipeline.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.rand(...) with no np.random.seed",
+   "line": 16
+  },
+  {
+   "file": "test_fraud_detection_pipeline.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.rand(...) with no np.random.seed",
+   "line": 17
+  },
+  {
+   "file": "test_fraud_detection_pipeline.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.rand(...) with no np.random.seed",
+   "line": 18
+  },
+  {
+   "file": "test_fraud_detection_pipeline.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.randint(...) with no np.random.seed",
+   "line": 19
+  }
+ ],
+ "stats": {
+  "statements": 56,
+  "functions": 7,
+  "tests": 2,
+  "asserts": 2
+ },
+ "changed": true
+}

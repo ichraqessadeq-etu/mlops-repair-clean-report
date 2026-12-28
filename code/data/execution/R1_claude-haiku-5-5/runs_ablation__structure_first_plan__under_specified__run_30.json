@@ -1,0 +1,15 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_30",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 4,
+ "seconds": 4.8,
+ "outcomes": {
+  "tests/test_pipeline.py::test_preprocess_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_save_model": "PASSED",
+  "tests/test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "---------------------------- Captured stdout call -----------------------------\nModel evaluation completed with accuracy: 1.00\n_______________________________ test_save_model _______________________________\n---------------------------- Captured stdout call -----------------------------\nModel saved successfully to C:\\Users\\user\\AppData\\Local\\Temp\\pytest-of-user\\pytest-262\\test_save_model0\\model.pkl.\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_preprocess_data\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_save_model\nFAILED tests/test_pipeline.py::test_load_data - FileNotFoundError: [Errno 2] ...\n1 failed, 4 passed in 3.70s"
+}

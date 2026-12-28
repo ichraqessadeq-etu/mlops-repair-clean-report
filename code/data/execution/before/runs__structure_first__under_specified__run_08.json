@@ -1,0 +1,11 @@
+{
+ "id": "runs/structure_first__under_specified/run_08",
+ "category": "collection_import_or_name_error",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 9.4,
+ "outcomes": {
+  "tests/test_pipeline.py": "ERROR"
+ },
+ "tail": "\n=================================== ERRORS ====================================\n___________________ ERROR collecting tests/test_pipeline.py ___________________\ntests\\test_pipeline.py:7: in <module>\n    from fraud_detection.pipeline.model_training import split_data, train_model, save_model\nfraud_detection\\pipeline\\model_training.py:7: in <module>\n    def split_data(data: pd.DataFrame, test_size: float) -> tuple:\nE   NameError: name 'pd' is not defined\n=========================== short test summary info ===========================\nERROR tests/test_pipeline.py - NameError: name 'pd' is not defined\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 7.04s"
+}

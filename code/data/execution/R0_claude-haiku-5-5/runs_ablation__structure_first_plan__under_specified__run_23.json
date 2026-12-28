@@ -1,0 +1,28 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_23",
+ "category": "some_fail",
+ "n_tests": 18,
+ "n_passed": 17,
+ "seconds": 10.2,
+ "outcomes": {
+  "fraud_detection/tests/test_data_preprocessing.py::test_load_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_split_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_split_data_is_reproducible": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_split_data_stratified": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_split_data_invalid_test_size": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_split_data_missing_stratify_column": "PASSED",
+  "fraud_detection/tests/test_feature_engineering.py::test_generate_features_adds_column": "PASSED",
+  "fraud_detection/tests/test_feature_engineering.py::test_generate_features_does_not_modify_input": "PASSED",
+  "fraud_detection/tests/test_feature_engineering.py::test_generate_features_missing_source_column": "PASSED",
+  "fraud_detection/tests/test_feature_engineering.py::test_normalize_features_scales_train_to_unit_range": "PASSED",
+  "fraud_detection/tests/test_feature_engineering.py::test_normalize_features_skips_non_numeric_columns": "PASSED",
+  "fraud_detection/tests/test_feature_engineering.py::test_normalize_features_no_numeric_columns": "PASSED",
+  "fraud_detection/tests/test_model.py::test_train_model_fits": "PASSED",
+  "fraud_detection/tests/test_model.py::test_save_and_load_model_roundtrip": "PASSED",
+  "fraud_detection/tests/test_model.py::test_evaluate_model_returns_metrics": "PASSED",
+  "fraud_detection/tests/test_model.py::test_evaluate_model_single_class_labels_no_auc": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_clean_data_does_not_modify_input": "FAILED"
+ },
+ "tail": "PASSED fraud_detection/tests/test_feature_engineering.py::test_generate_features_adds_column\nPASSED fraud_detection/tests/test_feature_engineering.py::test_generate_features_does_not_modify_input\nPASSED fraud_detection/tests/test_feature_engineering.py::test_generate_features_missing_source_column\nPASSED fraud_detection/tests/test_feature_engineering.py::test_normalize_features_scales_train_to_unit_range\nPASSED fraud_detection/tests/test_feature_engineering.py::test_normalize_features_skips_non_numeric_columns\nPASSED fraud_detection/tests/test_feature_engineering.py::test_normalize_features_no_numeric_columns\nPASSED fraud_detection/tests/test_model.py::test_train_model_fits\nPASSED fraud_detection/tests/test_model.py::test_save_and_load_model_roundtrip\nPASSED fraud_detection/tests/test_model.py::test_evaluate_model_returns_metrics\nPASSED fraud_detection/tests/test_model.py::test_evaluate_model_single_class_labels_no_auc\nFAILED fraud_detection/tests/test_data_preprocessing.py::test_clean_data_does_not_modify_input\n1 failed, 17 passed in 7.79s"
+}

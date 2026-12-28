@@ -1,0 +1,23 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_13",
+ "category": "all_pass",
+ "n_tests": 13,
+ "n_passed": 13,
+ "seconds": 11.5,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_load_data_accepts_string_path": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data_does_not_mutate_input": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data_fills_missing_values": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data_missing_target_raises": "PASSED",
+  "tests/test_pipeline.py::test_split_data": "PASSED",
+  "tests/test_pipeline.py::test_split_data_missing_target_raises": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_deploy_model": "PASSED",
+  "tests/test_pipeline.py::test_deploy_model_creates_parent_directories": "PASSED"
+ },
+ "tail": "PASSED tests/test_pipeline.py::test_load_data_missing_file_raises\nPASSED tests/test_pipeline.py::test_preprocess_data\nPASSED tests/test_pipeline.py::test_preprocess_data_does_not_mutate_input\nPASSED tests/test_pipeline.py::test_preprocess_data_fills_missing_values\nPASSED tests/test_pipeline.py::test_preprocess_data_missing_target_raises\nPASSED tests/test_pipeline.py::test_split_data\nPASSED tests/test_pipeline.py::test_split_data_missing_target_raises\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_deploy_model\nPASSED tests/test_pipeline.py::test_deploy_model_creates_parent_directories\n13 passed in 8.98s"
+}

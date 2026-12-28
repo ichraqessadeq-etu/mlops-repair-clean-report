@@ -1,0 +1,23 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_08",
+ "category": "all_pass",
+ "n_tests": 13,
+ "n_passed": 13,
+ "seconds": 4.9,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_missing_file": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data_does_not_mutate_input": "PASSED",
+  "test_pipeline.py::test_split_data": "PASSED",
+  "test_pipeline.py::test_split_data_invalid_test_size[0.0]": "PASSED",
+  "test_pipeline.py::test_split_data_invalid_test_size[1.0]": "PASSED",
+  "test_pipeline.py::test_split_data_invalid_test_size[-0.1]": "PASSED",
+  "test_pipeline.py::test_split_data_invalid_test_size[1.5]": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_save_model": "PASSED",
+  "test_pipeline.py::test_run_pipeline_end_to_end": "PASSED"
+ },
+ "tail": "PASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_preprocess_data_does_not_mutate_input\nPASSED test_pipeline.py::test_split_data\nPASSED test_pipeline.py::test_split_data_invalid_test_size[0.0]\nPASSED test_pipeline.py::test_split_data_invalid_test_size[1.0]\nPASSED test_pipeline.py::test_split_data_invalid_test_size[-0.1]\nPASSED test_pipeline.py::test_split_data_invalid_test_size[1.5]\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_save_model\nPASSED test_pipeline.py::test_run_pipeline_end_to_end\n13 passed in 3.66s"
+}

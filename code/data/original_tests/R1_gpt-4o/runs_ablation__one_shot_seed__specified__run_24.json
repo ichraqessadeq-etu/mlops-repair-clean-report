@@ -1,0 +1,14 @@
+{
+ "id": "runs_ablation/one_shot_seed__specified/run_24",
+ "category": "some_fail",
+ "n_tests": 4,
+ "n_passed": 3,
+ "seconds": 7.6,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_balance_data": "FAILED"
+ },
+ "tail": "E               TypeError: cannot concatenate object of type '<class 'numpy.ndarray'>'; only Series and DataFrame objs are valid\n\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\pandas\\core\\reshape\\concat.py:384: TypeError\n------------------------------ Captured log call ------------------------------\nERROR    root:pipeline.py:46 Error balancing data: cannot concatenate object of type '<class 'numpy.ndarray'>'; only Series and DataFrame objs are valid\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_train_model\nFAILED test_pipeline.py::test_balance_data - TypeError: cannot concatenate ob...\n1 failed, 3 passed in 6.39s"
+}

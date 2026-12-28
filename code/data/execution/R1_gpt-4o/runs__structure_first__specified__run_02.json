@@ -1,0 +1,14 @@
+{
+ "id": "runs/structure_first__specified/run_02",
+ "category": "some_fail",
+ "n_tests": 4,
+ "n_passed": 3,
+ "seconds": 5.7,
+ "outcomes": {
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_detect_concept_drift": "PASSED",
+  "test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "E        +  where 4 = len(   feature1  feature2\\n4         5         1\\n2         3         3\\n0         1         5\\n3         4         2)\nE        +  and   1 = len(   feature1  feature2\\n1         2         4)\nE        +  and   5 = len(   feature1  feature2  target\\n0         1         5       0\\n1         2         4       1\\n2         3         3       0\\n3         4         2       1\\n4         5         1       0)\n\ntest_pipeline.py:44: AssertionError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_detect_concept_drift\nFAILED test_pipeline.py::test_load_data - assert (4 + 1) == (5 - 1)\n1 failed, 3 passed in 4.21s"
+}

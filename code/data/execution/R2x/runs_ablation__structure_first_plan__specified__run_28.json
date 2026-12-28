@@ -1,0 +1,13 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_28",
+ "category": "some_fail",
+ "n_tests": 3,
+ "n_passed": 2,
+ "seconds": 7.8,
+ "outcomes": {
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "=================================== PASSES ====================================\n____________________________ test_preprocess_data _____________________________\n---------------------------- Captured stdout call -----------------------------\nData preprocessed successfully.\n______________________________ test_train_model _______________________________\n---------------------------- Captured stdout call -----------------------------\nModel trained successfully.\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_train_model\nFAILED test_pipeline.py::test_load_data - FileNotFoundError: [Errno 2] No suc...\n1 failed, 2 passed, 1 warning in 6.60s"
+}

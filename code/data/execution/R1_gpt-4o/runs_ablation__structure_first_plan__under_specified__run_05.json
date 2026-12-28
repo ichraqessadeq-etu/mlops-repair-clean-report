@@ -1,0 +1,19 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_05",
+ "category": "some_fail",
+ "n_tests": 9,
+ "n_passed": 8,
+ "seconds": 4.4,
+ "outcomes": {
+  "tests/test_data_preprocessing.py::test_load_data": "PASSED",
+  "tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "tests/test_model_evaluation.py::test_load_model": "PASSED",
+  "tests/test_model_evaluation.py::test_evaluate_model": "PASSED",
+  "tests/test_model_evaluation.py::test_generate_report": "PASSED",
+  "tests/test_model_training.py::test_split_data": "PASSED",
+  "tests/test_model_training.py::test_train_model": "PASSED",
+  "tests/test_model_training.py::test_save_model": "PASSED",
+  "tests/test_data_preprocessing.py::test_feature_engineering": "FAILED"
+ },
+ "tail": "=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_data_preprocessing.py::test_load_data\nPASSED tests/test_data_preprocessing.py::test_clean_data\nPASSED tests/test_model_evaluation.py::test_load_model\nPASSED tests/test_model_evaluation.py::test_evaluate_model\nPASSED tests/test_model_evaluation.py::test_generate_report\nPASSED tests/test_model_training.py::test_split_data\nPASSED tests/test_model_training.py::test_train_model\nPASSED tests/test_model_training.py::test_save_model\nFAILED tests/test_data_preprocessing.py::test_feature_engineering - assert 3 ...\n1 failed, 8 passed, 1 warning in 3.46s"
+}

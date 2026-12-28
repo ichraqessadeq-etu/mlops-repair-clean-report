@@ -1,0 +1,15 @@
+{
+ "id": "runs/structure_first__specified/run_06",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 3,
+ "seconds": 8.2,
+ "outcomes": {
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_load_data": "FAILED",
+  "test_pipeline.py::test_detect_concept_drift": "FAILED"
+ },
+ "tail": "E       assert False\nE        +  where False = isinstance(True, bool)\n\ntest_pipeline.py:46: AssertionError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nFAILED test_pipeline.py::test_load_data - FileNotFoundError: [Errno 2] No suc...\nFAILED test_pipeline.py::test_detect_concept_drift - assert False\n2 failed, 3 passed in 6.85s"
+}

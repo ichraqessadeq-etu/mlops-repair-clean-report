@@ -1,0 +1,21 @@
+{
+ "id": "runs/structure_first__specified/run_14",
+ "category": "all_pass",
+ "n_tests": 11,
+ "n_passed": 11,
+ "seconds": 14.6,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_target": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift_no_drift": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift_with_shift": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift_returns_bool": "PASSED",
+  "tests/test_pipeline.py::test_trigger_retraining_calls_callback": "PASSED",
+  "tests/test_pipeline.py::test_trigger_retraining_no_drift": "PASSED",
+  "tests/test_pipeline.py::test_log_model_to_mlflow": "PASSED"
+ },
+ "tail": "PASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_load_data_missing_target\nPASSED tests/test_pipeline.py::test_preprocess_data\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_detect_concept_drift_no_drift\nPASSED tests/test_pipeline.py::test_detect_concept_drift_with_shift\nPASSED tests/test_pipeline.py::test_detect_concept_drift_returns_bool\nPASSED tests/test_pipeline.py::test_trigger_retraining_calls_callback\nPASSED tests/test_pipeline.py::test_trigger_retraining_no_drift\nPASSED tests/test_pipeline.py::test_log_model_to_mlflow\n11 passed in 13.51s"
+}

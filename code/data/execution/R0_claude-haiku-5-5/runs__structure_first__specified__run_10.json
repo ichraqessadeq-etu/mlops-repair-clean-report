@@ -1,0 +1,14 @@
+{
+ "id": "runs/structure_first__specified/run_10",
+ "category": "some_fail",
+ "n_tests": 4,
+ "n_passed": 0,
+ "seconds": 4.5,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "ERROR",
+  "tests/test_pipeline.py::test_train_model": "ERROR",
+  "tests/test_pipeline.py::test_evaluate_model": "ERROR",
+  "tests/test_pipeline.py::test_detect_concept_drift": "ERROR"
+ },
+ "tail": "                    errors=errors,\n>                   newline=\"\",\n                )\nE               FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Temp\\\\icais_ext_8444\\\\R0_claude-haiku-5-5\\\\runs__structure_first__specified__run_10\\\\data\\\\sample.csv'\n\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\pandas\\io\\common.py:707: FileNotFoundError\n=========================== short test summary info ===========================\nERROR tests/test_pipeline.py::test_load_data - FileNotFoundError: [Errno 2] N...\nERROR tests/test_pipeline.py::test_train_model - FileNotFoundError: [Errno 2]...\nERROR tests/test_pipeline.py::test_evaluate_model - FileNotFoundError: [Errno...\nERROR tests/test_pipeline.py::test_detect_concept_drift - FileNotFoundError: ...\n4 errors in 3.40s"
+}

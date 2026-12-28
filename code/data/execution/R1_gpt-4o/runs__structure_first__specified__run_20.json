@@ -1,0 +1,11 @@
+{
+ "id": "runs/structure_first__specified/run_20",
+ "category": "some_fail",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 2.7,
+ "outcomes": {
+  "test_pipeline.py::test_pipeline_execution": "FAILED"
+ },
+ "tail": "---------------------------- Captured stdout call -----------------------------\nLoading and preprocessing data...\nData loaded successfully.\nTraining the model...\nModel trained successfully.\nEvaluating the model...\nModel evaluation completed.\nEvaluation Metrics: {'accuracy': 0.95, 'f1_score': 0.96}\nDetecting concept drift...\n=========================== short test summary info ===========================\nFAILED test_pipeline.py::test_pipeline_execution - AttributeError: 'list' obj...\n1 failed in 1.75s"
+}

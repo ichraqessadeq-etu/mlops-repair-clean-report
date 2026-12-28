@@ -1,0 +1,19 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_13",
+ "category": "some_fail",
+ "n_tests": 9,
+ "n_passed": 2,
+ "seconds": 4.3,
+ "outcomes": {
+  "tests/test_data_preprocessing.py::test_feature_engineering": "PASSED",
+  "tests/test_model_deployment.py::test_deploy_model": "PASSED",
+  "tests/test_model_evaluation.py::test_load_model": "ERROR",
+  "tests/test_model_evaluation.py::test_evaluate_model": "ERROR",
+  "tests/test_data_preprocessing.py::test_load_data": "FAILED",
+  "tests/test_data_preprocessing.py::test_clean_data": "FAILED",
+  "tests/test_model_training.py::test_split_data": "FAILED",
+  "tests/test_model_training.py::test_train_model": "FAILED",
+  "tests/test_model_training.py::test_save_model": "FAILED"
+ },
+ "tail": "Deploying model to http://example.com/deploy...\n=========================== short test summary info ===========================\nPASSED tests/test_data_preprocessing.py::test_feature_engineering\nPASSED tests/test_model_deployment.py::test_deploy_model\nERROR tests/test_model_evaluation.py::test_load_model - NameError: name 'trai...\nERROR tests/test_model_evaluation.py::test_evaluate_model - NameError: name '...\nFAILED tests/test_data_preprocessing.py::test_load_data - FileNotFoundError: ...\nFAILED tests/test_data_preprocessing.py::test_clean_data - assert 1 == 0\nFAILED tests/test_model_training.py::test_split_data - NameError: name 'train...\nFAILED tests/test_model_training.py::test_train_model - NameError: name 'trai...\nFAILED tests/test_model_training.py::test_save_model - NameError: name 'train...\n5 failed, 2 passed, 2 errors in 3.31s"
+}

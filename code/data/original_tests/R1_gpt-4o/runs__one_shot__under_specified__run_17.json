@@ -1,0 +1,15 @@
+{
+ "id": "runs/one_shot__under_specified/run_17",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 0,
+ "seconds": 8.0,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "FAILED",
+  "test_pipeline.py::test_preprocess_data": "FAILED",
+  "test_pipeline.py::test_train_test_split": "FAILED",
+  "test_pipeline.py::test_train_model": "FAILED",
+  "test_pipeline.py::test_evaluate_model": "FAILED"
+ },
+ "tail": ">                   newline=\"\",\n                )\nE               FileNotFoundError: [Errno 2] No such file or directory: 'data/fraud_data.csv'\n\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\pandas\\io\\common.py:707: FileNotFoundError\n=========================== short test summary info ===========================\nFAILED test_pipeline.py::test_load_data - FileNotFoundError: [Errno 2] No suc...\nFAILED test_pipeline.py::test_preprocess_data - FileNotFoundError: [Errno 2] ...\nFAILED test_pipeline.py::test_train_test_split - FileNotFoundError: [Errno 2]...\nFAILED test_pipeline.py::test_train_model - FileNotFoundError: [Errno 2] No s...\nFAILED test_pipeline.py::test_evaluate_model - FileNotFoundError: [Errno 2] N...\n5 failed in 6.18s"
+}

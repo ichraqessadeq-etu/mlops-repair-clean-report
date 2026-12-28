@@ -1,0 +1,21 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_10",
+ "category": "some_fail",
+ "n_tests": 11,
+ "n_passed": 10,
+ "seconds": 4.1,
+ "outcomes": {
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_split_data": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_generate_features": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_select_features": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_train_model": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_save_model": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_evaluate_model": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_log_metrics": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_deploy_model": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_monitor_model": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_load_data": "FAILED"
+ },
+ "tail": "PASSED fraud_detection_pipeline/tests/test_data_preprocessing.py::test_clean_data\nPASSED fraud_detection_pipeline/tests/test_data_preprocessing.py::test_split_data\nPASSED fraud_detection_pipeline/tests/test_data_preprocessing.py::test_generate_features\nPASSED fraud_detection_pipeline/tests/test_data_preprocessing.py::test_select_features\nPASSED fraud_detection_pipeline/tests/test_data_preprocessing.py::test_train_model\nPASSED fraud_detection_pipeline/tests/test_data_preprocessing.py::test_save_model\nPASSED fraud_detection_pipeline/tests/test_data_preprocessing.py::test_evaluate_model\nPASSED fraud_detection_pipeline/tests/test_data_preprocessing.py::test_log_metrics\nPASSED fraud_detection_pipeline/tests/test_data_preprocessing.py::test_deploy_model\nPASSED fraud_detection_pipeline/tests/test_data_preprocessing.py::test_monitor_model\nFAILED fraud_detection_pipeline/tests/test_data_preprocessing.py::test_load_data\n1 failed, 10 passed in 2.99s"
+}

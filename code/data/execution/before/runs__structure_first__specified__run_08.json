@@ -1,0 +1,11 @@
+{
+ "id": "runs/structure_first__specified/run_08",
+ "category": "collection_unresolved_first_party",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 17.5,
+ "outcomes": {
+  "test/test_pipeline.py": "ERROR"
+ },
+ "tail": "Traceback:\nC:\\Program Files\\Odoo 16.0.20230507\\python\\lib\\importlib\\__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntest\\test_pipeline.py:5: in <module>\n    from pipeline.data_loading import load_data\npipeline\\__init__.py:49: in <module>\n    from pipeline.data_loading import load_data\nE   ModuleNotFoundError: No module named 'pipeline.data_loading'\n=========================== short test summary info ===========================\nERROR test/test_pipeline.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 14.98s"
+}

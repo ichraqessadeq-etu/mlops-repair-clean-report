@@ -1,0 +1,19 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_11",
+ "category": "all_pass",
+ "n_tests": 9,
+ "n_passed": 9,
+ "seconds": 7.6,
+ "outcomes": {
+  "tests/test_pipeline.py::test_data_loading": "PASSED",
+  "tests/test_pipeline.py::test_data_loading_missing_file": "PASSED",
+  "tests/test_pipeline.py::test_data_loading_missing_target": "PASSED",
+  "tests/test_pipeline.py::test_model_training": "PASSED",
+  "tests/test_pipeline.py::test_model_training_empty_data": "PASSED",
+  "tests/test_pipeline.py::test_evaluation_metrics": "PASSED",
+  "tests/test_pipeline.py::test_concept_drift_detection": "PASSED",
+  "tests/test_pipeline.py::test_concept_drift_threshold": "PASSED",
+  "tests/test_pipeline.py::test_flatten_metrics": "PASSED"
+ },
+ "tail": "=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_data_loading\nPASSED tests/test_pipeline.py::test_data_loading_missing_file\nPASSED tests/test_pipeline.py::test_data_loading_missing_target\nPASSED tests/test_pipeline.py::test_model_training\nPASSED tests/test_pipeline.py::test_model_training_empty_data\nPASSED tests/test_pipeline.py::test_evaluation_metrics\nPASSED tests/test_pipeline.py::test_concept_drift_detection\nPASSED tests/test_pipeline.py::test_concept_drift_threshold\nPASSED tests/test_pipeline.py::test_flatten_metrics\n9 passed in 6.44s"
+}

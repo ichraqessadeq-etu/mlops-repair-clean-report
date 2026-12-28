@@ -1,0 +1,11 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_22",
+ "category": "collection_other",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 6.7,
+ "outcomes": {
+  "fraud_detection/tests/test_data_preprocessing.py": "ERROR"
+ },
+ "tail": "\n=================================== ERRORS ====================================\n______ ERROR collecting fraud_detection/tests/test_data_preprocessing.py ______\nfraud_detection\\tests\\test_data_preprocessing.py:28: in <module>\n    from fraud_detection.pipeline.model_training import train_model, save_model\nfraud_detection\\pipeline\\model_training.py:29: in <module>\n    def save_model(model: RandomForestClassifier, file_path: str | os.PathLike) -> None:\nE   TypeError: unsupported operand type(s) for |: 'type' and 'ABCMeta'\n=========================== short test summary info ===========================\nERROR fraud_detection/tests/test_data_preprocessing.py - TypeError: unsupport...\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 4.93s"
+}

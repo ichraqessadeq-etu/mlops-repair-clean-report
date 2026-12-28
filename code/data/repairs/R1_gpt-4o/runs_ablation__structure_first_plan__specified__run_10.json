@@ -1,0 +1,40 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_10",
+ "arm": "R1_gpt-4o",
+ "files": {
+  "src/__init__.py": "from .data_loader import load_data\nfrom .training import train_model\nfrom .evaluation import evaluate_model\nfrom .drift_detection import detect_concept_drift\n\n# src/training.py\nfrom sklearn.ensemble import RandomForestClassifier\n\ndef train_model(X_train, y_train) -> object:\n    \"\"\"Train the RandomForestClassifier model.\"\"\"\n    model = RandomForestClassifier(random_state=42)\n    model.fit(X_train, y_train)\n    return model\n",
+  "test_pipeline.py": "import pytest\nfrom src import load_data\nfrom src import train_model\nfrom src import evaluate_model\nfrom src import detect_concept_drift\n\n@pytest.fixture\ndef sample_data():\n    \"\"\"Fixture for creating a sample dataset.\"\"\"\n    import pandas as pd\n    from io import StringIO\n\n    csv_data = \"\"\"feature1,feature2,target\n                  1,0,0\n                  2,1,1\n                  3,1,0\n                  4,0,1\"\"\"\n    df = pd.read_csv(StringIO(csv_data))\n    X = df.drop('target', axis=1)\n    y = df['target']\n    return X, y\n\ndef test_load_data(sample_data):\n    \"\"\"Test data loading functionality.\"\"\"\n    X, y = sample_data\n    assert X is not None\n    assert y is not None\n    assert not X.empty\n    assert not y.empty\n\ndef test_train_model(sample_data):\n    \"\"\"Test model training process.\"\"\"\n    X, y = sample_data\n    model = train_model(X, y)\n    assert model is not None\n    assert hasattr(model, 'predict')\n\ndef test_evaluate_model(sample_data):\n    \"\"\"Test model evaluation metrics.\"\"\"\n    X, y = sample_data\n    model = train_model(X, y)\n    metrics = evaluate_model(model, X, y)\n    assert 'accuracy' in metrics\n    assert 'precision' in metrics\n    assert 'recall' in metrics\n    assert 'f1_score' in metrics\n\ndef test_detect_concept_drift():\n    \"\"\"Test concept drift detection.\"\"\"\n    import numpy as np\n\n    previous_data = np.array([1, 2, 3, 4])\n    current_data = np.array([2, 3, 4, 5])\n    drift_detected = detect_concept_drift(previous_data, current_data)\n    assert isinstance(drift_detected, bool)\n"
+ },
+ "findings": [],
+ "stats": {
+  "statements": 53,
+  "functions": 2,
+  "tests": 4,
+  "asserts": 11
+ },
+ "changed": true,
+ "rounds": 2,
+ "usd": 0.01073,
+ "log": [
+  {
+   "round": 1,
+   "prompt_tokens": 1437,
+   "completion_tokens": 105,
+   "truncated": false,
+   "snapshot": "gpt-4o-2024-08-06",
+   "answer": "```python\n# src/__init__.py\nfrom .data_loader import load_data\nfrom .training import train_model\nfrom .evaluation import evaluate_model\nfrom .drift_detection import detect_concept_drift\n\n# src/training.py\nfrom sklearn.ensemble import RandomForestClassifier\n\ndef train_model(X_train, y_train) -> object:\n    \"\"\"Train the RandomForestClassifier model.\"\"\"\n    model = RandomForestClassifier(random_state=42)\n    model.fit(X_train, y_train)\n    return model\n```",
+   "blocks_without_name": 0,
+   "left": 4
+  },
+  {
+   "round": 2,
+   "prompt_tokens": 821,
+   "completion_tokens": 403,
+   "truncated": false,
+   "snapshot": "gpt-4o-2024-08-06",
+   "answer": "```python\n# test_pipeline.py\nimport pytest\nfrom src import load_data\nfrom src import train_model\nfrom src import evaluate_model\nfrom src import detect_concept_drift\n\n@pytest.fixture\ndef sample_data():\n    \"\"\"Fixture for creating a sample dataset.\"\"\"\n    import pandas as pd\n    from io import StringIO\n\n    csv_data = \"\"\"feature1,feature2,target\n                  1,0,0\n                  2,1,1\n                  3,1,0\n                  4,0,1\"\"\"\n    df = pd.read_csv(StringIO(csv_data))\n    X = df.drop('target', axis=1)\n    y = df['target']\n    return X, y\n\ndef test_load_data(sample_data):\n    \"\"\"Test data loading functionality.\"\"\"\n    X, y = sample_data\n    assert X is not None\n    assert y is not None\n    assert not X.empty\n    assert not y.empty\n\ndef test_train_model(sample_data):\n    \"\"\"Test model training process.\"\"\"\n    X, y = sample_data\n    model = train_model(X, y)\n    assert model is not None\n    assert hasattr(model, 'predict')\n\ndef test_evaluate_model(sample_data):\n    \"\"\"Test model evaluation metrics.\"\"\"\n    X, y = sample_data\n    model = train_model(X, y)\n    metrics = evaluate_model(model, X, y)\n    assert 'accuracy' in metrics\n    assert 'precision' in metrics\n    assert 'recall' in metrics\n    assert 'f1_score' in metrics\n\ndef test_detect_concept_drift():\n    \"\"\"Test concept drift detection.\"\"\"\n    import numpy as np\n\n    previous_data = np.array([1, 2, 3, 4])\n    current_data = np.array([2, 3, 4, 5])\n    drift_detected = detect_concept_drift(previous_data, current_data)\n    assert isinstance(drift_detected, bool)\n```",
+   "blocks_without_name": 0,
+   "left": 0
+  }
+ ]
+}

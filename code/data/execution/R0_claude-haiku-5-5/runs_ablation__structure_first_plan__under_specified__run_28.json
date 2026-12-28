@@ -1,0 +1,26 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_28",
+ "category": "all_pass",
+ "n_tests": 16,
+ "n_passed": 16,
+ "seconds": 9.0,
+ "outcomes": {
+  "fraud_detection/tests/test_data_preprocessing.py::test_load_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_load_data_missing_file_raises": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_feature_engineering": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_feature_engineering_missing_column_raises": "PASSED",
+  "fraud_detection/tests/test_model_deployment.py::test_save_model": "PASSED",
+  "fraud_detection/tests/test_model_deployment.py::test_load_model": "PASSED",
+  "fraud_detection/tests/test_model_deployment.py::test_load_model_missing_file_raises": "PASSED",
+  "fraud_detection/tests/test_model_deployment.py::test_deploy_model": "PASSED",
+  "fraud_detection/tests/test_model_evaluation.py::test_evaluate_model": "PASSED",
+  "fraud_detection/tests/test_model_evaluation.py::test_generate_metrics_report_nested": "PASSED",
+  "fraud_detection/tests/test_model_evaluation.py::test_generate_metrics_report_scalar": "PASSED",
+  "fraud_detection/tests/test_model_training.py::test_split_data": "PASSED",
+  "fraud_detection/tests/test_model_training.py::test_split_data_invalid_test_size": "PASSED",
+  "fraud_detection/tests/test_model_training.py::test_split_data_missing_target": "PASSED",
+  "fraud_detection/tests/test_model_training.py::test_train_model": "PASSED"
+ },
+ "tail": "PASSED fraud_detection/tests/test_model_deployment.py::test_save_model\nPASSED fraud_detection/tests/test_model_deployment.py::test_load_model\nPASSED fraud_detection/tests/test_model_deployment.py::test_load_model_missing_file_raises\nPASSED fraud_detection/tests/test_model_deployment.py::test_deploy_model\nPASSED fraud_detection/tests/test_model_evaluation.py::test_evaluate_model\nPASSED fraud_detection/tests/test_model_evaluation.py::test_generate_metrics_report_nested\nPASSED fraud_detection/tests/test_model_evaluation.py::test_generate_metrics_report_scalar\nPASSED fraud_detection/tests/test_model_training.py::test_split_data\nPASSED fraud_detection/tests/test_model_training.py::test_split_data_invalid_test_size\nPASSED fraud_detection/tests/test_model_training.py::test_split_data_missing_target\nPASSED fraud_detection/tests/test_model_training.py::test_train_model\n16 passed in 6.67s"
+}

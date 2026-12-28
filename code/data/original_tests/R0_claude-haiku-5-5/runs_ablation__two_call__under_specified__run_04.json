@@ -1,0 +1,15 @@
+{
+ "id": "runs_ablation/two_call__under_specified/run_04",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 4,
+ "seconds": 7.7,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_load_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_train_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_evaluate_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_save_and_load_model": "FAILED"
+ },
+ "tail": ">           raise RuntimeError(message)\nE           RuntimeError: Call load_data() before preprocess_data().\n\nfraud_detection_pipeline.py:51: RuntimeError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_fraud_detection_pipeline.py::test_load_data\nPASSED test_fraud_detection_pipeline.py::test_preprocess_data\nPASSED test_fraud_detection_pipeline.py::test_train_model\nPASSED test_fraud_detection_pipeline.py::test_evaluate_model\nFAILED test_fraud_detection_pipeline.py::test_save_and_load_model - RuntimeEr...\n1 failed, 4 passed in 5.94s"
+}

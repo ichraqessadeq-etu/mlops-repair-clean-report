@@ -1,0 +1,11 @@
+{
+ "id": "runs/structure_first__specified/run_17",
+ "category": "collection_unresolved_first_party",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 9.4,
+ "outcomes": {
+  "test_pipeline.py": "ERROR"
+ },
+ "tail": "ImportError while importing test module 'C:\\Users\\user\\AppData\\Local\\Temp\\icais_ext_10996\\R2x_orig\\runs__structure_first__specified__run_17\\test_pipeline.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Program Files\\Odoo 16.0.20230507\\python\\lib\\importlib\\__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntest_pipeline.py:5: in <module>\n    from your_module_name import (\nE   ModuleNotFoundError: No module named 'your_module_name'\n=========================== short test summary info ===========================\nERROR test_pipeline.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 7.01s"
+}

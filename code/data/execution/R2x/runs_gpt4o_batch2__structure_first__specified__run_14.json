@@ -1,0 +1,15 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_14",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 1,
+ "seconds": 8.7,
+ "outcomes": {
+  "test_pipeline.py::test_log_to_mlflow": "PASSED",
+  "test_pipeline.py::test_load_data": "FAILED",
+  "test_pipeline.py::test_check_concept_drift": "FAILED",
+  "test_pipeline.py::test_train_model": "FAILED",
+  "test_pipeline.py::test_evaluate_model": "FAILED"
+ },
+ "tail": "..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\sklearn\\utils\\validation.py:746: TypeError\n=================================== PASSES ====================================\n_____________________________ test_log_to_mlflow ______________________________\n---------------------------- Captured stderr call -----------------------------\n2026/12/27 12:39:37 INFO mlflow.tracking.fluent: Experiment with name 'fraud_detection' does not exist. Creating a new experiment.\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_log_to_mlflow\nFAILED test_pipeline.py::test_load_data - NameError: name 'pd' is not defined\nFAILED test_pipeline.py::test_check_concept_drift - AttributeError: 'list' ob...\nFAILED test_pipeline.py::test_train_model - TypeError: float() argument must ...\nFAILED test_pipeline.py::test_evaluate_model - TypeError: float() argument mu...\n4 failed, 1 passed in 7.51s"
+}

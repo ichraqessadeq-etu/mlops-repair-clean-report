@@ -1,0 +1,13 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_19",
+ "category": "all_pass",
+ "n_tests": 3,
+ "n_passed": 3,
+ "seconds": 7.7,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_load_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_train_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_evaluate_model": "PASSED"
+ },
+ "tail": "...                                                                      [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_fraud_detection_pipeline.py::test_load_data\nPASSED test_fraud_detection_pipeline.py::test_train_model\nPASSED test_fraud_detection_pipeline.py::test_evaluate_model\n3 passed in 6.44s"
+}

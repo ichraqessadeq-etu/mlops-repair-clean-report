@@ -1,0 +1,45 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_04",
+ "arm": "R2x",
+ "files": {
+  "pipeline/__init__.py": "# pipeline/__init__.py\n# This file can remain empty or be used to initialize the module.\n\n# pipeline/data_loader.py\nimport pandas as pd\n\ndef load_data(file_path: str) -> tuple:\n    \"\"\"Load and return the credit card fraud dataset.\"\"\"\n    try:\n        data = pd.read_csv(file_path)\n        X = data.drop('Class', axis=1)\n        y = data['Class']\n        return X, y\n    except Exception as e:\n        print(f\"Error loading data: {e}\")\n        raise\n\n# pipeline/model_trainer.py\nfrom sklearn.ensemble import RandomForestClassifier\n\ndef train_model(X_train: any, y_train: any) -> any:\n    \"\"\"Train a RandomForestClassifier model.\"\"\"\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\n# pipeline/model_evaluator.py\nfrom sklearn.metrics import classification_report\n\ndef evaluate_model(model: any, X_test: any, y_test: any) -> dict:\n    \"\"\"Evaluate the model and return the evaluation metrics.\"\"\"\n    predictions = model.predict(X_test)\n    report = classification_report(y_test, predictions, output_dict=True)\n    return report\n\n# pipeline/mlflow_logger.py\nimport mlflow\nimport mlflow.sklearn\n\ndef log_to_mlflow(params: dict, metrics: dict, model: any):\n    \"\"\"Log model parameters and metrics to MLflow.\"\"\"\n    with mlflow.start_run():\n        mlflow.log_params(params)\n        mlflow.log_metrics(metrics)\n        mlflow.sklearn.log_model(model, \"model\")\n\n# pipeline/main.py\nfrom sklearn.model_selection import train_test_split\nfrom pipeline.data_loader import load_data\nfrom pipeline.model_trainer import train_model\nfrom pipeline.model_evaluator import evaluate_model\nfrom pipeline.mlflow_logger import log_to_mlflow\n\ndef main():\n    \"\"\"Execute the complete workflow: data loading, model training, evaluation, and logging.\"\"\"\n    # Load data\n    X, y = load_data('data/creditcard.csv')\n    \n    # Split data into training and test sets\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\n    # Train the model\n    model = train_model(X_train, y_train)\n\n    # Evaluate the model\n    metrics = evaluate_model(model, X_test, y_test)\n\n    # Log to MLflow\n    params = {\"n_estimators\": 100, \"random_state\": 42}\n    log_to_mlflow(params, metrics, model)\n\nif __name__ == \"__main__\":\n    main()\n",
+  "tests/test_pipeline.py": "# tests/test_pipeline.py\nimport pytest\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.datasets import make_classification\nfrom pipeline.__init__ import load_data\nfrom pipeline.__init__ import train_model\nfrom pipeline.__init__ import evaluate_model\n\ndef test_load_data():\n    # Use a temporary CSV file in memory\n    import pandas as pd\n    from io import StringIO\n\n    csv_data = \"\"\"A,B,C,Class\n    1,2,3,0\n    4,5,6,1\n    7,8,9,0\n    10,11,12,1\"\"\"\n    \n    data = StringIO(csv_data)\n    X, y = load_data(data)\n    \n    assert not X.empty, \"Feature set should not be empty\"\n    assert y is not None, \"Target set should not be None\"\n    assert 'Class' not in X.columns, \"'Class' should not be in the feature set\"\n\ndef test_train_model():\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    model = train_model(X, y)\n    assert isinstance(model, RandomForestClassifier), \"The model should be a RandomForestClassifier\"\n    assert model.n_estimators == 100, \"The model should have 100 trees\"\n\ndef test_evaluate_model():\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n    \n    assert 'precision' in metrics, \"Evaluation metrics should include precision\"\n    assert 'recall' in metrics, \"Evaluation metrics should include recall\"\n    assert 'f1-score' in metrics, \"Evaluation metrics should include f1-score\"\n\n@pytest.mark.skip(reason=\"MLflow logging is an integration test and requires MLflow setup.\")\ndef test_log_to_mlflow():\n    # This test would require an actual MLflow server to test against.\n    pass\n"
+ },
+ "findings": [
+  {
+   "file": "pipeline/__init__.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.data_loader",
+   "line": 49
+  },
+  {
+   "file": "pipeline/__init__.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.model_trainer",
+   "line": 50
+  },
+  {
+   "file": "pipeline/__init__.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.model_evaluator",
+   "line": 51
+  },
+  {
+   "file": "pipeline/__init__.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.mlflow_logger",
+   "line": 52
+  }
+ ],
+ "stats": {
+  "statements": 76,
+  "functions": 5,
+  "tests": 4,
+  "asserts": 8
+ },
+ "changed": true
+}

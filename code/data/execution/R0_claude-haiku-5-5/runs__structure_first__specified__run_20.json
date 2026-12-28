@@ -1,0 +1,11 @@
+{
+ "id": "runs/structure_first__specified/run_20",
+ "category": "collection_unresolved_first_party",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 1.4,
+ "outcomes": {
+  "test_pipeline.py": "ERROR"
+ },
+ "tail": "Traceback:\nC:\\Program Files\\Odoo 16.0.20230507\\python\\lib\\importlib\\__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntest_pipeline.py:6: in <module>\n    from pipeline import run_pipeline, compute_reference_stats\npipeline.py:8: in <module>\n    from src.data_loader import load_data\nE   ModuleNotFoundError: No module named 'src'\n=========================== short test summary info ===========================\nERROR test_pipeline.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.48s"
+}

@@ -1,0 +1,27 @@
+{
+ "id": "runs_ablation/two_call__under_specified/run_26",
+ "category": "all_pass",
+ "n_tests": 17,
+ "n_passed": 17,
+ "seconds": 11.2,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_constructor_rejects_invalid_test_size": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data_missing_file": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data_missing_label": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data_drops_rows_with_missing_values": "PASSED",
+  "test_fraud_detection_pipeline.py::test_split_data_is_stratified": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_fit_scales_training_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_transform_rejects_missing_features": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_transform_reorders_columns": "PASSED",
+  "test_fraud_detection_pipeline.py::test_train_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_evaluate_model_returns_metrics": "PASSED",
+  "test_fraud_detection_pipeline.py::test_evaluate_before_training_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_save_creates_parent_directories": "PASSED",
+  "test_fraud_detection_pipeline.py::test_save_and_load_roundtrip": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_legacy_tuple_artifact_without_feature_names": "PASSED",
+  "test_fraud_detection_pipeline.py::test_predict_rejects_missing_features": "PASSED",
+  "test_fraud_detection_pipeline.py::test_run_pipeline_end_to_end": "PASSED"
+ },
+ "tail": "PASSED test_fraud_detection_pipeline.py::test_preprocess_fit_scales_training_data\nPASSED test_fraud_detection_pipeline.py::test_preprocess_transform_rejects_missing_features\nPASSED test_fraud_detection_pipeline.py::test_preprocess_transform_reorders_columns\nPASSED test_fraud_detection_pipeline.py::test_train_model\nPASSED test_fraud_detection_pipeline.py::test_evaluate_model_returns_metrics\nPASSED test_fraud_detection_pipeline.py::test_evaluate_before_training_raises\nPASSED test_fraud_detection_pipeline.py::test_save_creates_parent_directories\nPASSED test_fraud_detection_pipeline.py::test_save_and_load_roundtrip\nPASSED test_fraud_detection_pipeline.py::test_load_legacy_tuple_artifact_without_feature_names\nPASSED test_fraud_detection_pipeline.py::test_predict_rejects_missing_features\nPASSED test_fraud_detection_pipeline.py::test_run_pipeline_end_to_end\n17 passed in 8.71s"
+}

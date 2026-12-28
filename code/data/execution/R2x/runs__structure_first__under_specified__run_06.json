@@ -1,0 +1,16 @@
+{
+ "id": "runs/structure_first__under_specified/run_06",
+ "category": "all_pass",
+ "n_tests": 6,
+ "n_passed": 6,
+ "seconds": 4.3,
+ "outcomes": {
+  "test_pipeline_module.py::test_load_data": "PASSED",
+  "test_pipeline_module.py::test_preprocess_data": "PASSED",
+  "test_pipeline_module.py::test_split_data": "PASSED",
+  "test_pipeline_module.py::test_train_model": "PASSED",
+  "test_pipeline_module.py::test_evaluate_model": "PASSED",
+  "test_pipeline_module.py::test_save_and_load_model": "PASSED"
+ },
+ "tail": "__________________________ test_save_and_load_model ___________________________\n---------------------------- Captured stdout call -----------------------------\nModel saved successfully to C:\\Users\\user\\AppData\\Local\\Temp\\pytest-of-user\\pytest-81\\test_save_and_load_model0\\model.pkl.\nModel loaded successfully from C:\\Users\\user\\AppData\\Local\\Temp\\pytest-of-user\\pytest-81\\test_save_and_load_model0\\model.pkl.\n=========================== short test summary info ===========================\nPASSED test_pipeline_module.py::test_load_data\nPASSED test_pipeline_module.py::test_preprocess_data\nPASSED test_pipeline_module.py::test_split_data\nPASSED test_pipeline_module.py::test_train_model\nPASSED test_pipeline_module.py::test_evaluate_model\nPASSED test_pipeline_module.py::test_save_and_load_model\n6 passed, 6 warnings in 3.17s"
+}

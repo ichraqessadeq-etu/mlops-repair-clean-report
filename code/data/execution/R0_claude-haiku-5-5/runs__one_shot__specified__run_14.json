@@ -1,0 +1,16 @@
+{
+ "id": "runs/one_shot__specified/run_14",
+ "category": "all_pass",
+ "n_tests": 6,
+ "n_passed": 6,
+ "seconds": 15.4,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_missing_target": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_check_concept_drift_no_drift": "PASSED",
+  "test_pipeline.py::test_check_concept_drift_detects_shift": "PASSED"
+ },
+ "tail": "=================================== PASSES ====================================\n___________________ test_check_concept_drift_detects_shift ____________________\n------------------------------ Captured log call ------------------------------\nWARNING  pipeline:pipeline.py:68 Concept drift detected in features: ['V1']\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_load_data_missing_target\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_check_concept_drift_no_drift\nPASSED test_pipeline.py::test_check_concept_drift_detects_shift\n6 passed in 13.74s"
+}

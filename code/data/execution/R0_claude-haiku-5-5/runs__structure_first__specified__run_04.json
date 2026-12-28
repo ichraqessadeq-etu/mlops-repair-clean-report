@@ -1,0 +1,18 @@
+{
+ "id": "runs/structure_first__specified/run_04",
+ "category": "all_pass",
+ "n_tests": 8,
+ "n_passed": 8,
+ "seconds": 20.6,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_file": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_flatten_metrics": "PASSED",
+  "tests/test_pipeline.py::test_log_to_mlflow": "PASSED",
+  "tests/test_pipeline.py::test_drift_detection_no_drift": "PASSED",
+  "tests/test_pipeline.py::test_drift_detection_with_drift": "PASSED"
+ },
+ "tail": "---------------------------- Captured stderr call -----------------------------\n2026/12/27 18:08:38 INFO mlflow.tracking.fluent: Experiment with name 'test-exp' does not exist. Creating a new experiment.\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_load_data_missing_file\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_flatten_metrics\nPASSED tests/test_pipeline.py::test_log_to_mlflow\nPASSED tests/test_pipeline.py::test_drift_detection_no_drift\nPASSED tests/test_pipeline.py::test_drift_detection_with_drift\n8 passed in 19.39s"
+}

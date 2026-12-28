@@ -1,0 +1,19 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_12",
+ "category": "all_pass",
+ "n_tests": 9,
+ "n_passed": 9,
+ "seconds": 4.9,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_load_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_data_drops_na_and_encodes_categoricals": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_data_does_not_encode_target": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_data_missing_target_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_train_model_returns_model_and_test_split": "PASSED",
+  "test_fraud_detection_pipeline.py::test_train_model_missing_target_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_evaluate_model_returns_accuracy_and_report": "PASSED",
+  "test_fraud_detection_pipeline.py::test_save_model_creates_file_and_parent_dirs": "PASSED"
+ },
+ "tail": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-user\\\\pytest-358\\\\test_load_data_missing_file_ra0\\\\does_not_exist.csv'\n=========================== short test summary info ===========================\nPASSED test_fraud_detection_pipeline.py::test_load_data\nPASSED test_fraud_detection_pipeline.py::test_load_data_missing_file_raises\nPASSED test_fraud_detection_pipeline.py::test_preprocess_data_drops_na_and_encodes_categoricals\nPASSED test_fraud_detection_pipeline.py::test_preprocess_data_does_not_encode_target\nPASSED test_fraud_detection_pipeline.py::test_preprocess_data_missing_target_raises\nPASSED test_fraud_detection_pipeline.py::test_train_model_returns_model_and_test_split\nPASSED test_fraud_detection_pipeline.py::test_train_model_missing_target_raises\nPASSED test_fraud_detection_pipeline.py::test_evaluate_model_returns_accuracy_and_report\nPASSED test_fraud_detection_pipeline.py::test_save_model_creates_file_and_parent_dirs\n9 passed in 3.68s"
+}

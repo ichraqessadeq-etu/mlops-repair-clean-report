@@ -1,0 +1,11 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_21",
+ "category": "collection_other",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 4.2,
+ "outcomes": {
+  "fraud_detection/tests/test_pipeline.py": "ERROR"
+ },
+ "tail": "\n=================================== ERRORS ====================================\n___________ ERROR collecting fraud_detection/tests/test_pipeline.py ___________\nfraud_detection\\tests\\test_pipeline.py:11: in <module>\n    from fraud_detection.pipeline.model_trainer import train_model\nfraud_detection\\pipeline\\model_trainer.py:13: in <module>\n    class_weight: str | None = \"balanced\",\nE   TypeError: unsupported operand type(s) for |: 'type' and 'NoneType'\n=========================== short test summary info ===========================\nERROR fraud_detection/tests/test_pipeline.py - TypeError: unsupported operand...\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 3.18s"
+}

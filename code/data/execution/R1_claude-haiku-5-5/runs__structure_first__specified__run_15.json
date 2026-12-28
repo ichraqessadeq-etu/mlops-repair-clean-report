@@ -1,0 +1,16 @@
+{
+ "id": "runs/structure_first__specified/run_15",
+ "category": "some_fail",
+ "n_tests": 6,
+ "n_passed": 5,
+ "seconds": 5.4,
+ "outcomes": {
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_save_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_compute_metrics": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift": "PASSED",
+  "tests/test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "E           Exception: Error loading data: [Errno 2] No such file or directory: 'tests/mock_data.csv'\n\npipeline\\data_loader.py:13: Exception\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_save_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_compute_metrics\nPASSED tests/test_pipeline.py::test_detect_concept_drift\nFAILED tests/test_pipeline.py::test_load_data - Exception: Error loading data...\n1 failed, 5 passed in 4.25s"
+}

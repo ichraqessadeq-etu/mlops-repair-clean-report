@@ -1,0 +1,11 @@
+{
+ "id": "runs/structure_first__specified/run_05",
+ "category": "some_fail",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 2.0,
+ "outcomes": {
+  "tests/test_pipeline.py::test_pipeline_execution": "FAILED"
+ },
+ "tail": "\n    def _dot_lookup(thing, comp, import_path):\n        try:\n            return getattr(thing, comp)\n        except AttributeError:\n>           __import__(import_path)\nE           ModuleNotFoundError: No module named 'src.evaluator'\n\nC:\\Program Files\\Odoo 16.0.20230507\\python\\lib\\unittest\\mock.py:1153: ModuleNotFoundError\n=========================== short test summary info ===========================\nFAILED tests/test_pipeline.py::test_pipeline_execution - ModuleNotFoundError:...\n1 failed in 0.44s"
+}

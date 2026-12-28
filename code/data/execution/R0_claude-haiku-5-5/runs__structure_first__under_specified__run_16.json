@@ -1,0 +1,24 @@
+{
+ "id": "runs/structure_first__under_specified/run_16",
+ "category": "all_pass",
+ "n_tests": 14,
+ "n_passed": 14,
+ "seconds": 5.1,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "test_pipeline.py::test_preprocess_data_fills_missing_values": "PASSED",
+  "test_pipeline.py::test_preprocess_data_does_not_mutate_input": "PASSED",
+  "test_pipeline.py::test_preprocess_data_fills_leading_missing_values": "PASSED",
+  "test_pipeline.py::test_split_data_sizes": "PASSED",
+  "test_pipeline.py::test_split_data_requires_label": "PASSED",
+  "test_pipeline.py::test_train_model_returns_classifier": "PASSED",
+  "test_pipeline.py::test_train_model_requires_label": "PASSED",
+  "test_pipeline.py::test_evaluate_model_returns_valid_accuracy": "PASSED",
+  "test_pipeline.py::test_evaluate_model_requires_label": "PASSED",
+  "test_pipeline.py::test_save_and_load_model_round_trip": "PASSED",
+  "test_pipeline.py::test_save_model_accepts_string_path": "PASSED",
+  "test_pipeline.py::test_run_pipeline_end_to_end": "PASSED"
+ },
+ "tail": "PASSED test_pipeline.py::test_preprocess_data_does_not_mutate_input\nPASSED test_pipeline.py::test_preprocess_data_fills_leading_missing_values\nPASSED test_pipeline.py::test_split_data_sizes\nPASSED test_pipeline.py::test_split_data_requires_label\nPASSED test_pipeline.py::test_train_model_returns_classifier\nPASSED test_pipeline.py::test_train_model_requires_label\nPASSED test_pipeline.py::test_evaluate_model_returns_valid_accuracy\nPASSED test_pipeline.py::test_evaluate_model_requires_label\nPASSED test_pipeline.py::test_save_and_load_model_round_trip\nPASSED test_pipeline.py::test_save_model_accepts_string_path\nPASSED test_pipeline.py::test_run_pipeline_end_to_end\n14 passed in 3.76s"
+}

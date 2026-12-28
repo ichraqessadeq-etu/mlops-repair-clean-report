@@ -1,0 +1,31 @@
+{
+ "id": "runs/one_shot__under_specified/run_06",
+ "arm": "R1_claude-haiku-5-5",
+ "files": {
+  "fraud_detection.py": "import joblib\nimport numpy as np\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.datasets import make_classification\n\nclass FraudDetectionModel:\n    def __init__(self, model=None):\n        self.model = model if model else RandomForestClassifier(random_state=42)\n\n    def train(self, X, y):\n        self.model.fit(X, y)\n\n    def predict(self, X):\n        return self.model.predict(X)\n\n    def save_model(self, filepath):\n        joblib.dump(self.model, filepath)\n\n    def load_model(self, filepath):\n        self.model = joblib.load(filepath)\n\ndef main():\n    # Generate synthetic data\n    X, y = make_classification(n_samples=1000, n_features=20, n_informative=2, n_redundant=10, random_state=42)\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\n    # Train and save the model\n    model = FraudDetectionModel()\n    model.train(X_train, y_train)\n    model.save_model('fraud_model.pkl')\n\n    # Predict and evaluate\n    predictions = model.predict(X_test)\n    accuracy = np.mean(predictions == y_test)\n    print(f\"Model accuracy: {accuracy:.2f}\")\n\nif __name__ == \"__main__\":\n    main()\n",
+  "test_fraud_detection.py": "import pytest\nimport numpy as np\nfrom fraud_detection import FraudDetectionModel\n\ndef test_model_training():\n    np.random.seed(42)\n    # Create dummy data\n    X = np.random.rand(100, 20)\n    y = np.random.randint(2, size=100)\n\n    # Initialize and train the model\n    model = FraudDetectionModel()\n    model.train(X, y)\n\n    assert model.model is not None\n\ndef test_model_prediction():\n    np.random.seed(42)\n    # Create dummy data\n    X = np.random.rand(10, 20)\n    y = np.random.randint(2, size=10)\n\n    # Initialize and train the model\n    model = FraudDetectionModel()\n    model.train(X, y)\n\n    # Make predictions\n    predictions = model.predict(X)\n\n    assert len(predictions) == len(X)\n\ndef test_model_save_load(tmp_path):\n    np.random.seed(42)\n    # Create dummy data\n    X = np.random.rand(10, 20)\n    y = np.random.randint(2, size=10)\n\n    # Initialize and train the model\n    model = FraudDetectionModel()\n    model.train(X, y)\n\n    # Save the model\n    model_filepath = tmp_path / \"test_model.pkl\"\n    model.save_model(model_filepath)\n\n    # Load the model and make predictions\n    new_model = FraudDetectionModel()\n    new_model.load_model(model_filepath)\n    predictions = new_model.predict(X)\n\n    assert len(predictions) == len(X)\n"
+ },
+ "findings": [],
+ "stats": {
+  "statements": 57,
+  "functions": 6,
+  "tests": 3,
+  "asserts": 3
+ },
+ "changed": true,
+ "rounds": 1,
+ "usd": 0.00077,
+ "log": [
+  {
+   "round": 1,
+   "prompt_tokens": 1571,
+   "completion_tokens": 1218,
+   "truncated": false,
+   "stop_reason": "end_turn",
+   "snapshot": "claude-haiku-5-5",
+   "answer": "```python\n# fraud_detection.py\nimport joblib\nimport numpy as np\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.datasets import make_classification\n\nclass FraudDetectionModel:\n    def __init__(self, model=None):\n        self.model = model if model else RandomForestClassifier(random_state=42)\n\n    def train(self, X, y):\n        self.model.fit(X, y)\n\n    def predict(self, X):\n        return self.model.predict(X)\n\n    def save_model(self, filepath):\n        joblib.dump(self.model, filepath)\n\n    def load_model(self, filepath):\n        self.model = joblib.load(filepath)\n\ndef main():\n    # Generate synthetic data\n    X, y = make_classification(n_samples=1000, n_features=20, n_informative=2, n_redundant=10, random_state=42)\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\n    # Train and save the model\n    model = FraudDetectionModel()\n    model.train(X_train, y_train)\n    model.save_model('fraud_model.pkl')\n\n    # Predict and evaluate\n    predictions = model.predict(X_test)\n    accuracy = np.mean(predictions == y_test)\n    print(f\"Model accuracy: {accuracy:.2f}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python\n# test_fraud_detection.py\nimport pytest\nimport numpy as np\nfrom fraud_detection import FraudDetectionModel\n\ndef test_model_training():\n    np.random.seed(42)\n    # Create dummy data\n    X = np.random.rand(100, 20)\n    y = np.random.randint(2, size=100)\n\n    # Initialize and train the model\n    model = FraudDetectionModel()\n    model.train(X, y)\n\n    assert model.model is not None\n\ndef test_model_prediction():\n    np.random.seed(42)\n    # Create dummy data\n    X = np.random.rand(10, 20)\n    y = np.random.randint(2, size=10)\n\n    # Initialize and train the model\n    model = FraudDetectionModel()\n    model.train(X, y)\n\n    # Make predictions\n    predictions = model.predict(X)\n\n    assert len(predictions) == len(X)\n\ndef test_model_save_load(tmp_path):\n    np.random.seed(42)\n    # Create dummy data\n    X = np.random.rand(10, 20)\n    y = np.random.randint(2, size=10)\n\n    # Initialize and train the model\n    model = FraudDetectionModel()\n    model.train(X, y)\n\n    # Save the model\n    model_filepath = tmp_path / \"test_model.pkl\"\n    model.save_model(model_filepath)\n\n    # Load the model and make predictions\n    new_model = FraudDetectionModel()\n    new_model.load_model(model_filepath)\n    predictions = new_model.predict(X)\n\n    assert len(predictions) == len(X)\n```",
+   "blocks_without_name": 0,
+   "left": 0
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_16",
+ "category": "some_fail",
+ "n_tests": 3,
+ "n_passed": 1,
+ "seconds": 5.5,
+ "outcomes": {
+  "fraud_detection/tests/test_data_preprocessing.py::test_feature_engineering": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_load_data": "FAILED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_clean_data": "FAILED"
+ },
+ "tail": "E       assert False\nE        +  where False = all(0    100.0\\n1    200.0\\nName: amount, dtype: float64 <= 195.0)\nE        +    where 195.0 = <bound method Series.quantile of 0    100.0\\n1    200.0\\nName: amount, dtype: float64>(0.95)\nE        +      where <bound method Series.quantile of 0    100.0\\n1    200.0\\nName: amount, dtype: float64> = 0    100.0\\n1    200.0\\nName: amount, dtype: float64.quantile\n\nfraud_detection\\tests\\test_data_preprocessing.py:17: AssertionError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_feature_engineering\nFAILED fraud_detection/tests/test_data_preprocessing.py::test_load_data - Fil...\nFAILED fraud_detection/tests/test_data_preprocessing.py::test_clean_data - as...\n2 failed, 1 passed in 4.40s"
+}

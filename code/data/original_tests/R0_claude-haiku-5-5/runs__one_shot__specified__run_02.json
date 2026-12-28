@@ -1,0 +1,11 @@
+{
+ "id": "runs/one_shot__specified/run_02",
+ "category": "collection_other",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 18.2,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py": "ERROR"
+ },
+ "tail": "\n=================================== ERRORS ====================================\n______________ ERROR collecting test_fraud_detection_pipeline.py ______________\ntest_fraud_detection_pipeline.py:4: in <module>\n    from fraud_detection_pipeline import load_data, preprocess_data, split_data, train_model, evaluate_model\nfraud_detection_pipeline.py:82: in <module>\n    def train_model(X_train, y_train, params: dict | None = None):\nE   TypeError: unsupported operand type(s) for |: 'type' and 'NoneType'\n=========================== short test summary info ===========================\nERROR test_fraud_detection_pipeline.py - TypeError: unsupported operand type(...\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 15.32s"
+}

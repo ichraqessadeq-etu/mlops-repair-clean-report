@@ -1,0 +1,14 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_01",
+ "category": "all_pass",
+ "n_tests": 4,
+ "n_passed": 4,
+ "seconds": 4.1,
+ "outcomes": {
+  "test/test_pipeline.py::test_load_credit_card_data": "PASSED",
+  "test/test_pipeline.py::test_train_random_forest": "PASSED",
+  "test/test_pipeline.py::test_evaluate_model": "PASSED",
+  "test/test_pipeline.py::test_detect_concept_drift": "PASSED"
+ },
+ "tail": "....                                                                     [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test/test_pipeline.py::test_load_credit_card_data\nPASSED test/test_pipeline.py::test_train_random_forest\nPASSED test/test_pipeline.py::test_evaluate_model\nPASSED test/test_pipeline.py::test_detect_concept_drift\n4 passed in 3.23s"
+}

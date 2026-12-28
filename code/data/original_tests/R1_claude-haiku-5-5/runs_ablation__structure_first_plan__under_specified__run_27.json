@@ -1,0 +1,16 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_27",
+ "category": "all_pass",
+ "n_tests": 6,
+ "n_passed": 6,
+ "seconds": 3.9,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_split_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_deploy_model": "PASSED"
+ },
+ "tail": "=================================== PASSES ====================================\n______________________________ test_deploy_model ______________________________\n---------------------------- Captured stdout call -----------------------------\nModel successfully deployed to test_deployed_model.pkl\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_split_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_deploy_model\n6 passed, 1 warning in 2.76s"
+}

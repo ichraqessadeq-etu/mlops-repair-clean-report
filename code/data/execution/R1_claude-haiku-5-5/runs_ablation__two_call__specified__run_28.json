@@ -1,0 +1,14 @@
+{
+ "id": "runs_ablation/two_call__specified/run_28",
+ "category": "some_fail",
+ "n_tests": 4,
+ "n_passed": 3,
+ "seconds": 7.8,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "FAILED"
+ },
+ "tail": "E        +  where 160 = len(           V1        V2\\n306  0.132488  0.621140\\n997  0.938412  0.480108\\n285  0.148141  0.982990\\n889  0.865945  0.66595...894  0.621169  0.112752\\n811  0.621665  0.622968\\n979  0.591065  0.176333\\n902  0.211455  0.512349\\n\\n[160 rows x 2 columns])\nE        +  and   40 = len(           V1        V2\\n299  0.960835  0.100233\\n642  0.983426  0.519985\\n172  0.199997  0.486272\\n958  0.853606  0.29772...904  0.876027  0.549419\\n935  0.820022  0.823990\\n937  0.150935  0.457389\\n964  0.322334  0.552686\\n203  0.179604  0.860311)\nE        +  and   1000 = len(           V1        V2  Class\\n0    0.548814  0.592880      0\\n1    0.715189  0.010064      0\\n2    0.602763  0.475826  ...1\\n997  0.938412  0.480108      1\\n998  0.228647  0.643864      1\\n999  0.677141  0.501773      1\\n\\n[1000 rows x 3 columns])\n\ntest_pipeline.py:27: AssertionError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nFAILED test_pipeline.py::test_preprocess_data - assert (160 + 40) == 1000\n1 failed, 3 passed in 6.57s"
+}

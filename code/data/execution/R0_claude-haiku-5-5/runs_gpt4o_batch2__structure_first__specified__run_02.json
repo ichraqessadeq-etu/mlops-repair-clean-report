@@ -1,0 +1,19 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_02",
+ "category": "all_pass",
+ "n_tests": 9,
+ "n_passed": 9,
+ "seconds": 9.9,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_file": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data_splits_all_rows": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data_missing_target": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift_no_drift": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift_with_shift": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift_mismatched_columns": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED"
+ },
+ "tail": "=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_load_data_missing_file\nPASSED tests/test_pipeline.py::test_preprocess_data_splits_all_rows\nPASSED tests/test_pipeline.py::test_preprocess_data_missing_target\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_detect_concept_drift_no_drift\nPASSED tests/test_pipeline.py::test_detect_concept_drift_with_shift\nPASSED tests/test_pipeline.py::test_detect_concept_drift_mismatched_columns\nPASSED tests/test_pipeline.py::test_evaluate_model\n9 passed in 7.36s"
+}

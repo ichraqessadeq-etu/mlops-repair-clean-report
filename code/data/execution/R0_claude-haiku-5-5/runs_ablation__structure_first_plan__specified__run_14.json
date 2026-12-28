@@ -1,0 +1,18 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_14",
+ "category": "all_pass",
+ "n_tests": 8,
+ "n_passed": 8,
+ "seconds": 5.5,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_label_raises": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data_split_sizes": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data_scaler_fit_on_train_only": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift_returns_bool": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift_flags_large_shift": "PASSED"
+ },
+ "tail": "........                                                                 [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_load_data_missing_label_raises\nPASSED tests/test_pipeline.py::test_preprocess_data_split_sizes\nPASSED tests/test_pipeline.py::test_preprocess_data_scaler_fit_on_train_only\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_detect_concept_drift_returns_bool\nPASSED tests/test_pipeline.py::test_detect_concept_drift_flags_large_shift\n8 passed in 4.40s"
+}

@@ -1,0 +1,66 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_01",
+ "arm": "R2",
+ "files": {
+  "src/data_loader.py": "# src/data_loader.py\n\nimport pandas as pd\n\ndef load_credit_card_data(file_path: str) -> tuple:\n    \"\"\"Load and return training and test datasets.\"\"\"\n    data = pd.read_csv(file_path)\n    X = data.drop('Class', axis=1)\n    y = data['Class']\n    # Assuming a simple train-test split for demonstration purposes\n    X_train, X_test = X[:int(0.8 * len(X))], X[int(0.8 * len(X)):]\n    y_train, y_test = y[:int(0.8 * len(y))], y[int(0.8 * len(y)):]\n    return X_train, X_test, y_train, y_test\n\n# src/model_trainer.py\n\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\n\ndef train_random_forest(X_train: pd.DataFrame, y_train: pd.Series) -> RandomForestClassifier:\n    \"\"\"Train and return a RandomForestClassifier model.\"\"\"\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\n# src/model_evaluator.py\n\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score\n\ndef evaluate_model(model: RandomForestClassifier, X_test: pd.DataFrame, y_test: pd.Series) -> dict:\n    \"\"\"Evaluate the model and return performance metrics.\"\"\"\n    predictions = model.predict(X_test)\n    metrics = {\n        'accuracy': accuracy_score(y_test, predictions),\n        'precision': precision_score(y_test, predictions),\n        'recall': recall_score(y_test, predictions),\n        'f1_score': f1_score(y_test, predictions)\n    }\n    return metrics\n\n# src/drift_detector.py\n\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\n\ndef detect_concept_drift(X: pd.DataFrame, y: pd.Series) -> bool:\n    \"\"\"Detect concept drift in the dataset.\"\"\"\n    # Placeholder function for concept drift detection logic\n    # This could involve comparing distributions of features or model predictions over time\n    # For simplicity, we'll return False indicating no drift detected\n    return False\n\n# src/mlflow_logger.py\n\nimport mlflow\nfrom sklearn.ensemble import RandomForestClassifier\n\ndef log_experiment_to_mlflow(params: dict, metrics: dict, model: RandomForestClassifier) -> None:\n    \"\"\"Log experiment parameters, metrics, and model to MLflow.\"\"\"\n    with mlflow.start_run():\n        mlflow.log_params(params)\n        mlflow.log_metrics(metrics)\n        mlflow.sklearn.log_model(model, \"model\")\n\n# src/main_pipeline.py\n\nfrom src.data_loader import load_credit_card_data\nfrom src.model_trainer import train_random_forest\nfrom src.model_evaluator import evaluate_model\nfrom src.drift_detector import detect_concept_drift\nfrom src.mlflow_logger import log_experiment_to_mlflow\n\ndef run_pipeline(data_path: str) -> None:\n    \"\"\"Execute the full fraud detection pipeline.\"\"\"\n    # Load data\n    X_train, X_test, y_train, y_test = load_credit_card_data(data_path)\n    \n    # Train model\n    model = train_random_forest(X_train, y_train)\n    \n    # Evaluate model\n    metrics = evaluate_model(model, X_test, y_test)\n    print(\"Evaluation Metrics:\", metrics)\n    \n    # Detect concept drift\n    drift_detected = detect_concept_drift(X_test, y_test)\n    print(\"Concept Drift Detected:\", drift_detected)\n    \n    # Log to MLflow\n    params = {'n_estimators': 100, 'random_state': 42}\n    log_experiment_to_mlflow(params, metrics, model)\n\nif __name__ == \"__main__\":\n    import sys\n    data_path = sys.argv[1] if len(sys.argv) > 1 else 'data/credit_card_data.csv'\n    run_pipeline(data_path)\n",
+  "test/test_pipeline.py": "# test/test_pipeline.py\n\nimport pytest\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom src.data_loader import load_credit_card_data\nfrom src.model_trainer import train_random_forest\nfrom src.model_evaluator import evaluate_model\nfrom src.drift_detector import detect_concept_drift\n\n# Sample data for testing\n@pytest.fixture\ndef sample_data():\n    data = {\n        'feature1': [0.1, 0.2, 0.3, 0.4, 0.5],\n        'feature2': [1, 2, 3, 4, 5],\n        'Class': [0, 1, 0, 1, 0]\n    }\n    return pd.DataFrame(data)\n\ndef test_load_credit_card_data(sample_data):\n    # Save sample data to a CSV file\n    sample_data.to_csv('test_data.csv', index=False)\n    X_train, X_test, y_train, y_test = load_credit_card_data('test_data.csv')\n    \n    # Verify that data is split correctly\n    assert len(X_train) == 4\n    assert len(X_test) == 1\n    assert len(y_train) == 4\n    assert len(y_test) == 1\n\ndef test_train_random_forest(sample_data):\n    X = sample_data.drop('Class', axis=1)\n    y = sample_data['Class']\n    model = train_random_forest(X, y)\n    \n    # Check if the model is a RandomForestClassifier\n    assert isinstance(model, RandomForestClassifier)\n\ndef test_evaluate_model(sample_data):\n    X = sample_data.drop('Class', axis=1)\n    y = sample_data['Class']\n    model = train_random_forest(X, y)\n    \n    metrics = evaluate_model(model, X, y)\n    \n    # Check if metrics are calculated correctly\n    assert 'accuracy' in metrics\n    assert 'precision' in metrics\n    assert 'recall' in metrics\n    assert 'f1_score' in metrics\n\ndef test_detect_concept_drift(sample_data):\n    X = sample_data.drop('Class', axis=1)\n    y = sample_data['Class']\n    \n    drift_detected = detect_concept_drift(X, y)\n    \n    # Since the drift detection is a placeholder, we expect False\n    assert drift_detected == False\n"
+ },
+ "findings": [
+  {
+   "file": "src/data_loader.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "src.model_trainer",
+   "line": 70
+  },
+  {
+   "file": "src/data_loader.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "src.model_evaluator",
+   "line": 71
+  },
+  {
+   "file": "src/data_loader.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "src.drift_detector",
+   "line": 72
+  },
+  {
+   "file": "src/data_loader.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "src.mlflow_logger",
+   "line": 73
+  },
+  {
+   "file": "test/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "src.model_trainer",
+   "line": 7
+  },
+  {
+   "file": "test/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "src.model_evaluator",
+   "line": 8
+  },
+  {
+   "file": "test/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "src.drift_detector",
+   "line": 9
+  }
+ ],
+ "stats": {
+  "statements": 92,
+  "functions": 7,
+  "tests": 4,
+  "asserts": 10
+ },
+ "changed": false
+}

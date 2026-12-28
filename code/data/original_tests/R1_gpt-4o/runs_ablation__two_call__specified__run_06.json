@@ -1,0 +1,15 @@
+{
+ "id": "runs_ablation/two_call__specified/run_06",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 3,
+ "seconds": 12.1,
+ "outcomes": {
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_log_to_mlflow": "ERROR",
+  "test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\pandas\\io\\common.py:707: FileNotFoundError\n------------------------------ Captured log call ------------------------------\nERROR    pipeline_module:pipeline_module.py:21 Failed to load data: [Errno 2] No such file or directory: 'sample_data.csv'\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nERROR test_pipeline.py::test_log_to_mlflow\nFAILED test_pipeline.py::test_load_data - FileNotFoundError: [Errno 2] No suc...\n1 failed, 3 passed, 1 error in 10.29s"
+}

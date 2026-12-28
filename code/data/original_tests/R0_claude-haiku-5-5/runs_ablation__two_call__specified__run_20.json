@@ -1,0 +1,14 @@
+{
+ "id": "runs_ablation/two_call__specified/run_20",
+ "category": "some_fail",
+ "n_tests": 4,
+ "n_passed": 3,
+ "seconds": 12.7,
+ "outcomes": {
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "    errors=kwds.get(\"encoding_errors\", \"strict\"),\n  File \"C:\\Users\\user\\AppData\\Roaming\\Python\\Python37\\site-packages\\pandas\\io\\common.py\", line 707, in get_handle\n    newline=\"\",\nFileNotFoundError: [Errno 2] No such file or directory: 'sample_creditcard.csv'\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nSKIPPED [1] test_pipeline.py:38: This test requires integration with MLFlow tracking server.\nFAILED test_pipeline.py::test_load_data - FileNotFoundError: [Errno 2] No suc...\n1 failed, 3 passed, 1 skipped in 10.91s"
+}

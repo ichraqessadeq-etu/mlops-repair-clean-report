@@ -1,0 +1,20 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_27",
+ "category": "all_pass",
+ "n_tests": 10,
+ "n_passed": 10,
+ "seconds": 8.5,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_missing_file": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data_keeps_target_unscaled": "PASSED",
+  "test_pipeline.py::test_preprocess_data_missing_target": "PASSED",
+  "test_pipeline.py::test_split_data": "PASSED",
+  "test_pipeline.py::test_split_data_missing_target": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_deploy_model": "PASSED"
+ },
+ "tail": "=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_load_data_missing_file\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_preprocess_data_keeps_target_unscaled\nPASSED test_pipeline.py::test_preprocess_data_missing_target\nPASSED test_pipeline.py::test_split_data\nPASSED test_pipeline.py::test_split_data_missing_target\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_deploy_model\n10 passed in 6.12s"
+}

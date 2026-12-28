@@ -1,0 +1,16 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_03",
+ "category": "some_fail",
+ "n_tests": 6,
+ "n_passed": 1,
+ "seconds": 15.6,
+ "outcomes": {
+  "test_pipeline.py::test_detect_concept_drift": "PASSED",
+  "test_pipeline.py::test_load_data": "FAILED",
+  "test_pipeline.py::test_preprocess_data": "FAILED",
+  "test_pipeline.py::test_train_model": "FAILED",
+  "test_pipeline.py::test_evaluate_model": "FAILED",
+  "test_pipeline.py::test_log_to_mlflow": "FAILED"
+ },
+ "tail": "E       NameError: name 'mlflow' is not defined\n\ntest_pipeline.py:62: NameError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_detect_concept_drift\nFAILED test_pipeline.py::test_load_data - FileNotFoundError: [Errno 2] No suc...\nFAILED test_pipeline.py::test_preprocess_data - FileNotFoundError: [Errno 2] ...\nFAILED test_pipeline.py::test_train_model - FileNotFoundError: [Errno 2] No s...\nFAILED test_pipeline.py::test_evaluate_model - FileNotFoundError: [Errno 2] N...\nFAILED test_pipeline.py::test_log_to_mlflow - NameError: name 'mlflow' is not...\n5 failed, 1 passed in 13.51s"
+}

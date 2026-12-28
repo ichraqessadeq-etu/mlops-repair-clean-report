@@ -1,0 +1,19 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_23",
+ "category": "all_pass",
+ "n_tests": 9,
+ "n_passed": 9,
+ "seconds": 7.6,
+ "outcomes": {
+  "fraud_detection/tests/test_pipeline.py::test_load_data": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_load_data_missing_file": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_load_data_missing_target": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_train_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_detect_concept_drift_no_drift_on_same_distribution": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_detect_concept_drift_detects_shift": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_detect_concept_drift_missing_feature_raises": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_detect_concept_drift_empty_reference_raises": "PASSED"
+ },
+ "tail": "=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_pipeline.py::test_load_data\nPASSED fraud_detection/tests/test_pipeline.py::test_load_data_missing_file\nPASSED fraud_detection/tests/test_pipeline.py::test_load_data_missing_target\nPASSED fraud_detection/tests/test_pipeline.py::test_train_model\nPASSED fraud_detection/tests/test_pipeline.py::test_evaluate_model\nPASSED fraud_detection/tests/test_pipeline.py::test_detect_concept_drift_no_drift_on_same_distribution\nPASSED fraud_detection/tests/test_pipeline.py::test_detect_concept_drift_detects_shift\nPASSED fraud_detection/tests/test_pipeline.py::test_detect_concept_drift_missing_feature_raises\nPASSED fraud_detection/tests/test_pipeline.py::test_detect_concept_drift_empty_reference_raises\n9 passed in 6.37s"
+}

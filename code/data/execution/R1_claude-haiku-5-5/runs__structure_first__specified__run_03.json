@@ -1,0 +1,16 @@
+{
+ "id": "runs/structure_first__specified/run_03",
+ "category": "all_pass",
+ "n_tests": 6,
+ "n_passed": 6,
+ "seconds": 7.1,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_log_to_mlflow": "PASSED",
+  "test_pipeline.py::test_detect_concept_drift": "PASSED"
+ },
+ "tail": "__________________________ test_detect_concept_drift __________________________\n---------------------------- Captured stdout call -----------------------------\nConcept drift detected\nNo concept drift detected\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_log_to_mlflow\nPASSED test_pipeline.py::test_detect_concept_drift\n6 passed in 5.98s"
+}

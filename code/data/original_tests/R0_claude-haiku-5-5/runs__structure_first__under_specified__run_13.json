@@ -1,0 +1,16 @@
+{
+ "id": "runs/structure_first__under_specified/run_13",
+ "category": "some_fail",
+ "n_tests": 6,
+ "n_passed": 4,
+ "seconds": 9.9,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_clean_data": "PASSED",
+  "test_pipeline.py::test_generate_features": "PASSED",
+  "test_pipeline.py::test_deploy_model": "PASSED",
+  "test_pipeline.py::test_train_model": "FAILED",
+  "test_pipeline.py::test_evaluate_model": "FAILED"
+ },
+ "tail": "E               TypeError: Singleton array array('target', dtype='<U6') cannot be considered a valid collection.\n\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\sklearn\\utils\\validation.py:270: TypeError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_clean_data\nPASSED test_pipeline.py::test_generate_features\nPASSED test_pipeline.py::test_deploy_model\nFAILED test_pipeline.py::test_train_model - TypeError: Singleton array array(...\nFAILED test_pipeline.py::test_evaluate_model - TypeError: Singleton array arr...\n2 failed, 4 passed in 7.45s"
+}

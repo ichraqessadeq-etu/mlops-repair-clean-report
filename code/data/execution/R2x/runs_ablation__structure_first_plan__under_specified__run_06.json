@@ -1,0 +1,15 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_06",
+ "category": "all_pass",
+ "n_tests": 5,
+ "n_passed": 5,
+ "seconds": 4.6,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_save_model": "PASSED"
+ },
+ "tail": "_______________________________ test_save_model _______________________________\n---------------------------- Captured stdout call -----------------------------\nData preprocessed: 4 training samples, 1 test samples\nModel training completed.\nModel saved to C:\\Users\\user\\AppData\\Local\\Temp\\pytest-of-user\\pytest-97\\test_save_model0\\model.joblib\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_save_model\n5 passed in 3.48s"
+}

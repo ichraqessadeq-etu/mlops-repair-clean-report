@@ -1,0 +1,20 @@
+{
+ "id": "runs_ablation/two_call__under_specified/run_14",
+ "category": "all_pass",
+ "n_tests": 10,
+ "n_passed": 10,
+ "seconds": 11.5,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_load_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data_missing_file": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data_missing_target": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_requires_load": "PASSED",
+  "test_fraud_detection_pipeline.py::test_train_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_evaluate_requires_training": "PASSED",
+  "test_fraud_detection_pipeline.py::test_evaluate_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_save_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_run_pipeline_saves_metrics": "PASSED"
+ },
+ "tail": "=========================== short test summary info ===========================\nPASSED test_fraud_detection_pipeline.py::test_load_data\nPASSED test_fraud_detection_pipeline.py::test_load_data_missing_file\nPASSED test_fraud_detection_pipeline.py::test_load_data_missing_target\nPASSED test_fraud_detection_pipeline.py::test_preprocess_data\nPASSED test_fraud_detection_pipeline.py::test_preprocess_requires_load\nPASSED test_fraud_detection_pipeline.py::test_train_model\nPASSED test_fraud_detection_pipeline.py::test_evaluate_requires_training\nPASSED test_fraud_detection_pipeline.py::test_evaluate_model\nPASSED test_fraud_detection_pipeline.py::test_save_model\nPASSED test_fraud_detection_pipeline.py::test_run_pipeline_saves_metrics\n10 passed in 8.93s"
+}

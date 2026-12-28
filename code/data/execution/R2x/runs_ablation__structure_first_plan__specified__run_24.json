@@ -1,0 +1,11 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_24",
+ "category": "collection_syntax_error",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 1.2,
+ "outcomes": {
+  "tests/test_pipeline.py": "ERROR"
+ },
+ "tail": "..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\_pytest\\assertion\\rewrite.py:186: in exec_module\n    exec(co, module.__dict__)\ntests\\test_pipeline.py:2: in <module>\n    from src.data_loader import load_data\nE     File \"C:\\Users\\user\\AppData\\Local\\Temp\\icais_ext\\R2x\\runs_ablation__structure_first_plan__specified__run_24\\src\\data_loader.py\", line 91\nE       name: CI/CD Pipeline\nE                          ^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ===========================\nERROR tests/test_pipeline.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.27s"
+}

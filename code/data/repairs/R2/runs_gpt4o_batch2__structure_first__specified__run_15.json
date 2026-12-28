@@ -1,0 +1,38 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_15",
+ "arm": "R2",
+ "files": {
+  "src/data_loader.py": "# src/data_loader.py\nimport pandas as pd\nfrom typing import Tuple\n\ndef load_data(file_path: str) -> Tuple[pd.DataFrame, pd.Series]:\n    \"\"\"Load dataset from a file.\"\"\"\n    data = pd.read_csv(file_path)\n    X = data.drop('Class', axis=1)\n    y = data['Class']\n    return X, y\n\n# src/model.py\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score\n\ndef train_model(X_train, y_train) -> RandomForestClassifier:\n    \"\"\"Train a RandomForestClassifier model.\"\"\"\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\ndef detect_concept_drift(old_data, new_data) -> bool:\n    \"\"\"Detect concept drift between old and new datasets.\"\"\"\n    old_mean = old_data.mean()\n    new_mean = new_data.mean()\n    drift_detected = (abs(new_mean - old_mean) > 0.1 * old_mean).any()\n    return drift_detected\n\n# src/evaluation.py\nfrom sklearn.metrics import classification_report\n\ndef evaluate_model(model, X_test, y_test) -> dict:\n    \"\"\"Evaluate the model and return performance metrics.\"\"\"\n    predictions = model.predict(X_test)\n    report = classification_report(y_test, predictions, output_dict=True)\n    return report\n\n# src/mlflow_logger.py\nimport mlflow\n\ndef log_metrics_to_mlflow(metrics: dict) -> None:\n    \"\"\"Log performance metrics to MLflow.\"\"\"\n    for key, value in metrics.items():\n        if isinstance(value, dict):\n            for sub_key, sub_value in value.items():\n                mlflow.log_metric(f\"{key}_{sub_key}\", sub_value)\n        else:\n            mlflow.log_metric(key, value)\n\ndef log_model_to_mlflow(model) -> None:\n    \"\"\"Log the trained model to MLflow.\"\"\"\n    mlflow.sklearn.log_model(model, \"random_forest_model\")\n\n# src/pipeline.py\nfrom sklearn.model_selection import train_test_split\n\ndef run_pipeline(data_path: str) -> None:\n    \"\"\"Load data, train the model, evaluate it, and log results to MLflow.\"\"\"\n    X, y = load_data(data_path)\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    \n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n    \n    drift_detected = detect_concept_drift(X_train, X_test)\n    if drift_detected:\n        print(\"Warning: Concept drift detected!\")\n    \n    mlflow.start_run()\n    log_metrics_to_mlflow(metrics)\n    log_model_to_mlflow(model)\n    mlflow.end_run()\n",
+  "tests/test_pipeline.py": "# tests/test_pipeline.py\nimport pytest\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.datasets import make_classification\nfrom src.data_loader import load_data\nfrom src.model import train_model, detect_concept_drift\nfrom src.evaluation import evaluate_model\nfrom src.pipeline import run_pipeline\n\n@pytest.fixture\ndef sample_data():\n    \"\"\"Create a sample dataset for testing.\"\"\"\n    X, y = make_classification(n_samples=100, n_features=20, n_classes=2, random_state=42)\n    data = pd.DataFrame(X, columns=[f\"feature_{i}\" for i in range(X.shape[1])])\n    data['Class'] = y\n    return data\n\ndef test_load_data(sample_data, tmp_path):\n    \"\"\"Test the data loading function.\"\"\"\n    file_path = tmp_path / \"sample_data.csv\"\n    sample_data.to_csv(file_path, index=False)\n    X, y = load_data(file_path)\n    assert not X.empty\n    assert not y.empty\n    assert 'Class' not in X.columns\n\ndef test_train_model(sample_data):\n    \"\"\"Test the model training function.\"\"\"\n    X = sample_data.drop('Class', axis=1)\n    y = sample_data['Class']\n    model = train_model(X, y)\n    assert isinstance(model, RandomForestClassifier)\n    assert hasattr(model, \"predict\")\n\ndef test_evaluate_model(sample_data):\n    \"\"\"Test the model evaluation function.\"\"\"\n    X = sample_data.drop('Class', axis=1)\n    y = sample_data['Class']\n    model = train_model(X, y)\n    metrics = evaluate_model(model, X, y)\n    assert isinstance(metrics, dict)\n    assert 'accuracy' in metrics['accuracy']\n\ndef test_detect_concept_drift(sample_data):\n    \"\"\"Test the concept drift detection function.\"\"\"\n    X = sample_data.drop('Class', axis=1)\n    drift = detect_concept_drift(X, X*1.1)\n    assert drift is True\n\ndef test_run_pipeline(sample_data, tmp_path):\n    \"\"\"Test the entire pipeline.\"\"\"\n    file_path = tmp_path / \"sample_data.csv\"\n    sample_data.to_csv(file_path, index=False)\n    run_pipeline(file_path)\n"
+ },
+ "findings": [
+  {
+   "file": "tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "src.model",
+   "line": 7
+  },
+  {
+   "file": "tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "src.evaluation",
+   "line": 8
+  },
+  {
+   "file": "tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "src.pipeline",
+   "line": 9
+  }
+ ],
+ "stats": {
+  "statements": 100,
+  "functions": 8,
+  "tests": 5,
+  "asserts": 8
+ },
+ "changed": false
+}

@@ -1,0 +1,16 @@
+{
+ "id": "runs_gpt4o_batch2/one_shot__under_specified/run_07",
+ "arm": "R2",
+ "files": {
+  "pipeline.py": "# pipeline.py\n\nimport joblib\nfrom sklearn.datasets import make_classification\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\n\nclass FraudDetectionPipeline:\n    def __init__(self):\n        self.model = RandomForestClassifier(random_state=42)\n\n    def load_data(self):\n        # Example using synthetic data; replace with actual data loading\n        X, y = make_classification(n_samples=1000, n_features=20, n_classes=2, random_state=42)\n        return train_test_split(X, y, test_size=0.3, random_state=42)\n\n    def train(self, X_train, y_train):\n        self.model.fit(X_train, y_train)\n\n    def evaluate(self, X_test, y_test):\n        predictions = self.model.predict(X_test)\n        return accuracy_score(y_test, predictions)\n\n    def save_model(self, file_path):\n        joblib.dump(self.model, file_path)\n\n    def run_pipeline(self, model_path='fraud_model.pkl'):\n        X_train, X_test, y_train, y_test = self.load_data()\n        self.train(X_train, y_train)\n        accuracy = self.evaluate(X_test, y_test)\n        print(f'Model accuracy: {accuracy}')\n        self.save_model(model_path)\n\nif __name__ == '__main__':\n    pipeline = FraudDetectionPipeline()\n    pipeline.run_pipeline()\n",
+  "test_pipeline.py": "# test_pipeline.py\n\nimport pytest\nfrom pipeline import FraudDetectionPipeline\n\n@pytest.fixture\ndef pipeline():\n    return FraudDetectionPipeline()\n\ndef test_load_data(pipeline):\n    X_train, X_test, y_train, y_test = pipeline.load_data()\n    assert X_train.shape[0] > 0\n    assert X_test.shape[0] > 0\n    assert len(y_train) > 0\n    assert len(y_test) > 0\n\ndef test_train(pipeline):\n    X_train, X_test, y_train, y_test = pipeline.load_data()\n    pipeline.train(X_train, y_train)\n    assert pipeline.model is not None\n\ndef test_evaluate(pipeline):\n    X_train, X_test, y_train, y_test = pipeline.load_data()\n    pipeline.train(X_train, y_train)\n    accuracy = pipeline.evaluate(X_test, y_test)\n    assert 0 <= accuracy <= 1\n\ndef test_save_model(pipeline, tmp_path):\n    model_path = tmp_path / \"model.pkl\"\n    pipeline.run_pipeline(model_path)\n    assert model_path.exists()\n"
+ },
+ "findings": [],
+ "stats": {
+  "statements": 50,
+  "functions": 7,
+  "tests": 4,
+  "asserts": 7
+ },
+ "changed": true
+}

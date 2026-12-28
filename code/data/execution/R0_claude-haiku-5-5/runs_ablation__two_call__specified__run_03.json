@@ -1,0 +1,16 @@
+{
+ "id": "runs_ablation/two_call__specified/run_03",
+ "category": "all_pass",
+ "n_tests": 6,
+ "n_passed": 6,
+ "seconds": 16.9,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data_balances_classes": "PASSED",
+  "test_pipeline.py::test_preprocess_data_downsamples_majority": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_log_experiment_logs_to_mlflow": "PASSED"
+ },
+ "tail": "    _warn_prf(average, modifier, msg_start, len(result))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_preprocess_data_balances_classes\nPASSED test_pipeline.py::test_preprocess_data_downsamples_majority\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_log_experiment_logs_to_mlflow\n6 passed, 6 warnings in 14.31s"
+}

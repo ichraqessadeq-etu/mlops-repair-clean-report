@@ -1,0 +1,15 @@
+{
+ "id": "runs_ablation/two_call__under_specified/run_14",
+ "category": "all_pass",
+ "n_tests": 5,
+ "n_passed": 5,
+ "seconds": 4.5,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_load_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_train_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_evaluate_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_save_model": "PASSED"
+ },
+ "tail": ".....                                                                    [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_fraud_detection_pipeline.py::test_load_data\nPASSED test_fraud_detection_pipeline.py::test_preprocess_data\nPASSED test_fraud_detection_pipeline.py::test_train_model\nPASSED test_fraud_detection_pipeline.py::test_evaluate_model\nPASSED test_fraud_detection_pipeline.py::test_save_model\n5 passed in 3.40s"
+}

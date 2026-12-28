@@ -1,0 +1,15 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_13",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 4,
+ "seconds": 14.4,
+ "outcomes": {
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_log_to_mlflow": "PASSED",
+  "test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": ">           raise ValueError(f\"Error loading data from {file_path}: {e}\")\nE           ValueError: Error loading data from data/test_dataset.csv: [Errno 2] No such file or directory: 'data/test_dataset.csv'\n\npipeline.py:15: ValueError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_log_to_mlflow\nFAILED test_pipeline.py::test_load_data - ValueError: Error loading data from...\n1 failed, 4 passed in 13.31s"
+}

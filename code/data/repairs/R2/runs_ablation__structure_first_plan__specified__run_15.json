@@ -1,0 +1,31 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_15",
+ "arm": "R2",
+ "files": {
+  "pipeline.py": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import classification_report, accuracy_score\nfrom imblearn.over_sampling import SMOTE\nimport mlflow\nimport numpy as np\n\ndef load_data(file_path: str) -> tuple:\n    \"\"\"Load the dataset from the given file path.\"\"\"\n    data = pd.read_csv(file_path)\n    X = data.drop('Class', axis=1)\n    y = data['Class']\n    return X, y\n\ndef preprocess_data(X, y) -> tuple:\n    \"\"\"Preprocess the data, handle imbalanced classes.\"\"\"\n    smote = SMOTE(random_state=42)\n    X_resampled, y_resampled = smote.fit_resample(X, y)\n    X_train, X_test, y_train, y_test = train_test_split(X_resampled, y_resampled, test_size=0.2, random_state=42)\n    return X_train, X_test, y_train, y_test\n\ndef train_model(X_train, y_train) -> RandomForestClassifier:\n    \"\"\"Train the RandomForestClassifier model.\"\"\"\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\ndef evaluate_model(model, X_test, y_test) -> dict:\n    \"\"\"Evaluate the model and return evaluation metrics.\"\"\"\n    y_pred = model.predict(X_test)\n    accuracy = accuracy_score(y_test, y_pred)\n    report = classification_report(y_test, y_pred, output_dict=True)\n    return {'accuracy': accuracy, 'report': report}\n\ndef log_to_mlflow(metrics: dict, model: RandomForestClassifier, params: dict) -> None:\n    \"\"\"Log the model and metrics to MLflow.\"\"\"\n    mlflow.set_experiment(\"Fraud Detection\")\n    with mlflow.start_run():\n        mlflow.log_params(params)\n        mlflow.log_metrics(metrics)\n        mlflow.sklearn.log_model(model, \"model\")\n\ndef detect_concept_drift(reference_data, current_data) -> bool:\n    \"\"\"Detect concept drift between reference and current data.\"\"\"\n    reference_mean = np.mean(reference_data, axis=0)\n    current_mean = np.mean(current_data, axis=0)\n    drift_detected = np.linalg.norm(reference_mean - current_mean) > 0.1  # arbitrary threshold\n    return drift_detected\n\ndef main(file_path: str) -> None:\n    \"\"\"Main function to execute the pipeline.\"\"\"\n    # Load and preprocess data\n    X, y = load_data(file_path)\n    X_train, X_test, y_train, y_test = preprocess_data(X, y)\n\n    # Train model\n    model = train_model(X_train, y_train)\n\n    # Evaluate model\n    metrics = evaluate_model(model, X_test, y_test)\n    print(\"Evaluation Metrics:\", metrics)\n\n    # Log to MLflow\n    params = {'n_estimators': 100, 'random_state': 42}\n    log_to_mlflow(metrics, model, params)\n\n    # Detect concept drift (example use)\n    drift_detected = detect_concept_drift(X_train, X_test)\n    print(\"Concept Drift Detected:\", drift_detected)\n\nif __name__ == \"__main__\":\n    import argparse\n    parser = argparse.ArgumentParser(description=\"Fraud Detection Pipeline\")\n    parser.add_argument('--file-path', type=str, required=True, help='Path to the dataset file')\n    args = parser.parse_args()\n    main(args.file_path)\n",
+  "test_pipeline.py": "import pytest\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom fraud_detection_pipeline.pipeline import load_data, preprocess_data, train_model, evaluate_model\n\n@pytest.fixture\ndef sample_data():\n    \"\"\"Fixture for sample dataset.\"\"\"\n    data = {\n        'feature1': [1, 2, 3, 4],\n        'feature2': [5, 6, 7, 8],\n        'Class': [0, 1, 0, 1]\n    }\n    return pd.DataFrame(data)\n\ndef test_load_data(sample_data, tmpdir):\n    \"\"\"Test the data loading function.\"\"\"\n    file_path = tmpdir.join(\"sample.csv\")\n    sample_data.to_csv(file_path, index=False)\n\n    X, y = load_data(str(file_path))\n    assert not X.empty, \"Features should not be empty\"\n    assert y.shape[0] == sample_data.shape[0], \"Labels should have the same number of rows as input data\"\n\ndef test_preprocess_data(sample_data):\n    \"\"\"Test the data preprocessing function.\"\"\"\n    X = sample_data.drop('Class', axis=1)\n    y = sample_data['Class']\n    X_train, X_test, y_train, y_test = preprocess_data(X, y)\n\n    assert len(X_train) > 0, \"X_train should not be empty\"\n    assert len(y_train) > 0, \"y_train should not be empty\"\n    assert len(X_test) > 0, \"X_test should not be empty\"\n    assert len(y_test) > 0, \"y_test should not be empty\"\n\ndef test_train_model(sample_data):\n    \"\"\"Test the model training function.\"\"\"\n    X = sample_data.drop('Class', axis=1)\n    y = sample_data['Class']\n    X_train, X_test, y_train, y_test = preprocess_data(X, y)\n\n    model = train_model(X_train, y_train)\n    assert isinstance(model, RandomForestClassifier), \"Model should be an instance of RandomForestClassifier\"\n\ndef test_evaluate_model(sample_data):\n    \"\"\"Test the model evaluation function.\"\"\"\n    X = sample_data.drop('Class', axis=1)\n    y = sample_data['Class']\n    X_train, X_test, y_train, y_test = preprocess_data(X, y)\n\n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n\n    assert 'accuracy' in metrics, \"Metrics should include accuracy\"\n    assert isinstance(metrics['report'], dict), \"Classification report should be a dictionary\"\n"
+ },
+ "findings": [
+  {
+   "file": "pipeline.py",
+   "cls": "X2",
+   "rule": "X2_unpinned_package",
+   "detail": "imblearn.over_sampling",
+   "line": 5
+  },
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection_pipeline.pipeline",
+   "line": 4
+  }
+ ],
+ "stats": {
+  "statements": 100,
+  "functions": 8,
+  "tests": 4,
+  "asserts": 9
+ },
+ "changed": false
+}

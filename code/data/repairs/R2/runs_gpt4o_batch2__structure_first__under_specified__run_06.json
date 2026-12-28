@@ -1,0 +1,38 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_06",
+ "arm": "R2",
+ "files": {
+  "fraud_detection/pipeline/data_preprocessing.py": "# fraud_detection/pipeline/data_preprocessing.py\n\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndef load_data(file_path: str) -> pd.DataFrame:\n    \"\"\"Load data from a file.\"\"\"\n    data = pd.read_csv(file_path)\n    print(\"Data loaded successfully.\")\n    return data\n\ndef clean_data(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Clean the data.\"\"\"\n    # Example cleaning steps\n    data = data.dropna()\n    print(\"Data cleaned successfully.\")\n    return data\n\ndef split_data(data: pd.DataFrame, test_size: float) -> (pd.DataFrame, pd.DataFrame):\n    \"\"\"Split the data into training and test sets.\"\"\"\n    train, test = train_test_split(data, test_size=test_size, random_state=42)\n    print(\"Data split into train and test sets.\")\n    return train, test\n\n\n# fraud_detection/pipeline/feature_engineering.py\n\nfrom sklearn.feature_selection import SelectKBest, f_classif\n\ndef generate_features(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Generate features from the data.\"\"\"\n    # Example: Assuming the last column is the label\n    features = data.iloc[:, :-1]\n    print(\"Features generated.\")\n    return features\n\ndef select_features(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Select important features.\"\"\"\n    X = data.iloc[:, :-1]\n    y = data.iloc[:, -1]\n    selector = SelectKBest(score_func=f_classif, k=10)\n    X_new = selector.fit_transform(X, y)\n    print(\"Important features selected.\")\n    return X_new\n\n\n# fraud_detection/pipeline/model_training.py\n\nfrom sklearn.ensemble import RandomForestClassifier\nimport joblib\n\ndef train_model(features: pd.DataFrame, labels: pd.Series) -> RandomForestClassifier:\n    \"\"\"Train the model with the given features and labels.\"\"\"\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(features, labels)\n    print(\"Model trained successfully.\")\n    return model\n\ndef save_model(model: RandomForestClassifier, file_path: str) -> None:\n    \"\"\"Save the trained model to a file.\"\"\"\n    joblib.dump(model, file_path)\n    print(\"Model saved successfully.\")\n\n\n# fraud_detection/pipeline/model_evaluation.py\n\nfrom sklearn.metrics import classification_report, accuracy_score\n\ndef evaluate_model(model: RandomForestClassifier, test_features: pd.DataFrame, test_labels: pd.Series) -> dict:\n    \"\"\"Evaluate the model on test data.\"\"\"\n    predictions = model.predict(test_features)\n    accuracy = accuracy_score(test_labels, predictions)\n    report = classification_report(test_labels, predictions, output_dict=True)\n    print(\"Model evaluated successfully.\")\n    return {'accuracy': accuracy, 'report': report}\n\ndef generate_report(evaluation_metrics: dict) -> None:\n    \"\"\"Generate a report from evaluation metrics.\"\"\"\n    print(\"Evaluation Report\")\n    print(\"=================\")\n    print(f\"Accuracy: {evaluation_metrics['accuracy']}\")\n    print(\"Classification Report:\")\n    print(evaluation_metrics['report'])\n    print(\"Report generated successfully.\")\n\n\n# fraud_detection/pipeline/model_deployment.py\n\ndef deploy_model(model: RandomForestClassifier, destination: str) -> None:\n    \"\"\"Deploy the model to the specified destination.\"\"\"\n    # Placeholder for deployment logic\n    print(f\"Deploying model to {destination}\")\n    print(\"Model deployed successfully.\")\n\ndef monitor_model(performance_metrics: dict) -> None:\n    \"\"\"Monitor the model's performance.\"\"\"\n    # Placeholder for monitoring logic\n    print(\"Monitoring model performance:\")\n    print(performance_metrics)\n    print(\"Model monitoring in place.\")\n",
+  "test_pipeline.py": "# test_pipeline.py\n\nimport pytest\nimport pandas as pd\nfrom fraud_detection.pipeline.data_preprocessing import load_data, clean_data, split_data\nfrom fraud_detection.pipeline.feature_engineering import generate_features, select_features\nfrom fraud_detection.pipeline.model_training import train_model, save_model\nfrom fraud_detection.pipeline.model_evaluation import evaluate_model, generate_report\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.datasets import make_classification\nimport joblib\nimport os\n\n@pytest.fixture\ndef sample_data():\n    X, y = make_classification(n_samples=100, n_features=15, n_informative=10, random_state=42)\n    data = pd.DataFrame(X, columns=[f'feature_{i}' for i in range(15)])\n    data['label'] = y\n    return data\n\ndef test_load_data(sample_data, tmpdir):\n    file_path = tmpdir.join(\"sample_data.csv\")\n    sample_data.to_csv(file_path, index=False)\n    loaded_data = load_data(str(file_path))\n    pd.testing.assert_frame_equal(loaded_data, sample_data)\n    \ndef test_clean_data(sample_data):\n    sample_data.iloc[0, 0] = None\n    cleaned_data = clean_data(sample_data)\n    assert cleaned_data.isnull().sum().sum() == 0\n\ndef test_split_data(sample_data):\n    train, test = split_data(sample_data, test_size=0.2)\n    assert len(train) + len(test) == len(sample_data)\n\ndef test_generate_features(sample_data):\n    features = generate_features(sample_data)\n    assert features.shape[1] == sample_data.shape[1] - 1\n\ndef test_select_features(sample_data):\n    selected_features = select_features(sample_data)\n    assert selected_features.shape[1] == 10\n\ndef test_train_model(sample_data):\n    features = sample_data.iloc[:, :-1]\n    labels = sample_data['label']\n    model = train_model(features, labels)\n    assert isinstance(model, RandomForestClassifier)\n\ndef test_save_model(sample_data, tmpdir):\n    features = sample_data.iloc[:, :-1]\n    labels = sample_data['label']\n    model = train_model(features, labels)\n    file_path = tmpdir.join(\"model.joblib\")\n    save_model(model, str(file_path))\n    assert os.path.exists(file_path)\n\ndef test_evaluate_model(sample_data):\n    features = sample_data.iloc[:, :-1]\n    labels = sample_data['label']\n    model = train_model(features, labels)\n    evaluation_metrics = evaluate_model(model, features, labels)\n    assert 'accuracy' in evaluation_metrics and 'report' in evaluation_metrics\n\ndef test_generate_report(sample_data, capsys):\n    features = sample_data.iloc[:, :-1]\n    labels = sample_data['label']\n    model = train_model(features, labels)\n    evaluation_metrics = evaluate_model(model, features, labels)\n    generate_report(evaluation_metrics)\n    captured = capsys.readouterr()\n    assert \"Evaluation Report\" in captured.out\n"
+ },
+ "findings": [
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.feature_engineering",
+   "line": 6
+  },
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.model_training",
+   "line": 7
+  },
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.model_evaluation",
+   "line": 8
+  }
+ ],
+ "stats": {
+  "statements": 127,
+  "functions": 12,
+  "tests": 9,
+  "asserts": 9
+ },
+ "changed": false
+}

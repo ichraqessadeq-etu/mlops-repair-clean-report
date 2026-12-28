@@ -1,0 +1,23 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_05",
+ "category": "all_pass",
+ "n_tests": 13,
+ "n_passed": 13,
+ "seconds": 5.3,
+ "outcomes": {
+  "tests/test_data_preprocessing.py::test_load_data": "PASSED",
+  "tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "tests/test_data_preprocessing.py::test_feature_engineering": "PASSED",
+  "tests/test_data_preprocessing.py::test_feature_engineering_does_not_mutate_input": "PASSED",
+  "tests/test_data_preprocessing.py::test_feature_engineering_keeps_target_unscaled": "PASSED",
+  "tests/test_model_evaluation.py::test_load_model": "PASSED",
+  "tests/test_model_evaluation.py::test_evaluate_model": "PASSED",
+  "tests/test_model_evaluation.py::test_compute_fraud_metrics": "PASSED",
+  "tests/test_model_evaluation.py::test_generate_report": "PASSED",
+  "tests/test_model_training.py::test_split_data": "PASSED",
+  "tests/test_model_training.py::test_split_data_missing_target": "PASSED",
+  "tests/test_model_training.py::test_train_model": "PASSED",
+  "tests/test_model_training.py::test_save_model": "PASSED"
+ },
+ "tail": "PASSED tests/test_data_preprocessing.py::test_feature_engineering\nPASSED tests/test_data_preprocessing.py::test_feature_engineering_does_not_mutate_input\nPASSED tests/test_data_preprocessing.py::test_feature_engineering_keeps_target_unscaled\nPASSED tests/test_model_evaluation.py::test_load_model\nPASSED tests/test_model_evaluation.py::test_evaluate_model\nPASSED tests/test_model_evaluation.py::test_compute_fraud_metrics\nPASSED tests/test_model_evaluation.py::test_generate_report\nPASSED tests/test_model_training.py::test_split_data\nPASSED tests/test_model_training.py::test_split_data_missing_target\nPASSED tests/test_model_training.py::test_train_model\nPASSED tests/test_model_training.py::test_save_model\n13 passed in 2.98s"
+}

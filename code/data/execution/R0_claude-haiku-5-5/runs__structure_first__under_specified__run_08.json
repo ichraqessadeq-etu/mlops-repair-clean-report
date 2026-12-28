@@ -1,0 +1,20 @@
+{
+ "id": "runs/structure_first__under_specified/run_08",
+ "category": "all_pass",
+ "n_tests": 10,
+ "n_passed": 10,
+ "seconds": 5.0,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data_reads_csv": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "tests/test_pipeline.py::test_clean_data_removes_duplicates_and_nans": "PASSED",
+  "tests/test_pipeline.py::test_feature_engineering": "PASSED",
+  "tests/test_pipeline.py::test_feature_engineering_missing_column_raises": "PASSED",
+  "tests/test_pipeline.py::test_split_data": "PASSED",
+  "tests/test_pipeline.py::test_split_data_missing_target_raises": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_save_and_load_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED"
+ },
+ "tail": "=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data_reads_csv\nPASSED tests/test_pipeline.py::test_load_data_missing_file_raises\nPASSED tests/test_pipeline.py::test_clean_data_removes_duplicates_and_nans\nPASSED tests/test_pipeline.py::test_feature_engineering\nPASSED tests/test_pipeline.py::test_feature_engineering_missing_column_raises\nPASSED tests/test_pipeline.py::test_split_data\nPASSED tests/test_pipeline.py::test_split_data_missing_target_raises\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_save_and_load_model\nPASSED tests/test_pipeline.py::test_evaluate_model\n10 passed in 3.91s"
+}

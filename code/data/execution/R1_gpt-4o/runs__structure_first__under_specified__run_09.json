@@ -1,0 +1,16 @@
+{
+ "id": "runs/structure_first__under_specified/run_09",
+ "category": "all_pass",
+ "n_tests": 6,
+ "n_passed": 6,
+ "seconds": 4.0,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_save_and_load_model": "PASSED",
+  "test_pipeline.py::test_predict": "PASSED"
+ },
+ "tail": "---------------------------- Captured stdout call -----------------------------\nData preprocessing completed successfully.\nModel training completed successfully.\nPredictions made successfully.\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_save_and_load_model\nPASSED test_pipeline.py::test_predict\n6 passed in 2.88s"
+}

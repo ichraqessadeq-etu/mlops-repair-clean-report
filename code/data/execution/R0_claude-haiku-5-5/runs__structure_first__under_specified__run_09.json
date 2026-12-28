@@ -1,0 +1,21 @@
+{
+ "id": "runs/structure_first__under_specified/run_09",
+ "category": "all_pass",
+ "n_tests": 11,
+ "n_passed": 11,
+ "seconds": 4.2,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_preprocess_missing_target_column_raises": "PASSED",
+  "test_pipeline.py::test_split_data_sizes": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_save_and_load_model": "PASSED",
+  "test_pipeline.py::test_predict": "PASSED",
+  "test_pipeline.py::test_predict_aligns_column_order": "PASSED",
+  "test_pipeline.py::test_predict_missing_feature_raises": "PASSED",
+  "test_pipeline.py::test_run_pipeline_end_to_end": "PASSED"
+ },
+ "tail": "PASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_preprocess_missing_target_column_raises\nPASSED test_pipeline.py::test_split_data_sizes\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_save_and_load_model\nPASSED test_pipeline.py::test_predict\nPASSED test_pipeline.py::test_predict_aligns_column_order\nPASSED test_pipeline.py::test_predict_missing_feature_raises\nPASSED test_pipeline.py::test_run_pipeline_end_to_end\n11 passed in 3.08s"
+}

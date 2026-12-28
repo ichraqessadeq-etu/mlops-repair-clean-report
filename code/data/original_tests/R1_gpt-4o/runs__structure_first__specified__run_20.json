@@ -1,0 +1,11 @@
+{
+ "id": "runs/structure_first__specified/run_20",
+ "category": "some_fail",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 5.1,
+ "outcomes": {
+  "test_pipeline.py::test_pipeline_execution": "FAILED"
+ },
+ "tail": "target = 'src.data_loader'\n\n    def _importer(target):\n        components = target.split('.')\n        import_path = components.pop(0)\n>       thing = __import__(import_path)\nE       ModuleNotFoundError: No module named 'src'\n\nC:\\Program Files\\Odoo 16.0.20230507\\python\\lib\\unittest\\mock.py:1160: ModuleNotFoundError\n=========================== short test summary info ===========================\nFAILED test_pipeline.py::test_pipeline_execution - ModuleNotFoundError: No mo...\n1 failed in 3.36s"
+}

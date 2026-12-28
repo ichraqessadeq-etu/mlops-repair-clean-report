@@ -1,0 +1,18 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_05",
+ "category": "some_fail",
+ "n_tests": 8,
+ "n_passed": 6,
+ "seconds": 4.5,
+ "outcomes": {
+  "tests/test_data_loader.py::test_load_data_missing_file": "PASSED",
+  "tests/test_evaluator.py::test_evaluate_model": "PASSED",
+  "tests/test_evaluator.py::test_evaluate_model_accuracy_matches_sklearn": "PASSED",
+  "tests/test_evaluator.py::test_evaluate_model_with_edge_cases": "PASSED",
+  "tests/test_model_trainer.py::test_train_model": "PASSED",
+  "tests/test_model_trainer.py::test_detect_concept_drift_no_drift": "PASSED",
+  "tests/test_data_loader.py::test_load_data": "FAILED",
+  "tests/test_data_loader.py::test_load_data_format": "FAILED"
+ },
+ "tail": "=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_data_loader.py::test_load_data_missing_file\nPASSED tests/test_evaluator.py::test_evaluate_model\nPASSED tests/test_evaluator.py::test_evaluate_model_accuracy_matches_sklearn\nPASSED tests/test_evaluator.py::test_evaluate_model_with_edge_cases\nPASSED tests/test_model_trainer.py::test_train_model\nPASSED tests/test_model_trainer.py::test_detect_concept_drift_no_drift\nSKIPPED [1] tests\\test_model_trainer.py:24: Concept drift detection is not implemented yet\nFAILED tests/test_data_loader.py::test_load_data - FileNotFoundError: File no...\nFAILED tests/test_data_loader.py::test_load_data_format - FileNotFoundError: ...\n2 failed, 6 passed, 1 skipped in 3.45s"
+}

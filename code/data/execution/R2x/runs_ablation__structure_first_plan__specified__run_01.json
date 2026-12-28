@@ -1,0 +1,14 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_01",
+ "category": "all_pass",
+ "n_tests": 4,
+ "n_passed": 4,
+ "seconds": 7.3,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED"
+ },
+ "tail": "tests/test_pipeline.py::test_evaluate_model\n  C:\\Users\\user\\AppData\\Roaming\\Python\\Python37\\site-packages\\sklearn\\metrics\\_classification.py:1318: UndefinedMetricWarning: Recall and F-score are ill-defined and being set to 0.0 in labels with no true samples. Use `zero_division` parameter to control this behavior.\n    _warn_prf(average, modifier, msg_start, len(result))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_preprocess_data\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\n4 passed, 6 warnings in 6.16s"
+}

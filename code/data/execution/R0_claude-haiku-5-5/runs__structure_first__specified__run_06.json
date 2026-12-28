@@ -1,0 +1,20 @@
+{
+ "id": "runs/structure_first__specified/run_06",
+ "category": "all_pass",
+ "n_tests": 10,
+ "n_passed": 10,
+ "seconds": 6.7,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_empty_raises": "PASSED",
+  "test_pipeline.py::test_preprocess_data_splits_features_and_target": "PASSED",
+  "test_pipeline.py::test_preprocess_data_too_few_columns_raises": "PASSED",
+  "test_pipeline.py::test_balance_classes_equalizes_counts": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_detect_concept_drift_no_drift": "PASSED",
+  "test_pipeline.py::test_detect_concept_drift_with_drift": "PASSED",
+  "test_pipeline.py::test_detect_concept_drift_empty_raises": "PASSED"
+ },
+ "tail": "=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_load_data_empty_raises\nPASSED test_pipeline.py::test_preprocess_data_splits_features_and_target\nPASSED test_pipeline.py::test_preprocess_data_too_few_columns_raises\nPASSED test_pipeline.py::test_balance_classes_equalizes_counts\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_detect_concept_drift_no_drift\nPASSED test_pipeline.py::test_detect_concept_drift_with_drift\nPASSED test_pipeline.py::test_detect_concept_drift_empty_raises\n10 passed in 5.59s"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "runs/structure_first__specified/run_08",
+ "arm": "R1_gpt-4o",
+ "files": {
+  "pipeline/__init__.py": "from .data_loading import load_data\nfrom .model_training import train_model\nfrom .model_evaluation import evaluate_model\nfrom .mlflow_logging import log_metrics_to_mlflow\n",
+  "test/test_pipeline.py": "import pytest\nimport pandas as pd\nfrom sklearn.datasets import make_classification\nfrom pipeline import load_data, train_model, evaluate_model\n\n@pytest.fixture\ndef generate_synthetic_data():\n    \"\"\"Fixture to create synthetic data for testing.\"\"\"\n    X, y = make_classification(n_samples=100, n_features=20, n_informative=15, n_redundant=5, random_state=42)\n    df = pd.DataFrame(X, columns=[f'feature_{i}' for i in range(X.shape[1])])\n    df['target'] = y\n    return df\n\ndef test_load_data(generate_synthetic_data, tmp_path):\n    \"\"\"Test the data loading function.\"\"\"\n    file_path = tmp_path / \"synthetic_data.csv\"\n    generate_synthetic_data.to_csv(file_path, index=False)\n\n    X_train, X_test, y_train, y_test = load_data(file_path)\n    \n    assert X_train.shape[0] > 0\n    assert X_test.shape[0] > 0\n    assert y_train.shape[0] > 0\n    assert y_test.shape[0] > 0\n    assert X_train.shape[1] == generate_synthetic_data.shape[1] - 1\n\ndef test_train_model(generate_synthetic_data, tmp_path):\n    \"\"\"Test the model training function.\"\"\"\n    file_path = tmp_path / \"synthetic_data.csv\"\n    generate_synthetic_data.to_csv(file_path, index=False)\n\n    X_train, X_test, y_train, y_test = load_data(file_path)\n    \n    model = train_model(X_train, y_train)\n    \n    assert model is not None\n    assert hasattr(model, \"predict\")\n\ndef test_evaluate_model(generate_synthetic_data, tmp_path):\n    \"\"\"Test the model evaluation function.\"\"\"\n    file_path = tmp_path / \"synthetic_data.csv\"\n    generate_synthetic_data.to_csv(file_path, index=False)\n\n    X_train, X_test, y_train, y_test = load_data(file_path)\n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n    \n    assert 'accuracy' in metrics\n    assert 'precision' in metrics\n    assert 'recall' in metrics\n    assert 'f1_score' in metrics\n    for key, value in metrics.items():\n        assert isinstance(value, float)\n        assert 0.0 <= value <= 1.0\n"
+ },
+ "findings": [],
+ "stats": {
+  "statements": 46,
+  "functions": 1,
+  "tests": 3,
+  "asserts": 13
+ },
+ "changed": true,
+ "rounds": 1,
+ "usd": 0.0094,
+ "log": [
+  {
+   "round": 1,
+   "prompt_tokens": 1509,
+   "completion_tokens": 563,
+   "truncated": false,
+   "snapshot": "gpt-4o-2024-08-06",
+   "answer": "```python\n# pipeline/__init__.py\nfrom .data_loading import load_data\nfrom .model_training import train_model\nfrom .model_evaluation import evaluate_model\nfrom .mlflow_logging import log_metrics_to_mlflow\n```\n\n```python\n# test/test_pipeline.py\nimport pytest\nimport pandas as pd\nfrom sklearn.datasets import make_classification\nfrom pipeline import load_data, train_model, evaluate_model\n\n@pytest.fixture\ndef generate_synthetic_data():\n    \"\"\"Fixture to create synthetic data for testing.\"\"\"\n    X, y = make_classification(n_samples=100, n_features=20, n_informative=15, n_redundant=5, random_state=42)\n    df = pd.DataFrame(X, columns=[f'feature_{i}' for i in range(X.shape[1])])\n    df['target'] = y\n    return df\n\ndef test_load_data(generate_synthetic_data, tmp_path):\n    \"\"\"Test the data loading function.\"\"\"\n    file_path = tmp_path / \"synthetic_data.csv\"\n    generate_synthetic_data.to_csv(file_path, index=False)\n\n    X_train, X_test, y_train, y_test = load_data(file_path)\n    \n    assert X_train.shape[0] > 0\n    assert X_test.shape[0] > 0\n    assert y_train.shape[0] > 0\n    assert y_test.shape[0] > 0\n    assert X_train.shape[1] == generate_synthetic_data.shape[1] - 1\n\ndef test_train_model(generate_synthetic_data, tmp_path):\n    \"\"\"Test the model training function.\"\"\"\n    file_path = tmp_path / \"synthetic_data.csv\"\n    generate_synthetic_data.to_csv(file_path, index=False)\n\n    X_train, X_test, y_train, y_test = load_data(file_path)\n    \n    model = train_model(X_train, y_train)\n    \n    assert model is not None\n    assert hasattr(model, \"predict\")\n\ndef test_evaluate_model(generate_synthetic_data, tmp_path):\n    \"\"\"Test the model evaluation function.\"\"\"\n    file_path = tmp_path / \"synthetic_data.csv\"\n    generate_synthetic_data.to_csv(file_path, index=False)\n\n    X_train, X_test, y_train, y_test = load_data(file_path)\n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n    \n    assert 'accuracy' in metrics\n    assert 'precision' in metrics\n    assert 'recall' in metrics\n    assert 'f1_score' in metrics\n    for key, value in metrics.items():\n        assert isinstance(value, float)\n        assert 0.0 <= value <= 1.0\n```",
+   "blocks_without_name": 0,
+   "left": 0
+  }
+ ]
+}

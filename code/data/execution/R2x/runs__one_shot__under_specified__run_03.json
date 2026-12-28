@@ -1,0 +1,14 @@
+{
+ "id": "runs/one_shot__under_specified/run_03",
+ "category": "some_fail",
+ "n_tests": 4,
+ "n_passed": 3,
+ "seconds": 5.2,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_preprocess_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_train_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_evaluate_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": ">                   newline=\"\",\n                )\nE               FileNotFoundError: [Errno 2] No such file or directory: 'data/fraud_data.csv'\n\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\pandas\\io\\common.py:707: FileNotFoundError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_fraud_detection_pipeline.py::test_preprocess_data\nPASSED test_fraud_detection_pipeline.py::test_train_model\nPASSED test_fraud_detection_pipeline.py::test_evaluate_model\nFAILED test_fraud_detection_pipeline.py::test_load_data - FileNotFoundError: ...\n1 failed, 3 passed in 4.05s"
+}

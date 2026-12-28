@@ -1,0 +1,11 @@
+{
+ "id": "runs/structure_first__specified/run_10",
+ "category": "collection_unresolved_first_party",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 17.5,
+ "outcomes": {
+  "tests/test_pipeline.py": "ERROR"
+ },
+ "tail": "Traceback:\nC:\\Program Files\\Odoo 16.0.20230507\\python\\lib\\importlib\\__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests\\test_pipeline.py:3: in <module>\n    from fraud_detection_pipeline.data_loader import load_data\nfraud_detection_pipeline\\data_loader.py:59: in <module>\n    from data_loader import load_data\nE   ModuleNotFoundError: No module named 'data_loader'\n=========================== short test summary info ===========================\nERROR tests/test_pipeline.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 14.91s"
+}

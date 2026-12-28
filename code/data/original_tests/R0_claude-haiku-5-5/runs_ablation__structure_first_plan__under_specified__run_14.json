@@ -1,0 +1,15 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_14",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 3,
+ "seconds": 6.9,
+ "outcomes": {
+  "fraud_detection/tests/test_pipeline.py::test_load_data": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_preprocess_data": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_save_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_train_model": "FAILED",
+  "fraud_detection/tests/test_pipeline.py::test_evaluate_model": "FAILED"
+ },
+ "tail": ">       model = train_model((features, labels))\nE       TypeError: train_model() missing 1 required positional argument: 'y_train'\n\nfraud_detection\\tests\\test_pipeline.py:45: TypeError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_pipeline.py::test_load_data\nPASSED fraud_detection/tests/test_pipeline.py::test_preprocess_data\nPASSED fraud_detection/tests/test_pipeline.py::test_save_model\nFAILED fraud_detection/tests/test_pipeline.py::test_train_model - TypeError: ...\nFAILED fraud_detection/tests/test_pipeline.py::test_evaluate_model - TypeErro...\n2 failed, 3 passed in 5.18s"
+}

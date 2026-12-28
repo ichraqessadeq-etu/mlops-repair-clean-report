@@ -1,0 +1,15 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_17",
+ "category": "all_pass",
+ "n_tests": 5,
+ "n_passed": 5,
+ "seconds": 20.8,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_detect_concept_drift": "PASSED"
+ },
+ "tail": ".....                                                                    [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_detect_concept_drift\n5 passed in 19.24s"
+}

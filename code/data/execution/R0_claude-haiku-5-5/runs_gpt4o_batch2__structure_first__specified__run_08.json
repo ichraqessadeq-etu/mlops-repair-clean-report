@@ -1,0 +1,16 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_08",
+ "category": "all_pass",
+ "n_tests": 6,
+ "n_passed": 6,
+ "seconds": 10.1,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data_shapes": "PASSED",
+  "tests/test_pipeline.py::test_load_data_is_stratified": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_target": "PASSED",
+  "tests/test_pipeline.py::test_train_random_forest": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model_keys": "PASSED",
+  "tests/test_pipeline.py::test_model_performance_on_synthetic_data": "PASSED"
+ },
+ "tail": "......                                                                   [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data_shapes\nPASSED tests/test_pipeline.py::test_load_data_is_stratified\nPASSED tests/test_pipeline.py::test_load_data_missing_target\nPASSED tests/test_pipeline.py::test_train_random_forest\nPASSED tests/test_pipeline.py::test_evaluate_model_keys\nPASSED tests/test_pipeline.py::test_model_performance_on_synthetic_data\n6 passed in 7.78s"
+}

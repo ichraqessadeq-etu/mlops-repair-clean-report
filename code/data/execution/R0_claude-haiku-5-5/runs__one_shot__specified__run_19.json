@@ -1,0 +1,11 @@
+{
+ "id": "runs/one_shot__specified/run_19",
+ "category": "collection_unresolved_first_party",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 6.9,
+ "outcomes": {
+  "test_pipeline.py": "ERROR"
+ },
+ "tail": "Traceback:\nC:\\Program Files\\Odoo 16.0.20230507\\python\\lib\\importlib\\__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntest_pipeline.py:6: in <module>\n    from pipeline import evaluate_model, load_data, preprocess_data, train_model\npipeline.py:17: in <module>\n    from concept_drift_detector import detect_concept_drift\nE   ModuleNotFoundError: No module named 'concept_drift_detector'\n=========================== short test summary info ===========================\nERROR test_pipeline.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 5.78s"
+}

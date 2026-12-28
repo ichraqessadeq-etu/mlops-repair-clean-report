@@ -1,0 +1,40 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_08",
+ "arm": "R1_gpt-4o",
+ "files": {
+  "src/data_loader.py": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndef load_data(file_path: str) -> tuple:\n    \"\"\"Load and preprocess the credit card fraud dataset.\"\"\"\n    data = pd.read_csv(file_path)\n    X = data.drop('Class', axis=1)\n    y = data['Class']\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    return X_train, X_test, y_train, y_test\n\n",
+  "tests/test_pipeline.py": "import pytest\nfrom src.data_loader import load_data\n\ndef test_load_data():\n    \"\"\"Test if data loading and preprocessing is successful.\"\"\"\n    X_train, X_test, y_train, y_test = load_data('data/creditcard.csv')\n    assert not X_train.empty\n    assert not X_test.empty\n    assert len(y_train) > 0\n    assert len(y_test) > 0\n\n"
+ },
+ "findings": [],
+ "stats": {
+  "statements": 18,
+  "functions": 1,
+  "tests": 1,
+  "asserts": 4
+ },
+ "changed": true,
+ "rounds": 2,
+ "usd": 0.01168,
+ "log": [
+  {
+   "round": 1,
+   "prompt_tokens": 1520,
+   "completion_tokens": 398,
+   "truncated": false,
+   "snapshot": "gpt-4o-2024-08-06",
+   "answer": "```python\n# src/data_loader.py\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom src.model import train_random_forest\nfrom src.evaluation import evaluate_model\n\ndef load_data(file_path: str) -> tuple:\n    \"\"\"Load and preprocess the credit card fraud dataset.\"\"\"\n    data = pd.read_csv(file_path)\n    X = data.drop('Class', axis=1)\n    y = data['Class']\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    return X_train, X_test, y_train, y_test\n```\n\n```python\n# tests/test_pipeline.py\nimport pytest\nfrom src.data_loader import load_data\nfrom src.model import train_random_forest\nfrom src.evaluation import evaluate_model\n\ndef test_load_data():\n    \"\"\"Test if data loading and preprocessing is successful.\"\"\"\n    X_train, X_test, y_train, y_test = load_data('data/creditcard.csv')\n    assert not X_train.empty\n    assert not X_test.empty\n    assert len(y_train) > 0\n    assert len(y_test) > 0\n\ndef test_train_random_forest():\n    \"\"\"Test if RandomForestClassifier is trained correctly.\"\"\"\n    X_train, X_test, y_train, y_test = load_data('data/creditcard.csv')\n    model = train_random_forest(X_train, y_train)\n    assert hasattr(model, \"predict\")\n\ndef test_evaluate_model():\n    \"\"\"Test if model evaluation returns correct metrics.\"\"\"\n    X_train, X_test, y_train, y_test = load_data('data/creditcard.csv')\n    model = train_random_forest(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n    assert 'accuracy' in metrics\n    assert 'precision' in metrics\n    assert 'recall' in metrics\n```",
+   "blocks_without_name": 0,
+   "left": 4
+  },
+  {
+   "round": 2,
+   "prompt_tokens": 704,
+   "completion_tokens": 214,
+   "truncated": false,
+   "snapshot": "gpt-4o-2024-08-06",
+   "answer": "```python\n# src/data_loader.py\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndef load_data(file_path: str) -> tuple:\n    \"\"\"Load and preprocess the credit card fraud dataset.\"\"\"\n    data = pd.read_csv(file_path)\n    X = data.drop('Class', axis=1)\n    y = data['Class']\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    return X_train, X_test, y_train, y_test\n\n```\n\n```python\n# tests/test_pipeline.py\nimport pytest\nfrom src.data_loader import load_data\n\ndef test_load_data():\n    \"\"\"Test if data loading and preprocessing is successful.\"\"\"\n    X_train, X_test, y_train, y_test = load_data('data/creditcard.csv')\n    assert not X_train.empty\n    assert not X_test.empty\n    assert len(y_train) > 0\n    assert len(y_test) > 0\n\n```",
+   "blocks_without_name": 0,
+   "left": 0
+  }
+ ]
+}

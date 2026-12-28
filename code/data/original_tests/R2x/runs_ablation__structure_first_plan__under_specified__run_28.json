@@ -1,0 +1,11 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_28",
+ "category": "collection_unresolved_first_party",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 9.0,
+ "outcomes": {
+  "fraud_detection/tests/test_data_preprocessing.py": "ERROR"
+ },
+ "tail": "ImportError while importing test module 'C:\\Users\\user\\AppData\\Local\\Temp\\icais_ext_10996\\R2x_orig\\runs_ablation__structure_first_plan__under_specified__run_28\\fraud_detection\\tests\\test_data_preprocessing.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Program Files\\Odoo 16.0.20230507\\python\\lib\\importlib\\__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\nfraud_detection\\tests\\test_data_preprocessing.py:4: in <module>\n    from fraud_detection.pipeline.data_preprocessing import load_data, clean_data, feature_engineering\nE   ModuleNotFoundError: No module named 'fraud_detection.pipeline.data_preprocessing'\n=========================== short test summary info ===========================\nERROR fraud_detection/tests/test_data_preprocessing.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 6.73s"
+}

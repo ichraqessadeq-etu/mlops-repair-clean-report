@@ -1,0 +1,18 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_03",
+ "category": "some_fail",
+ "n_tests": 8,
+ "n_passed": 7,
+ "seconds": 7.1,
+ "outcomes": {
+  "tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "tests/test_data_preprocessing.py::test_feature_engineering": "PASSED",
+  "tests/test_evaluation.py::test_load_model": "PASSED",
+  "tests/test_evaluation.py::test_evaluate_model": "PASSED",
+  "tests/test_model_training.py::test_split_data": "PASSED",
+  "tests/test_model_training.py::test_train_model": "PASSED",
+  "tests/test_model_training.py::test_save_model[model0-test_model.joblib]": "PASSED",
+  "tests/test_data_preprocessing.py::test_load_data": "FAILED"
+ },
+ "tail": "fraud_detection\\pipeline\\data_preprocessing.py:9: ValueError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_data_preprocessing.py::test_clean_data\nPASSED tests/test_data_preprocessing.py::test_feature_engineering\nPASSED tests/test_evaluation.py::test_load_model\nPASSED tests/test_evaluation.py::test_evaluate_model\nPASSED tests/test_model_training.py::test_split_data\nPASSED tests/test_model_training.py::test_train_model\nPASSED tests/test_model_training.py::test_save_model[model0-test_model.joblib]\nFAILED tests/test_data_preprocessing.py::test_load_data - ValueError: Failed ...\n1 failed, 7 passed in 5.46s"
+}

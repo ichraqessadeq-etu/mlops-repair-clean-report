@@ -1,0 +1,19 @@
+{
+ "id": "runs/structure_first__under_specified/run_05",
+ "category": "all_pass",
+ "n_tests": 9,
+ "n_passed": 9,
+ "seconds": 4.3,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "tests/test_pipeline.py::test_clean_data": "PASSED",
+  "tests/test_pipeline.py::test_feature_engineering": "PASSED",
+  "tests/test_pipeline.py::test_split_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_generate_report": "PASSED",
+  "tests/test_pipeline.py::test_deploy_model": "PASSED"
+ },
+ "tail": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-user\\\\pytest-318\\\\test_load_data_missing_file_ra0\\\\does_not_exist.csv'\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_load_data_missing_file_raises\nPASSED tests/test_pipeline.py::test_clean_data\nPASSED tests/test_pipeline.py::test_feature_engineering\nPASSED tests/test_pipeline.py::test_split_data\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_generate_report\nPASSED tests/test_pipeline.py::test_deploy_model\n9 passed in 3.19s"
+}

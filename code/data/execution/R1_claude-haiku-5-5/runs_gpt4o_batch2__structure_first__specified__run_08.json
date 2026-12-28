@@ -1,0 +1,14 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_08",
+ "category": "some_fail",
+ "n_tests": 4,
+ "n_passed": 3,
+ "seconds": 12.8,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_train_random_forest": "PASSED",
+  "tests/test_pipeline.py::test_model_performance": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "FAILED"
+ },
+ "tail": "        assert 'accuracy' in metrics\n>       assert 'precision' in metrics\nE       AssertionError: assert 'precision' in {'0': {'f1-score': 0.997387669801463, 'precision': 0.9953076120959332, 'recall': 0.9994764397905759, 'support': 1910},...': {'f1-score': 0.969624067458871, 'precision': 0.9915562450723568, 'recall': 0.949738219895288, 'support': 2000}, ...}\n\ntests\\test_pipeline.py:26: AssertionError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_train_random_forest\nPASSED tests/test_pipeline.py::test_model_performance\nFAILED tests/test_pipeline.py::test_evaluate_model - AssertionError: assert '...\n1 failed, 3 passed in 11.84s"
+}

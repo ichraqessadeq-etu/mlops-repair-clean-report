@@ -1,0 +1,22 @@
+{
+ "id": "runs/structure_first__under_specified/run_14",
+ "category": "all_pass",
+ "n_tests": 12,
+ "n_passed": 12,
+ "seconds": 5.2,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data_encodes_and_removes_nans": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data_drops_missing_rows": "PASSED",
+  "tests/test_pipeline.py::test_split_data": "PASSED",
+  "tests/test_pipeline.py::test_split_data_missing_target_raises": "PASSED",
+  "tests/test_pipeline.py::test_split_data_invalid_test_size_raises": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_train_model_empty_raises": "PASSED",
+  "tests/test_pipeline.py::test_save_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_deploy_model_logs_endpoint": "PASSED",
+  "tests/test_pipeline.py::test_deploy_model_requires_endpoint": "PASSED"
+ },
+ "tail": "PASSED tests/test_pipeline.py::test_preprocess_data_encodes_and_removes_nans\nPASSED tests/test_pipeline.py::test_preprocess_data_drops_missing_rows\nPASSED tests/test_pipeline.py::test_split_data\nPASSED tests/test_pipeline.py::test_split_data_missing_target_raises\nPASSED tests/test_pipeline.py::test_split_data_invalid_test_size_raises\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_train_model_empty_raises\nPASSED tests/test_pipeline.py::test_save_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_deploy_model_logs_endpoint\nPASSED tests/test_pipeline.py::test_deploy_model_requires_endpoint\n12 passed in 4.04s"
+}

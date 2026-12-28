@@ -1,0 +1,38 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_04",
+ "arm": "R2x",
+ "files": {
+  "pipeline/__init__.py": "# pipeline/__init__.py\n\n# This file can be left empty or used to initialize the package.\n\n# pipeline/data_loader.py\n\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndef load_data() -> tuple:\n    \"\"\"Loads and returns the credit card fraud dataset.\"\"\"\n    # Assuming the dataset is a CSV file named 'creditcard.csv'\n    df = pd.read_csv('data/creditcard.csv')\n    X = df.drop('Class', axis=1)\n    y = df['Class']\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    return X_train, X_test, y_train, y_test\n\n# pipeline/train.py\n\nfrom sklearn.ensemble import RandomForestClassifier\n\ndef train_model(X_train, y_train) -> RandomForestClassifier:\n    \"\"\"Trains a RandomForestClassifier model and returns the trained model.\"\"\"\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\n# pipeline/evaluate.py\n\nfrom sklearn.metrics import classification_report, accuracy_score\n\ndef evaluate_model(model, X_test, y_test) -> dict:\n    \"\"\"Evaluates the model and returns the evaluation metrics.\"\"\"\n    predictions = model.predict(X_test)\n    accuracy = accuracy_score(y_test, predictions)\n    report = classification_report(y_test, predictions, output_dict=True)\n    return {\n        'accuracy': accuracy,\n        'classification_report': report\n    }\n\n# pipeline/mlflow_logger.py\n\nimport mlflow\nimport mlflow.sklearn\n\ndef log_experiment(metrics: dict, model: object):\n    \"\"\"Logs the experiment metrics and model to MLflow.\"\"\"\n    mlflow.log_metrics(metrics)\n    mlflow.sklearn.log_model(model, \"model\")\n\n# tests/__init__.py\n\n# This file can be left empty or used to initialize the package.\n\n# tests/test_pipeline.py\n\nimport pytest\nfrom pipeline.data_loader import load_data\nfrom pipeline.train import train_model\nfrom pipeline.evaluate import evaluate_model\n\ndef test_load_data():\n    \"\"\"Test if data loading function properly loads the dataset.\"\"\"\n    X_train, X_test, y_train, y_test = load_data()\n    assert X_train is not None\n    assert X_test is not None\n    assert y_train is not None\n    assert y_test is not None\n\ndef test_train_model():\n    \"\"\"Test if the train_model function returns a trained model.\"\"\"\n    X_train, X_test, y_train, y_test = load_data()\n    model = train_model(X_train, y_train)\n    assert model is not None\n    assert hasattr(model, 'predict')\n\ndef test_evaluate_model():\n    \"\"\"Test if evaluate_model function returns correct evaluation metrics.\"\"\"\n    X_train, X_test, y_train, y_test = load_data()\n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n    assert 'accuracy' in metrics\n    assert 'classification_report' in metrics\n",
+  "tests/test_pipeline.py": "import pytest\nfrom pipeline.__init__ import load_data\nfrom pipeline.__init__ import train_model\nfrom pipeline.__init__ import evaluate_model\n\ndef test_load_data():\n    \"\"\"Test if data loading function properly loads the dataset.\"\"\"\n    X_train, X_test, y_train, y_test = load_data()\n    assert X_train is not None\n    assert X_test is not None\n    assert y_train is not None\n    assert y_test is not None\n    assert len(X_train) > 0\n    assert len(X_test) > 0\n    assert len(y_train) > 0\n    assert len(y_test) > 0\n\ndef test_train_model():\n    \"\"\"Test if the train_model function returns a trained model.\"\"\"\n    X_train, X_test, y_train, y_test = load_data()\n    model = train_model(X_train, y_train)\n    assert model is not None\n    assert hasattr(model, 'predict')\n    assert model.n_estimators == 100  # Verify parameter setting\n\ndef test_evaluate_model():\n    \"\"\"Test if evaluate_model function returns correct evaluation metrics.\"\"\"\n    X_train, X_test, y_train, y_test = load_data()\n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n    assert 'accuracy' in metrics\n    assert 'classification_report' in metrics\n    assert isinstance(metrics['accuracy'], float)\n    assert isinstance(metrics['classification_report'], dict)\n"
+ },
+ "findings": [
+  {
+   "file": "pipeline/__init__.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.data_loader",
+   "line": 60
+  },
+  {
+   "file": "pipeline/__init__.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.train",
+   "line": 61
+  },
+  {
+   "file": "pipeline/__init__.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.evaluate",
+   "line": 62
+  }
+ ],
+ "stats": {
+  "statements": 83,
+  "functions": 4,
+  "tests": 6,
+  "asserts": 23
+ },
+ "changed": true
+}

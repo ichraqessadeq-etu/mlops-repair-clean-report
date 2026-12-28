@@ -1,0 +1,16 @@
+{
+ "id": "runs_gpt4o_batch2/one_shot__under_specified/run_18",
+ "category": "some_fail",
+ "n_tests": 6,
+ "n_passed": 1,
+ "seconds": 6.9,
+ "outcomes": {
+  "test_pipeline.py::test_create_pipeline": "PASSED",
+  "test_pipeline.py::test_load_data": "FAILED",
+  "test_pipeline.py::test_preprocess_data": "FAILED",
+  "test_pipeline.py::test_train_model": "FAILED",
+  "test_pipeline.py::test_evaluate_model": "FAILED",
+  "test_pipeline.py::test_save_and_load_model": "FAILED"
+ },
+ "tail": "E               FileNotFoundError: [Errno 2] No such file or directory: 'fraud_data.csv'\n\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\pandas\\io\\common.py:707: FileNotFoundError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_create_pipeline\nFAILED test_pipeline.py::test_load_data - FileNotFoundError: [Errno 2] No suc...\nFAILED test_pipeline.py::test_preprocess_data - FileNotFoundError: [Errno 2] ...\nFAILED test_pipeline.py::test_train_model - FileNotFoundError: [Errno 2] No s...\nFAILED test_pipeline.py::test_evaluate_model - FileNotFoundError: [Errno 2] N...\nFAILED test_pipeline.py::test_save_and_load_model - FileNotFoundError: [Errno...\n5 failed, 1 passed in 5.29s"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "runs/structure_first__specified/run_09",
+ "category": "all_pass",
+ "n_tests": 12,
+ "n_passed": 12,
+ "seconds": 21.2,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_file_not_found": "PASSED",
+  "test_pipeline.py::test_load_data_empty_file": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data_missing_label": "PASSED",
+  "test_pipeline.py::test_preprocess_data_no_features": "PASSED",
+  "test_pipeline.py::test_check_concept_drift": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_save_model_pickle": "PASSED",
+  "test_pipeline.py::test_log_to_mlflow": "PASSED",
+  "test_pipeline.py::test_main_end_to_end": "PASSED"
+ },
+ "tail": "PASSED test_pipeline.py::test_load_data_file_not_found\nPASSED test_pipeline.py::test_load_data_empty_file\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_preprocess_data_missing_label\nPASSED test_pipeline.py::test_preprocess_data_no_features\nPASSED test_pipeline.py::test_check_concept_drift\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_save_model_pickle\nPASSED test_pipeline.py::test_log_to_mlflow\nPASSED test_pipeline.py::test_main_end_to_end\n12 passed in 20.05s"
+}

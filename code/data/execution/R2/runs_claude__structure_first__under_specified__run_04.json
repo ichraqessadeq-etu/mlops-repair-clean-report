@@ -1,0 +1,11 @@
+{
+ "id": "runs_claude/structure_first__under_specified/run_04",
+ "category": "collection_missing_package",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 7.5,
+ "outcomes": {
+  "tests/test_pipeline.py": "ERROR"
+ },
+ "tail": "..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\imblearn\\ensemble\\_bagging.py:30: in <module>\n    from ..pipeline import Pipeline\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\imblearn\\pipeline.py:24: in <module>\n    from .utils._metadata_requests import (\nE     File \"C:\\Users\\user\\AppData\\Roaming\\Python\\Python37\\site-packages\\imblearn\\utils\\_metadata_requests.py\", line 1512\nE       def process_routing(_obj, _method, /, **kwargs):\nE                                          ^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ===========================\nERROR tests/test_pipeline.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 5.79s"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_25",
+ "category": "some_fail",
+ "n_tests": 8,
+ "n_passed": 3,
+ "seconds": 4.4,
+ "outcomes": {
+  "tests/test_data_preprocessing.py::test_load_data": "PASSED",
+  "tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "tests/test_data_preprocessing.py::test_split_data": "PASSED",
+  "tests/test_model_evaluation.py::test_evaluate_model": "ERROR",
+  "tests/test_model_inference.py::test_load_model": "ERROR",
+  "tests/test_model_inference.py::test_make_predictions": "ERROR",
+  "tests/test_model_training.py::test_train_model": "ERROR",
+  "tests/test_model_training.py::test_save_model": "ERROR"
+ },
+ "tail": "tests\\test_model_training.py:10: NameError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_data_preprocessing.py::test_load_data\nPASSED tests/test_data_preprocessing.py::test_clean_data\nPASSED tests/test_data_preprocessing.py::test_split_data\nERROR tests/test_model_evaluation.py::test_evaluate_model - NameError: name '...\nERROR tests/test_model_inference.py::test_load_model - NameError: name 'pd' i...\nERROR tests/test_model_inference.py::test_make_predictions - NameError: name ...\nERROR tests/test_model_training.py::test_train_model - NameError: name 'pd' i...\nERROR tests/test_model_training.py::test_save_model - NameError: name 'pd' is...\n3 passed, 5 errors in 3.08s"
+}

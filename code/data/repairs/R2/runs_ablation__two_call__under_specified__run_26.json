@@ -1,0 +1,38 @@
+{
+ "id": "runs_ablation/two_call__under_specified/run_26",
+ "arm": "R2",
+ "files": {
+  "fraud_detection_pipeline.py": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import classification_report, accuracy_score\nimport joblib\n\nclass FraudDetectionPipeline:\n    def __init__(self, data_path, model_path='fraud_model.pkl'):\n        self.data_path = data_path\n        self.model_path = model_path\n        self.model = None\n        self.scaler = StandardScaler()\n        \n    def load_data(self):\n        # Load your dataset\n        df = pd.read_csv(self.data_path)\n        # Assuming the label column is named 'is_fraud'\n        X = df.drop('is_fraud', axis=1)\n        y = df['is_fraud']\n        return X, y\n\n    def preprocess_data(self, X):\n        # Standard scaling\n        X_scaled = self.scaler.fit_transform(X)\n        return X_scaled\n\n    def train_model(self, X_train, y_train):\n        # Initialize and train the model\n        self.model = RandomForestClassifier(n_estimators=100, random_state=42)\n        self.model.fit(X_train, y_train)\n\n    def evaluate_model(self, X_test, y_test):\n        # Make predictions and evaluate the model\n        predictions = self.model.predict(X_test)\n        print(classification_report(y_test, predictions))\n        print(\"Accuracy:\", accuracy_score(y_test, predictions))\n\n    def save_model(self):\n        # Save the trained model and scaler\n        joblib.dump((self.model, self.scaler), self.model_path)\n\n    def run_pipeline(self):\n        # Load and preprocess data\n        X, y = self.load_data()\n        X_scaled = self.preprocess_data(X)\n        \n        # Split the data\n        X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2, random_state=42)\n        \n        # Train and evaluate the model\n        self.train_model(X_train, y_train)\n        self.evaluate_model(X_test, y_test)\n        \n        # Save the model\n        self.save_model()\n\nif __name__ == '__main__':\n    pipeline = FraudDetectionPipeline(data_path='data/fraud_data.csv')\n    pipeline.run_pipeline()\n",
+  "test_fraud_detection_pipeline.py": "import numpy as _np_seed\n_np_seed.random.seed(42)\nimport random as _r_seed\n_r_seed.seed(42)\n# test_fraud_detection_pipeline.py\n\nimport pytest\nimport pandas as pd\nimport numpy as np\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.preprocessing import StandardScaler\nfrom fraud_detection_pipeline import FraudDetectionPipeline\n\n@pytest.fixture\ndef sample_data():\n    # Create a simple test dataset\n    data = {\n        'feature1': np.random.rand(100),\n        'feature2': np.random.rand(100),\n        'is_fraud': np.random.randint(0, 2, 100)\n    }\n    return pd.DataFrame(data)\n\ndef test_load_data(sample_data, monkeypatch):\n    def mock_read_csv(*args, **kwargs):\n        return sample_data\n    \n    monkeypatch.setattr(pd, 'read_csv', mock_read_csv)\n\n    pipeline = FraudDetectionPipeline(data_path='dummy_path.csv')\n    X, y = pipeline.load_data()\n    \n    assert X.shape[0] == 100\n    assert 'is_fraud' not in X.columns\n    assert y.shape[0] == 100\n\ndef test_preprocess_data(sample_data):\n    pipeline = FraudDetectionPipeline(data_path='dummy_path.csv')\n    X, y = sample_data.drop('is_fraud', axis=1), sample_data['is_fraud']\n    X_scaled = pipeline.preprocess_data(X)\n    \n    assert X_scaled.shape == X.shape\n    assert isinstance(pipeline.scaler, StandardScaler)\n\ndef test_train_model(sample_data):\n    pipeline = FraudDetectionPipeline(data_path='dummy_path.csv')\n    X, y = sample_data.drop('is_fraud', axis=1), sample_data['is_fraud']\n    X_scaled = pipeline.preprocess_data(X)\n    pipeline.train_model(X_scaled, y)\n    \n    assert isinstance(pipeline.model, RandomForestClassifier)\n\ndef test_save_model(monkeypatch):\n    def mock_dump(*args, **kwargs):\n        return None\n    \n    monkeypatch.setattr('joblib.dump', mock_dump)\n\n    pipeline = FraudDetectionPipeline(data_path='dummy_path.csv')\n    pipeline.model = RandomForestClassifier(random_state=42)\n    pipeline.scaler = StandardScaler()\n    \n    try:\n        pipeline.save_model()\n    except Exception as e:\n        pytest.fail(f\"save_model() raised an exception: {e}\")\n"
+ },
+ "findings": [
+  {
+   "file": "test_fraud_detection_pipeline.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.rand(...) with no np.random.seed",
+   "line": 18
+  },
+  {
+   "file": "test_fraud_detection_pipeline.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.rand(...) with no np.random.seed",
+   "line": 19
+  },
+  {
+   "file": "test_fraud_detection_pipeline.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.randint(...) with no np.random.seed",
+   "line": 20
+  }
+ ],
+ "stats": {
+  "statements": 83,
+  "functions": 10,
+  "tests": 4,
+  "asserts": 6
+ },
+ "changed": true
+}

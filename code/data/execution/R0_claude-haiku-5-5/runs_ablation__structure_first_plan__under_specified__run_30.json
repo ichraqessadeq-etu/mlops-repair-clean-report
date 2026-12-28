@@ -1,0 +1,19 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_30",
+ "category": "all_pass",
+ "n_tests": 9,
+ "n_passed": 9,
+ "seconds": 10.0,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data_reads_csv": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data_drops_nulls_and_encodes": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data_missing_target_raises": "PASSED",
+  "tests/test_pipeline.py::test_train_model_splits_and_excludes_target": "PASSED",
+  "tests/test_pipeline.py::test_train_model_missing_target_raises": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model_returns_valid_accuracy": "PASSED",
+  "tests/test_pipeline.py::test_save_model_creates_parent_dirs": "PASSED",
+  "tests/test_pipeline.py::test_main_end_to_end": "PASSED"
+ },
+ "tail": "=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data_reads_csv\nPASSED tests/test_pipeline.py::test_load_data_missing_file_raises\nPASSED tests/test_pipeline.py::test_preprocess_data_drops_nulls_and_encodes\nPASSED tests/test_pipeline.py::test_preprocess_data_missing_target_raises\nPASSED tests/test_pipeline.py::test_train_model_splits_and_excludes_target\nPASSED tests/test_pipeline.py::test_train_model_missing_target_raises\nPASSED tests/test_pipeline.py::test_evaluate_model_returns_valid_accuracy\nPASSED tests/test_pipeline.py::test_save_model_creates_parent_dirs\nPASSED tests/test_pipeline.py::test_main_end_to_end\n9 passed in 7.60s"
+}

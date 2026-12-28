@@ -1,0 +1,11 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_09",
+ "category": "collection_unresolved_first_party",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 6.4,
+ "outcomes": {
+  "test_pipeline_module.py": "ERROR"
+ },
+ "tail": "ImportError while importing test module 'C:\\Users\\user\\AppData\\Local\\Temp\\icais_ext_10996\\R1_gpt-4o_orig\\runs_ablation__structure_first_plan__under_specified__run_09\\test_pipeline_module.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Program Files\\Odoo 16.0.20230507\\python\\lib\\importlib\\__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntest_pipeline_module.py:4: in <module>\n    from pipeline.pipeline_module import (\nE   ModuleNotFoundError: No module named 'pipeline'\n=========================== short test summary info ===========================\nERROR test_pipeline_module.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 4.73s"
+}

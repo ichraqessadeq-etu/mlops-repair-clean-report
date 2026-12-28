@@ -1,0 +1,15 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_14",
+ "category": "all_pass",
+ "n_tests": 5,
+ "n_passed": 5,
+ "seconds": 4.2,
+ "outcomes": {
+  "fraud_detection/tests/test_pipeline.py::test_load_data": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_preprocess_data": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_train_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_save_model": "PASSED"
+ },
+ "tail": "Model training completed successfully\nModel evaluation completed with accuracy: 0.75\n_______________________________ test_save_model _______________________________\n---------------------------- Captured stdout call -----------------------------\nModel saved successfully to C:\\Users\\user\\AppData\\Local\\Temp\\pytest-of-user\\pytest-104\\test_save_model0\\model.pkl\n=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_pipeline.py::test_load_data\nPASSED fraud_detection/tests/test_pipeline.py::test_preprocess_data\nPASSED fraud_detection/tests/test_pipeline.py::test_train_model\nPASSED fraud_detection/tests/test_pipeline.py::test_evaluate_model\nPASSED fraud_detection/tests/test_pipeline.py::test_save_model\n5 passed in 3.08s"
+}

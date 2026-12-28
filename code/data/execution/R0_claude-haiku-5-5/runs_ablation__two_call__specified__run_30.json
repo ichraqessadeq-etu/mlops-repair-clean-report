@@ -1,0 +1,19 @@
+{
+ "id": "runs_ablation/two_call__specified/run_30",
+ "category": "all_pass",
+ "n_tests": 9,
+ "n_passed": 9,
+ "seconds": 17.5,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_split_features_target": "PASSED",
+  "test_pipeline.py::test_split_features_target_missing_column": "PASSED",
+  "test_pipeline.py::test_upsample_minority_balances_classes": "PASSED",
+  "test_pipeline.py::test_upsample_minority_already_balanced": "PASSED",
+  "test_pipeline.py::test_split_data_is_stratified": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_compute_metrics": "PASSED"
+ },
+ "tail": "=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_split_features_target\nPASSED test_pipeline.py::test_split_features_target_missing_column\nPASSED test_pipeline.py::test_upsample_minority_balances_classes\nPASSED test_pipeline.py::test_upsample_minority_already_balanced\nPASSED test_pipeline.py::test_split_data_is_stratified\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_compute_metrics\n9 passed in 15.04s"
+}

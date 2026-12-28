@@ -1,0 +1,11 @@
+{
+ "id": "runs/structure_first__specified/run_05",
+ "category": "some_fail",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 1.4,
+ "outcomes": {
+  "tests/test_pipeline.py::test_pipeline_execution": "FAILED"
+ },
+ "tail": "            msg = (\"Expected '%s' to not have been called. Called %s times.\" %\n                   (self._mock_name or 'mock', self.call_count))\n>           raise AssertionError(msg)\nE           AssertionError: Expected 'train_model' to not have been called. Called 1 times.\n\nC:\\Program Files\\Odoo 16.0.20230507\\python\\lib\\unittest\\mock.py:840: AssertionError\n---------------------------- Captured stdout call -----------------------------\nPipeline execution completed successfully!\nNo concept drift detected. Skipping model retraining.\n=========================== short test summary info ===========================\nFAILED tests/test_pipeline.py::test_pipeline_execution - AssertionError: Expe...\n1 failed in 0.21s"
+}

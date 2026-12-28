@@ -1,0 +1,18 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_22",
+ "category": "all_pass",
+ "n_tests": 8,
+ "n_passed": 8,
+ "seconds": 4.0,
+ "outcomes": {
+  "fraud_detection/tests/test_data_preprocessing.py::test_load_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_preprocess_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_split_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_random_forest_classifier": "PASSED",
+  "fraud_detection/tests/test_deployment.py::test_deploy_model": "PASSED",
+  "fraud_detection/tests/test_model_evaluation.py::test_evaluate_model": "PASSED",
+  "fraud_detection/tests/test_model_training.py::test_train_model": "PASSED",
+  "fraud_detection/tests/test_model_training.py::test_save_model": "PASSED"
+ },
+ "tail": "---------------------------- Captured stdout call -----------------------------\nError loading data: [Errno 2] No such file or directory: 'path/to/sample.csv'\n=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_load_data\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_preprocess_data\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_split_data\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_random_forest_classifier\nPASSED fraud_detection/tests/test_deployment.py::test_deploy_model\nPASSED fraud_detection/tests/test_model_evaluation.py::test_evaluate_model\nPASSED fraud_detection/tests/test_model_training.py::test_train_model\nPASSED fraud_detection/tests/test_model_training.py::test_save_model\n8 passed in 2.94s"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_04",
+ "category": "all_pass",
+ "n_tests": 16,
+ "n_passed": 16,
+ "seconds": 4.4,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "test_pipeline.py::test_clean_data_removes_missing_values": "PASSED",
+  "test_pipeline.py::test_clean_data_removes_duplicates": "PASSED",
+  "test_pipeline.py::test_clean_data_does_not_mutate_input": "PASSED",
+  "test_pipeline.py::test_feature_engineering": "PASSED",
+  "test_pipeline.py::test_feature_engineering_does_not_mutate_input": "PASSED",
+  "test_pipeline.py::test_feature_engineering_missing_columns_raises": "PASSED",
+  "test_pipeline.py::test_split_data": "PASSED",
+  "test_pipeline.py::test_split_data_missing_target_raises": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_train_model_respects_parameters": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_save_model": "PASSED",
+  "test_pipeline.py::test_load_model": "PASSED",
+  "test_pipeline.py::test_deploy_model": "PASSED"
+ },
+ "tail": "PASSED test_pipeline.py::test_feature_engineering\nPASSED test_pipeline.py::test_feature_engineering_does_not_mutate_input\nPASSED test_pipeline.py::test_feature_engineering_missing_columns_raises\nPASSED test_pipeline.py::test_split_data\nPASSED test_pipeline.py::test_split_data_missing_target_raises\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_train_model_respects_parameters\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_save_model\nPASSED test_pipeline.py::test_load_model\nPASSED test_pipeline.py::test_deploy_model\n16 passed in 3.28s"
+}

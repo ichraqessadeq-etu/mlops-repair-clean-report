@@ -1,0 +1,20 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_29",
+ "category": "all_pass",
+ "n_tests": 10,
+ "n_passed": 10,
+ "seconds": 9.4,
+ "outcomes": {
+  "fraud_detection/tests/test_data_preprocessing.py::test_load_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_feature_engineering": "PASSED",
+  "fraud_detection/tests/test_model_deployment.py::test_deploy_model_success": "PASSED",
+  "fraud_detection/tests/test_model_deployment.py::test_deploy_model_failure": "PASSED",
+  "fraud_detection/tests/test_model_evaluation.py::test_load_model": "PASSED",
+  "fraud_detection/tests/test_model_evaluation.py::test_evaluate_model": "PASSED",
+  "fraud_detection/tests/test_model_training.py::test_split_data": "PASSED",
+  "fraud_detection/tests/test_model_training.py::test_train_model": "PASSED",
+  "fraud_detection/tests/test_model_training.py::test_save_model": "PASSED"
+ },
+ "tail": "=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_load_data\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_clean_data\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_feature_engineering\nPASSED fraud_detection/tests/test_model_deployment.py::test_deploy_model_success\nPASSED fraud_detection/tests/test_model_deployment.py::test_deploy_model_failure\nPASSED fraud_detection/tests/test_model_evaluation.py::test_load_model\nPASSED fraud_detection/tests/test_model_evaluation.py::test_evaluate_model\nPASSED fraud_detection/tests/test_model_training.py::test_split_data\nPASSED fraud_detection/tests/test_model_training.py::test_train_model\nPASSED fraud_detection/tests/test_model_training.py::test_save_model\n10 passed in 6.96s"
+}

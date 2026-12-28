@@ -1,0 +1,15 @@
+{
+ "id": "runs_ablation/two_call__specified/run_18",
+ "arm": "R2",
+ "files": {
+  "pipeline.py": "import pytest\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom pipeline import load_data, preprocess_data, train_model, evaluate_model, log_experiment\n\n# Mock data for testing\n@pytest.fixture\ndef mock_data():\n    data = {\n        'V1': [0.1, 0.2, 0.3, 0.4],\n        'V2': [0.2, 0.3, 0.4, 0.5],\n        'V3': [0.3, 0.4, 0.5, 0.6],\n        'Class': [0, 0, 1, 1]\n    }\n    return pd.DataFrame(data)\n\ndef test_load_data():\n    # Test loading data from a valid CSV file\n    test_file_path = 'test_data/creditcard.csv'  # Provide a test file path\n    data = load_data(test_file_path)\n    assert isinstance(data, pd.DataFrame)\n\ndef test_preprocess_data(mock_data):\n    balanced_data = preprocess_data(mock_data)\n    assert balanced_data['Class'].value_counts()[0] == balanced_data['Class'].value_counts()[1]\n\ndef test_train_model(mock_data):\n    X = mock_data.drop('Class', axis=1)\n    y = mock_data['Class']\n    model = train_model(X, y)\n    assert isinstance(model, RandomForestClassifier)\n\ndef test_evaluate_model(mock_data):\n    X = mock_data.drop('Class', axis=1)\n    y = mock_data['Class']\n    model = train_model(X, y)\n    report, auc_score = evaluate_model(model, X, y)\n    assert isinstance(report, str)\n    assert isinstance(auc_score, float)\n\ndef test_log_experiment(monkeypatch, mock_data):\n    def mock_set_tracking_uri(uri):\n        assert uri == \"http://localhost:5000\"\n\n    def mock_set_experiment(experiment_name):\n        assert experiment_name == \"Fraud Detection\"\n\n    def mock_start_run():\n        class MockRun:\n            def __enter__(self):\n                return self\n\n            def __exit__(self, exc_type, exc_value, traceback):\n                pass\n\n        return MockRun()\n\n    monkeypatch.setattr('mlflow.set_tracking_uri', mock_set_tracking_uri)\n    monkeypatch.setattr('mlflow.set_experiment', mock_set_experiment)\n    monkeypatch.setattr('mlflow.start_run', mock_start_run)\n\n    model = RandomForestClassifier(random_state=42)\n    auc_score = 0.95\n    log_experiment(model, auc_score)\n\n"
+ },
+ "findings": [],
+ "stats": {
+  "statements": 44,
+  "functions": 6,
+  "tests": 5,
+  "asserts": 7
+ },
+ "changed": true
+}

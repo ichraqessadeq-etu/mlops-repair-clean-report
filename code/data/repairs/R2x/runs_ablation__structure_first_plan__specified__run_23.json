@@ -1,0 +1,38 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_23",
+ "arm": "R2x",
+ "files": {
+  "fraud_detection/pipeline/data_loader.py": "# fraud_detection/pipeline/data_loader.py\n\nimport pandas as pd\n\ndef load_data(filepath: str) -> tuple:\n    \"\"\"Load dataset from a CSV file.\"\"\"\n    data = pd.read_csv(filepath)\n    X = data.drop('target', axis=1)\n    y = data['target']\n    return X, y\n\n# fraud_detection/pipeline/model_trainer.py\n\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\nimport numpy as np\n\ndef train_model(X_train, y_train) -> object:\n    \"\"\"Train the RandomForestClassifier model.\"\"\"\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\ndef detect_concept_drift(new_data: tuple, reference_stats: dict) -> bool:\n    \"\"\"Detect concept drift based on statistical comparison.\"\"\"\n    X_new, _ = new_data\n    new_stats = X_new.mean().to_dict()\n    drift_detected = any(abs(new_stats[k] - reference_stats.get(k, 0)) > 0.1 for k in new_stats)\n    return drift_detected\n\n# fraud_detection/pipeline/model_evaluator.py\n\nfrom sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score\n\ndef evaluate_model(model, X_test, y_test) -> dict:\n    \"\"\"Evaluate the model and return performance metrics.\"\"\"\n    predictions = model.predict(X_test)\n    metrics = {\n        'accuracy': accuracy_score(y_test, predictions),\n        'precision': precision_score(y_test, predictions),\n        'recall': recall_score(y_test, predictions),\n        'f1_score': f1_score(y_test, predictions)\n    }\n    return metrics\n\n# fraud_detection/pipeline/mlflow_logger.py\n\nimport mlflow\n\ndef log_to_mlflow(params: dict, metrics: dict, model):\n    \"\"\"Log parameters, metrics, and model to MLflow.\"\"\"\n    with mlflow.start_run():\n        mlflow.log_params(params)\n        mlflow.log_metrics(metrics)\n        mlflow.sklearn.log_model(model, \"model\")\n\n# fraud_detection/pipeline/__init__.py\n\nfrom .data_loader import load_data\nfrom .model_trainer import train_model, detect_concept_drift\nfrom .model_evaluator import evaluate_model\nfrom .mlflow_logger import log_to_mlflow\n\ndef main():\n    # Example pipeline execution\n    X, y = load_data('data/fraud_data.csv')\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    \n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n    \n    params = {'n_estimators': 100, 'random_state': 42}\n    log_to_mlflow(params, metrics, model)\n\nif __name__ == \"__main__\":\n    main()\n",
+  "fraud_detection/tests/test_pipeline.py": "# fraud_detection/tests/test_pipeline.py\n\nimport pytest\nfrom fraud_detection.pipeline.data_loader import load_data\nfrom fraud_detection.pipeline.data_loader import train_model, detect_concept_drift\nfrom fraud_detection.pipeline.data_loader import evaluate_model\nimport numpy as np\nimport pandas as pd\nfrom sklearn.datasets import make_classification\nfrom sklearn.model_selection import train_test_split\n\ndef test_load_data():\n    \"\"\"Test data loading function.\"\"\"\n    # Generate synthetic data for testing\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    df = pd.DataFrame(X, columns=[f'feature_{i}' for i in range(20)])\n    df['target'] = y\n    # Save to a temporary CSV file\n    df.to_csv('temp_data.csv', index=False)\n    \n    X_loaded, y_loaded = load_data('temp_data.csv')\n    \n    assert X_loaded.shape == (100, 20)\n    assert y_loaded.shape == (100,)\n    assert set(y_loaded) == {0, 1}\n\ndef test_train_model():\n    \"\"\"Test model training function.\"\"\"\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    X_train, _, y_train, _ = train_test_split(X, y, test_size=0.2, random_state=42)\n    \n    model = train_model(X_train, y_train)\n    \n    assert hasattr(model, 'predict')\n    assert callable(getattr(model, 'predict', None))\n\ndef test_evaluate_model():\n    \"\"\"Test model evaluation function.\"\"\"\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    \n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n    \n    assert 'accuracy' in metrics\n    assert 'precision' in metrics\n    assert 'recall' in metrics\n    assert 'f1_score' in metrics\n    assert 0 <= metrics['accuracy'] <= 1\n\ndef test_detect_concept_drift():\n    \"\"\"Test concept drift detection function.\"\"\"\n    X_ref, _ = make_classification(n_samples=100, n_features=20, random_state=42)\n    reference_stats = X_ref.mean().to_dict()\n    \n    X_new, _ = make_classification(n_samples=100, n_features=20, random_state=43)\n    \n    drift_detected = detect_concept_drift((X_new, None), reference_stats)\n    \n    assert type(drift_detected) is bool\n\n"
+ },
+ "findings": [
+  {
+   "file": "fraud_detection/pipeline/data_loader.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": ".model_trainer",
+   "line": 60
+  },
+  {
+   "file": "fraud_detection/pipeline/data_loader.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": ".model_evaluator",
+   "line": 61
+  },
+  {
+   "file": "fraud_detection/pipeline/data_loader.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": ".mlflow_logger",
+   "line": 62
+  }
+ ],
+ "stats": {
+  "statements": 90,
+  "functions": 6,
+  "tests": 4,
+  "asserts": 11
+ },
+ "changed": true
+}

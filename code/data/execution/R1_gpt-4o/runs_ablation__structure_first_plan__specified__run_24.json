@@ -1,0 +1,13 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_24",
+ "category": "all_pass",
+ "n_tests": 3,
+ "n_passed": 3,
+ "seconds": 4.1,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED"
+ },
+ "tail": "      https://scikit-learn.org/stable/modules/preprocessing.html\n  Please also refer to the documentation for alternative solver options:\n      https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression\n    extra_warning_msg=_LOGISTIC_SOLVER_CONVERGENCE_MSG,\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\n3 passed, 2 warnings in 3.13s"
+}

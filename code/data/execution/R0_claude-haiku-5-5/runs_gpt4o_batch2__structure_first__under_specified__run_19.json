@@ -1,0 +1,33 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_19",
+ "category": "all_pass",
+ "n_tests": 23,
+ "n_passed": 23,
+ "seconds": 10.2,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data_reads_csv": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "tests/test_pipeline.py::test_load_data_rejects_non_csv": "PASSED",
+  "tests/test_pipeline.py::test_clean_data_removes_nulls_and_duplicates": "PASSED",
+  "tests/test_pipeline.py::test_clean_data_does_not_mutate_input": "PASSED",
+  "tests/test_pipeline.py::test_split_data_sizes_and_disjoint": "PASSED",
+  "tests/test_pipeline.py::test_split_data_is_reproducible": "PASSED",
+  "tests/test_pipeline.py::test_split_data_stratified_preserves_class_balance": "PASSED",
+  "tests/test_pipeline.py::test_split_data_invalid_test_size_raises[0.0]": "PASSED",
+  "tests/test_pipeline.py::test_split_data_invalid_test_size_raises[1.0]": "PASSED",
+  "tests/test_pipeline.py::test_split_data_invalid_test_size_raises[-0.1]": "PASSED",
+  "tests/test_pipeline.py::test_split_data_invalid_test_size_raises[1.5]": "PASSED",
+  "tests/test_pipeline.py::test_split_data_missing_stratify_column_raises": "PASSED",
+  "tests/test_pipeline.py::test_generate_features_adds_interactions": "PASSED",
+  "tests/test_pipeline.py::test_generate_features_without_pairs_returns_copy": "PASSED",
+  "tests/test_pipeline.py::test_generate_features_missing_column_raises": "PASSED",
+  "tests/test_pipeline.py::test_train_model_produces_fitted_classifier": "PASSED",
+  "tests/test_pipeline.py::test_train_model_length_mismatch_raises": "PASSED",
+  "tests/test_pipeline.py::test_save_and_load_model_roundtrip": "PASSED",
+  "tests/test_pipeline.py::test_load_model_missing_file_raises": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model_returns_expected_metrics": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model_single_class_omits_roc_auc": "PASSED",
+  "tests/test_pipeline.py::test_end_to_end_pipeline": "PASSED"
+ },
+ "tail": "PASSED tests/test_pipeline.py::test_split_data_missing_stratify_column_raises\nPASSED tests/test_pipeline.py::test_generate_features_adds_interactions\nPASSED tests/test_pipeline.py::test_generate_features_without_pairs_returns_copy\nPASSED tests/test_pipeline.py::test_generate_features_missing_column_raises\nPASSED tests/test_pipeline.py::test_train_model_produces_fitted_classifier\nPASSED tests/test_pipeline.py::test_train_model_length_mismatch_raises\nPASSED tests/test_pipeline.py::test_save_and_load_model_roundtrip\nPASSED tests/test_pipeline.py::test_load_model_missing_file_raises\nPASSED tests/test_pipeline.py::test_evaluate_model_returns_expected_metrics\nPASSED tests/test_pipeline.py::test_evaluate_model_single_class_omits_roc_auc\nPASSED tests/test_pipeline.py::test_end_to_end_pipeline\n23 passed in 7.77s"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_12",
+ "category": "all_pass",
+ "n_tests": 11,
+ "n_passed": 11,
+ "seconds": 9.2,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_missing_file": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_preprocess_encodes_categoricals_but_not_target": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_train_model_missing_target_raises": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model_with_unseen_category": "PASSED",
+  "test_pipeline.py::test_save_and_load_model": "PASSED",
+  "test_pipeline.py::test_predict": "PASSED",
+  "test_pipeline.py::test_predict_handles_reordered_columns": "PASSED"
+ },
+ "tail": "PASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_load_data_missing_file\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_preprocess_encodes_categoricals_but_not_target\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_train_model_missing_target_raises\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_evaluate_model_with_unseen_category\nPASSED test_pipeline.py::test_save_and_load_model\nPASSED test_pipeline.py::test_predict\nPASSED test_pipeline.py::test_predict_handles_reordered_columns\n11 passed in 6.80s"
+}

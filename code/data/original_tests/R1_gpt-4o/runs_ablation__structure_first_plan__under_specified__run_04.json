@@ -1,0 +1,19 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_04",
+ "category": "all_pass",
+ "n_tests": 9,
+ "n_passed": 9,
+ "seconds": 6.7,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_clean_data": "PASSED",
+  "test_pipeline.py::test_feature_engineering": "PASSED",
+  "test_pipeline.py::test_split_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_save_model": "PASSED",
+  "test_pipeline.py::test_load_model": "PASSED",
+  "test_pipeline.py::test_deploy_model": "PASSED"
+ },
+ "tail": "=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_clean_data\nPASSED test_pipeline.py::test_feature_engineering\nPASSED test_pipeline.py::test_split_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_save_model\nPASSED test_pipeline.py::test_load_model\nPASSED test_pipeline.py::test_deploy_model\n9 passed, 1 warning in 5.00s"
+}

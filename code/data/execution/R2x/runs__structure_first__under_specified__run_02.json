@@ -1,0 +1,19 @@
+{
+ "id": "runs/structure_first__under_specified/run_02",
+ "category": "some_fail",
+ "n_tests": 9,
+ "n_passed": 6,
+ "seconds": 5.0,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_split_data": "PASSED",
+  "tests/test_pipeline.py::test_generate_features": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_generate_report": "PASSED",
+  "tests/test_pipeline.py::test_clean_data": "FAILED",
+  "tests/test_pipeline.py::test_select_features": "FAILED",
+  "tests/test_pipeline.py::test_deploy_model": "FAILED"
+ },
+ "tail": "=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_split_data\nPASSED tests/test_pipeline.py::test_generate_features\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_generate_report\nFAILED tests/test_pipeline.py::test_clean_data - assert 6 == 5\nFAILED tests/test_pipeline.py::test_select_features - ValueError: k should be...\nFAILED tests/test_pipeline.py::test_deploy_model - NameError: name 'RandomFor...\n3 failed, 6 passed, 6 warnings in 3.74s"
+}

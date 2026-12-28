@@ -1,0 +1,16 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_20",
+ "category": "some_fail",
+ "n_tests": 6,
+ "n_passed": 5,
+ "seconds": 6.7,
+ "outcomes": {
+  "tests/test_pipeline.py::test_preprocess_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_save_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift": "PASSED",
+  "tests/test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "=================================== PASSES ====================================\n__________________________ test_detect_concept_drift __________________________\n---------------------------- Captured stdout call -----------------------------\nDrift detected in column feature2 with JS distance: 0.16833628847945084\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_preprocess_data\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_save_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_detect_concept_drift\nFAILED tests/test_pipeline.py::test_load_data - AssertionError: Attributes of...\n1 failed, 5 passed in 5.66s"
+}

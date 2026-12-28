@@ -1,0 +1,20 @@
+{
+ "id": "runs_gpt4o_batch2/one_shot__under_specified/run_18",
+ "category": "all_pass",
+ "n_tests": 10,
+ "n_passed": 10,
+ "seconds": 10.4,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_missing_file": "PASSED",
+  "test_pipeline.py::test_load_data_missing_target": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data_stratified": "PASSED",
+  "test_pipeline.py::test_create_pipeline": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_save_and_load_model": "PASSED",
+  "test_pipeline.py::test_load_model_missing_file": "PASSED"
+ },
+ "tail": "=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_load_data_missing_file\nPASSED test_pipeline.py::test_load_data_missing_target\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_preprocess_data_stratified\nPASSED test_pipeline.py::test_create_pipeline\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_save_and_load_model\nPASSED test_pipeline.py::test_load_model_missing_file\n10 passed in 7.92s"
+}

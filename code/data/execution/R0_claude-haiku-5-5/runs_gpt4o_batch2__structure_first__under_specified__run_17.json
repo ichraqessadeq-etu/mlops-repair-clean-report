@@ -1,0 +1,25 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_17",
+ "category": "all_pass",
+ "n_tests": 15,
+ "n_passed": 15,
+ "seconds": 10.0,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_clean_data": "PASSED",
+  "tests/test_pipeline.py::test_clean_data_does_not_mutate_input": "PASSED",
+  "tests/test_pipeline.py::test_split_data": "PASSED",
+  "tests/test_pipeline.py::test_split_data_invalid_test_size": "PASSED",
+  "tests/test_pipeline.py::test_create_features": "PASSED",
+  "tests/test_pipeline.py::test_create_features_does_not_mutate_input": "PASSED",
+  "tests/test_pipeline.py::test_select_features": "PASSED",
+  "tests/test_pipeline.py::test_select_features_ignores_non_numeric_columns": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_save_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_log_evaluation_metrics": "PASSED",
+  "tests/test_pipeline.py::test_deploy_model": "PASSED",
+  "tests/test_pipeline.py::test_monitor_model": "PASSED"
+ },
+ "tail": "PASSED tests/test_pipeline.py::test_split_data_invalid_test_size\nPASSED tests/test_pipeline.py::test_create_features\nPASSED tests/test_pipeline.py::test_create_features_does_not_mutate_input\nPASSED tests/test_pipeline.py::test_select_features\nPASSED tests/test_pipeline.py::test_select_features_ignores_non_numeric_columns\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_save_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_log_evaluation_metrics\nPASSED tests/test_pipeline.py::test_deploy_model\nPASSED tests/test_pipeline.py::test_monitor_model\n15 passed in 7.49s"
+}

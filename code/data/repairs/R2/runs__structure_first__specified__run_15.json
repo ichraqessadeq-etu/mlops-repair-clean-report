@@ -1,0 +1,45 @@
+{
+ "id": "runs/structure_first__specified/run_15",
+ "arm": "R2",
+ "files": {
+  "pipeline/data_loader.py": "# pipeline/data_loader.py\nimport pandas as pd\n\ndef load_data(file_path: str):\n    \"\"\"Load the dataset from the specified file path.\"\"\"\n    try:\n        data = pd.read_csv(file_path)\n        return data\n    except Exception as e:\n        raise Exception(f\"Error loading data: {e}\")\n\ndef detect_concept_drift(previous_data, current_data) -> bool:\n    \"\"\"Detect concept drift between previous and current datasets.\"\"\"\n    # Placeholder for concept drift detection logic\n    # This could involve statistical tests or model-based approaches\n    return False  # Assuming no drift for now\n\n\n# pipeline/trainer.py\nfrom sklearn.ensemble import RandomForestClassifier\nimport joblib\n\ndef train_model(X_train, y_train):\n    \"\"\"Train the RandomForestClassifier model.\"\"\"\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\ndef save_model(model, path: str):\n    \"\"\"Save the trained model to the specified path.\"\"\"\n    try:\n        joblib.dump(model, path)\n    except Exception as e:\n        raise Exception(f\"Error saving model: {e}\")\n\n\n# pipeline/evaluator.py\nfrom sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score\n\ndef evaluate_model(model, X_test, y_test):\n    \"\"\"Evaluate the trained model on the test dataset.\"\"\"\n    y_pred = model.predict(X_test)\n    metrics = compute_metrics(y_test, y_pred)\n    return metrics\n\ndef compute_metrics(y_true, y_pred):\n    \"\"\"Compute evaluation metrics for the model predictions.\"\"\"\n    accuracy = accuracy_score(y_true, y_pred)\n    precision = precision_score(y_true, y_pred, average='binary')\n    recall = recall_score(y_true, y_pred, average='binary')\n    f1 = f1_score(y_true, y_pred, average='binary')\n    return {\n        'accuracy': accuracy,\n        'precision': precision,\n        'recall': recall,\n        'f1_score': f1\n    }\n\n\n# pipeline/mlflow_logger.py\nimport mlflow\n\ndef log_experiment(params: dict, metrics: dict, model):\n    \"\"\"Log the experiment details to MLflow.\"\"\"\n    with mlflow.start_run():\n        mlflow.log_params(params)\n        mlflow.log_metrics(metrics)\n        mlflow.sklearn.log_model(model, \"model\")\n\n\n# tests/test_pipeline.py\nimport pytest\nfrom pipeline.data_loader import load_data\nfrom pipeline.trainer import train_model\nfrom pipeline.evaluator import evaluate_model, compute_metrics\n\ndef test_load_data():\n    \"\"\"Test the data loading function.\"\"\"\n    # Assuming a mock CSV file path for testing\n    file_path = \"tests/mock_data.csv\"\n    data = load_data(file_path)\n    assert data is not None\n    assert not data.empty\n\ndef test_train_model():\n    \"\"\"Test the model training function.\"\"\"\n    # Mock training data\n    X_train = [[0, 1], [1, 0]]\n    y_train = [0, 1]\n    model = train_model(X_train, y_train)\n    assert model is not None\n\ndef test_evaluate_model():\n    \"\"\"Test the model evaluation function.\"\"\"\n    # Mock test data and model\n    X_test = [[0, 1], [1, 0]]\n    y_test = [0, 1]\n    model = train_model(X_test, y_test)\n    metrics = evaluate_model(model, X_test, y_test)\n    assert metrics is not None\n    assert 'accuracy' in metrics\n",
+  "tests/test_pipeline.py": "# tests/test_pipeline.py\n\nimport pytest\nfrom pipeline.data_loader import load_data, detect_concept_drift\nfrom pipeline.trainer import train_model, save_model\nfrom pipeline.evaluator import evaluate_model, compute_metrics\nimport os\n\ndef test_load_data():\n    \"\"\"Test the data loading function.\"\"\"\n    # Assuming a mock CSV file path for testing\n    file_path = \"tests/mock_data.csv\"\n    data = load_data(file_path)\n    assert data is not None\n    assert not data.empty\n\ndef test_train_model():\n    \"\"\"Test the model training function.\"\"\"\n    # Mock training data\n    X_train = [[0, 1], [1, 0]]\n    y_train = [0, 1]\n    model = train_model(X_train, y_train)\n    assert model is not None\n\ndef test_save_model(tmpdir):\n    \"\"\"Test the model saving function.\"\"\"\n    # Create a temporary directory\n    temp_file = os.path.join(tmpdir, \"model.joblib\")\n    X_train = [[0, 1], [1, 0]]\n    y_train = [0, 1]\n    model = train_model(X_train, y_train)\n    save_model(model, temp_file)\n    assert os.path.exists(temp_file)\n\ndef test_evaluate_model():\n    \"\"\"Test the model evaluation function.\"\"\"\n    # Mock test data and model\n    X_test = [[0, 1], [1, 0]]\n    y_test = [0, 1]\n    model = train_model(X_test, y_test)\n    metrics = evaluate_model(model, X_test, y_test)\n    assert metrics is not None\n    assert 'accuracy' in metrics\n\ndef test_compute_metrics():\n    \"\"\"Test the compute metrics function.\"\"\"\n    y_true = [0, 1, 1, 0]\n    y_pred = [0, 1, 0, 0]\n    metrics = compute_metrics(y_true, y_pred)\n    assert metrics['accuracy'] == 0.75\n    assert metrics['precision'] == 1.0\n    assert metrics['recall'] == 0.5\n    assert metrics['f1_score'] == pytest.approx(0.666, 0.1)\n\ndef test_detect_concept_drift():\n    \"\"\"Test the concept drift detection function.\"\"\"\n    # Mock previous and current datasets\n    previous_data = [[0, 1], [1, 0]]\n    current_data = [[0, 1], [1, 0]]\n    drift_detected = detect_concept_drift(previous_data, current_data)\n    assert drift_detected == False\n"
+ },
+ "findings": [
+  {
+   "file": "pipeline/data_loader.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.trainer",
+   "line": 74
+  },
+  {
+   "file": "pipeline/data_loader.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.evaluator",
+   "line": 75
+  },
+  {
+   "file": "tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.trainer",
+   "line": 5
+  },
+  {
+   "file": "tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.evaluator",
+   "line": 6
+  }
+ ],
+ "stats": {
+  "statements": 114,
+  "functions": 7,
+  "tests": 9,
+  "asserts": 16
+ },
+ "changed": false
+}

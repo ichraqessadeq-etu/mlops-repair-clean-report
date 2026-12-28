@@ -1,0 +1,13 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_21",
+ "category": "some_fail",
+ "n_tests": 3,
+ "n_passed": 2,
+ "seconds": 10.6,
+ "outcomes": {
+  "fraud_detection/tests/test_pipeline.py::test_train_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "        X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n        mock_data = X\n>       mock_data = pd.DataFrame(X, columns=[f'feature_{i}' for i in range(20)])\nE       NameError: name 'pd' is not defined\n\nfraud_detection\\tests\\test_pipeline.py:15: NameError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_pipeline.py::test_train_model\nPASSED fraud_detection/tests/test_pipeline.py::test_evaluate_model\nFAILED fraud_detection/tests/test_pipeline.py::test_load_data - NameError: na...\n1 failed, 2 passed in 8.05s"
+}

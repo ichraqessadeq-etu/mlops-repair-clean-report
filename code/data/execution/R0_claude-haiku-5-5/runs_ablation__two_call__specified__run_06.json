@@ -1,0 +1,20 @@
+{
+ "id": "runs_ablation/two_call__specified/run_06",
+ "category": "some_fail",
+ "n_tests": 10,
+ "n_passed": 8,
+ "seconds": 16.4,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_missing_target": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_split_data_is_stratified": "PASSED",
+  "test_pipeline.py::test_balance_classes_equalizes_counts": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model_single_class_returns_nan": "PASSED",
+  "test_pipeline.py::test_log_to_mlflow": "ERROR",
+  "test_pipeline.py::test_main_end_to_end": "ERROR"
+ },
+ "tail": "=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_load_data_missing_target\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_split_data_is_stratified\nPASSED test_pipeline.py::test_balance_classes_equalizes_counts\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_evaluate_model_single_class_returns_nan\nERROR test_pipeline.py::test_log_to_mlflow\nERROR test_pipeline.py::test_main_end_to_end\n8 passed, 2 errors in 13.85s"
+}

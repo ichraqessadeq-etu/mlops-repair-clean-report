@@ -1,0 +1,13 @@
+{
+ "id": "runs_gpt4o_batch2/one_shot__under_specified/run_19",
+ "category": "some_fail",
+ "n_tests": 3,
+ "n_passed": 0,
+ "seconds": 4.0,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_train_and_evaluate": "FAILED",
+  "test_fraud_detection_pipeline.py::test_save_and_load_model": "FAILED",
+  "test_fraud_detection_pipeline.py::test_predict": "FAILED"
+ },
+ "tail": "\n    def test_predict(data):\n        X, y = data\n>       X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nE       NameError: name 'train_test_split' is not defined\n\ntest_fraud_detection_pipeline.py:40: NameError\n=========================== short test summary info ===========================\nFAILED test_fraud_detection_pipeline.py::test_train_and_evaluate - NameError:...\nFAILED test_fraud_detection_pipeline.py::test_save_and_load_model - NameError...\nFAILED test_fraud_detection_pipeline.py::test_predict - NameError: name 'trai...\n3 failed in 2.96s"
+}

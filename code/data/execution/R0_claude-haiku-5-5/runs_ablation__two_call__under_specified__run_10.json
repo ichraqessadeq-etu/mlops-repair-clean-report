@@ -1,0 +1,20 @@
+{
+ "id": "runs_ablation/two_call__under_specified/run_10",
+ "category": "all_pass",
+ "n_tests": 10,
+ "n_passed": 10,
+ "seconds": 11.7,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_load_data_roundtrip": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data_empty_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_split_features_target": "PASSED",
+  "test_fraud_detection_pipeline.py::test_split_features_target_missing_column": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocessor_removes_nans": "PASSED",
+  "test_fraud_detection_pipeline.py::test_train_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_evaluate_model_returns_bounded_metrics": "PASSED",
+  "test_fraud_detection_pipeline.py::test_evaluate_model_single_class_roc_auc_none": "PASSED",
+  "test_fraud_detection_pipeline.py::test_save_model_creates_files_including_nested_dirs": "PASSED",
+  "test_fraud_detection_pipeline.py::test_run_pipeline_end_to_end": "PASSED"
+ },
+ "tail": "=========================== short test summary info ===========================\nPASSED test_fraud_detection_pipeline.py::test_load_data_roundtrip\nPASSED test_fraud_detection_pipeline.py::test_load_data_empty_raises\nPASSED test_fraud_detection_pipeline.py::test_split_features_target\nPASSED test_fraud_detection_pipeline.py::test_split_features_target_missing_column\nPASSED test_fraud_detection_pipeline.py::test_preprocessor_removes_nans\nPASSED test_fraud_detection_pipeline.py::test_train_model\nPASSED test_fraud_detection_pipeline.py::test_evaluate_model_returns_bounded_metrics\nPASSED test_fraud_detection_pipeline.py::test_evaluate_model_single_class_roc_auc_none\nPASSED test_fraud_detection_pipeline.py::test_save_model_creates_files_including_nested_dirs\nPASSED test_fraud_detection_pipeline.py::test_run_pipeline_end_to_end\n10 passed in 9.32s"
+}

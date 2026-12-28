@@ -1,0 +1,13 @@
+{
+ "id": "runs/one_shot__under_specified/run_06",
+ "category": "all_pass",
+ "n_tests": 3,
+ "n_passed": 3,
+ "seconds": 6.8,
+ "outcomes": {
+  "test_fraud_detection.py::test_model_training": "PASSED",
+  "test_fraud_detection.py::test_model_prediction": "PASSED",
+  "test_fraud_detection.py::test_model_save_load": "PASSED"
+ },
+ "tail": "...                                                                      [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_fraud_detection.py::test_model_training\nPASSED test_fraud_detection.py::test_model_prediction\nPASSED test_fraud_detection.py::test_model_save_load\n3 passed in 4.72s"
+}

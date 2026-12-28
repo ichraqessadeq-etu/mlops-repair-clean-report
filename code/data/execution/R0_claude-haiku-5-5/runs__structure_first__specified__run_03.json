@@ -1,0 +1,21 @@
+{
+ "id": "runs/structure_first__specified/run_03",
+ "category": "all_pass",
+ "n_tests": 11,
+ "n_passed": 11,
+ "seconds": 6.9,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_empty_raises": "PASSED",
+  "test_pipeline.py::test_load_data_propagates_errors": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data_requires_two_columns": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_log_to_mlflow": "PASSED",
+  "test_pipeline.py::test_detect_concept_drift": "PASSED",
+  "test_pipeline.py::test_run_pipeline_end_to_end": "PASSED",
+  "test_pipeline.py::test_run_pipeline_drift_retrains": "PASSED"
+ },
+ "tail": "PASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_load_data_empty_raises\nPASSED test_pipeline.py::test_load_data_propagates_errors\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_preprocess_data_requires_two_columns\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_log_to_mlflow\nPASSED test_pipeline.py::test_detect_concept_drift\nPASSED test_pipeline.py::test_run_pipeline_end_to_end\nPASSED test_pipeline.py::test_run_pipeline_drift_retrains\n11 passed in 5.74s"
+}

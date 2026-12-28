@@ -1,0 +1,14 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_20",
+ "category": "some_fail",
+ "n_tests": 4,
+ "n_passed": 3,
+ "seconds": 7.1,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_dataset": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_concept_drift_detection": "FAILED"
+ },
+ "tail": "        X_new, y_new = make_classification(n_samples=100, n_features=20, random_state=24)\n>       drift_detected = detect_concept_drift(X_train, y_train, X_new, y_new)\nE       NameError: name 'detect_concept_drift' is not defined\n\ntests\\test_pipeline.py:45: NameError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_dataset\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nFAILED tests/test_pipeline.py::test_concept_drift_detection - NameError: name...\n1 failed, 3 passed in 5.45s"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "runs/structure_first__specified/run_04",
+ "category": "some_fail",
+ "n_tests": 4,
+ "n_passed": 3,
+ "seconds": 27.3,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_log_to_mlflow": "FAILED"
+ },
+ "tail": "        except Exception as e:\n>           pytest.fail(f\"MLflow logging failed: {e}\")\nE           Failed: MLflow logging failed: Got invalid value {'precision': 0.9916347159288951, 'recall': 0.9989466292134831, 'f1-score': 0.995277243309428, 'support': 2848} for metric '0' (timestamp=1798375259890). Please specify value as a valid double (64-bit floating point)\n\ntests\\test_pipeline.py:66: Failed\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nFAILED tests/test_pipeline.py::test_log_to_mlflow - Failed: MLflow logging fa...\n1 failed, 3 passed in 25.94s"
+}

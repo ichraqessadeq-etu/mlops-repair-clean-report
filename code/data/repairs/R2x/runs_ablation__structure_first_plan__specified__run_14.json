@@ -1,0 +1,38 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_14",
+ "arm": "R2x",
+ "files": {
+  "fraud_detection_pipeline/__init__.py": "# fraud_detection_pipeline/__init__.py\n# This file can be left empty or used to initialize the module\n\n# fraud_detection_pipeline/data_loader.py\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndef load_data(file_path: str) -> tuple:\n    \"\"\"Load and return the dataset as features and labels.\"\"\"\n    data = pd.read_csv(file_path)\n    features = data.drop('label', axis=1)\n    labels = data['label']\n    return features, labels\n\ndef preprocess_data(features: any, labels: any) -> tuple:\n    \"\"\"Preprocess the dataset to handle imbalance and prepare for training.\"\"\"\n    scaler = StandardScaler()\n    features_scaled = scaler.fit_transform(features)\n    X_train, X_test, y_train, y_test = train_test_split(features_scaled, labels, test_size=0.2, random_state=42)\n    return X_train, X_test, y_train, y_test\n\n# fraud_detection_pipeline/train.py\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\n\ndef train_model(X_train: any, y_train: any) -> any:\n    \"\"\"Train the RandomForestClassifier model and return it.\"\"\"\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\ndef detect_concept_drift(X_new: any, model: any) -> bool:\n    \"\"\"Detect concept drift in new data compared to model predictions.\"\"\"\n    # Simplified drift detection logic for demonstration\n    predictions = model.predict(X_new)\n    drift_detected = predictions.mean() > 0.5  # Dummy condition for demonstration\n    return drift_detected\n\n# fraud_detection_pipeline/evaluate.py\nfrom sklearn.metrics import classification_report\n\ndef evaluate_model(model: any, X_test: any, y_test: any) -> dict:\n    \"\"\"Evaluate the model and return performance metrics.\"\"\"\n    predictions = model.predict(X_test)\n    report = classification_report(y_test, predictions, output_dict=True)\n    return report\n\n# fraud_detection_pipeline/main.py\nimport logging\n\nfrom fraud_detection_pipeline.data_loader import load_data, preprocess_data\nfrom fraud_detection_pipeline.train import train_model, detect_concept_drift\nfrom fraud_detection_pipeline.evaluate import evaluate_model\n\ndef main():\n    \"\"\"Main function to execute the pipeline: load data, train, evaluate, and log.\"\"\"\n    logging.basicConfig(level=logging.INFO)\n    \n    # Load and preprocess data\n    file_path = 'path/to/your/dataset.csv'  # Update with actual dataset path\n    features, labels = load_data(file_path)\n    X_train, X_test, y_train, y_test = preprocess_data(features, labels)\n\n    # Train model\n    model = train_model(X_train, y_train)\n\n    # Evaluate model\n    evaluation_metrics = evaluate_model(model, X_test, y_test)\n    logging.info(f\"Model evaluation metrics: {evaluation_metrics}\")\n\n    # Detect concept drift\n    drift_detected = detect_concept_drift(X_test, model)\n    logging.info(f\"Concept drift detected: {drift_detected}\")\n\nif __name__ == \"__main__\":\n    main()\n",
+  "tests/test_pipeline.py": "# tests/test_pipeline.py\n\nimport pytest\nfrom fraud_detection_pipeline.__init__ import load_data, preprocess_data\nfrom fraud_detection_pipeline.__init__ import train_model\nfrom fraud_detection_pipeline.__init__ import evaluate_model\nimport pandas as pd\nimport numpy as np\nfrom sklearn.ensemble import RandomForestClassifier\n\n@pytest.fixture\ndef sample_data():\n    # Create a small sample dataset for testing\n    data = {\n        'feature1': [1, 2, 3, 4, 5],\n        'feature2': [5, 4, 3, 2, 1],\n        'label': [0, 1, 0, 1, 0]\n    }\n    df = pd.DataFrame(data)\n    return df\n\ndef test_load_data(sample_data, tmp_path):\n    # Save sample data to a temporary CSV file\n    file_path = tmp_path / \"sample_data.csv\"\n    sample_data.to_csv(file_path, index=False)\n\n    # Load data using the load_data function\n    features, labels = load_data(file_path)\n\n    # Assert that the features and labels are correctly loaded\n    assert not features.empty\n    assert not labels.empty\n    assert len(features) == len(labels)\n\ndef test_preprocess_data(sample_data):\n    # Extract features and labels\n    features = sample_data.drop('label', axis=1)\n    labels = sample_data['label']\n\n    # Preprocess data\n    X_train, X_test, y_train, y_test = preprocess_data(features, labels)\n\n    # Assert that the data is split correctly\n    assert X_train.shape[0] > 0\n    assert X_test.shape[0] > 0\n    assert y_train.shape[0] > 0\n    assert y_test.shape[0] > 0\n\ndef test_train_model(sample_data):\n    # Extract features and labels\n    features = sample_data.drop('label', axis=1)\n    labels = sample_data['label']\n\n    # Preprocess data\n    X_train, _, y_train, _ = preprocess_data(features, labels)\n\n    # Train model\n    model = train_model(X_train, y_train)\n\n    # Assert that the model is an instance of RandomForestClassifier\n    assert isinstance(model, RandomForestClassifier)\n\ndef test_evaluate_model(sample_data):\n    # Extract features and labels\n    features = sample_data.drop('label', axis=1)\n    labels = sample_data['label']\n\n    # Preprocess data\n    X_train, X_test, y_train, y_test = preprocess_data(features, labels)\n\n    # Train model\n    model = train_model(X_train, y_train)\n\n    # Evaluate model\n    evaluation_metrics = evaluate_model(model, X_test, y_test)\n\n    # Assert that evaluation metrics are returned\n    assert isinstance(evaluation_metrics, dict)\n    assert 'accuracy' in evaluation_metrics\n"
+ },
+ "findings": [
+  {
+   "file": "fraud_detection_pipeline/__init__.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection_pipeline.data_loader",
+   "line": 52
+  },
+  {
+   "file": "fraud_detection_pipeline/__init__.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection_pipeline.train",
+   "line": 53
+  },
+  {
+   "file": "fraud_detection_pipeline/__init__.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection_pipeline.evaluate",
+   "line": 54
+  }
+ ],
+ "stats": {
+  "statements": 90,
+  "functions": 7,
+  "tests": 4,
+  "asserts": 10
+ },
+ "changed": true
+}

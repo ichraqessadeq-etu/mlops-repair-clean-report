@@ -1,0 +1,18 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_21",
+ "category": "some_fail",
+ "n_tests": 8,
+ "n_passed": 0,
+ "seconds": 5.0,
+ "outcomes": {
+  "tests/test_data_preprocessing.py::test_load_data": "FAILED",
+  "tests/test_data_preprocessing.py::test_clean_data": "FAILED",
+  "tests/test_data_preprocessing.py::test_feature_engineering": "FAILED",
+  "tests/test_model_deployment.py::test_save_model": "FAILED",
+  "tests/test_model_deployment.py::test_load_model": "FAILED",
+  "tests/test_model_evaluation.py::test_evaluate_model": "FAILED",
+  "tests/test_model_training.py::test_split_data": "FAILED",
+  "tests/test_model_training.py::test_train_model": "FAILED"
+ },
+ "tail": "\nfraud_detection\\pipeline\\data_preprocessing.py:10: Exception\n=========================== short test summary info ===========================\nFAILED tests/test_data_preprocessing.py::test_load_data - Exception: Error lo...\nFAILED tests/test_data_preprocessing.py::test_clean_data - Exception: Error l...\nFAILED tests/test_data_preprocessing.py::test_feature_engineering - Exception...\nFAILED tests/test_model_deployment.py::test_save_model - Exception: Error loa...\nFAILED tests/test_model_deployment.py::test_load_model - FileNotFoundError: [...\nFAILED tests/test_model_evaluation.py::test_evaluate_model - Exception: Error...\nFAILED tests/test_model_training.py::test_split_data - Exception: Error loadi...\nFAILED tests/test_model_training.py::test_train_model - Exception: Error load...\n8 failed in 3.59s"
+}

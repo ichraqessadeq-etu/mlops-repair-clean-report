@@ -1,0 +1,13 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_21",
+ "category": "collection_other",
+ "n_tests": 3,
+ "n_passed": 0,
+ "seconds": 6.8,
+ "outcomes": {
+  "tests/test_model_deployment.py": "ERROR",
+  "tests/test_model_evaluation.py": "ERROR",
+  "tests/test_model_training.py": "ERROR"
+ },
+ "tail": "________________ ERROR collecting tests/test_model_training.py ________________\ntests\\test_model_training.py:2: in <module>\n    from fraud_detection.pipeline.model_training import split_data, train_model\nfraud_detection\\pipeline\\model_training.py:14: in <module>\n    ) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:\nE   TypeError: 'type' object is not subscriptable\n=========================== short test summary info ===========================\nERROR tests/test_model_deployment.py - TypeError: 'type' object is not subscr...\nERROR tests/test_model_evaluation.py - TypeError: 'type' object is not subscr...\nERROR tests/test_model_training.py - TypeError: 'type' object is not subscrip...\n!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!\n3 errors in 4.99s"
+}

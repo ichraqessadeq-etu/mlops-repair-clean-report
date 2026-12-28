@@ -1,0 +1,13 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_22",
+ "category": "all_pass",
+ "n_tests": 3,
+ "n_passed": 3,
+ "seconds": 5.3,
+ "outcomes": {
+  "fraud_detection/tests/test_data_preprocessing.py::test_load_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_preprocess_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_split_data": "PASSED"
+ },
+ "tail": "...                                                                      [100%]\n=================================== PASSES ====================================\n_______________________________ test_load_data ________________________________\n---------------------------- Captured stdout call -----------------------------\nError loading data: [Errno 2] No such file or directory: 'path/to/sample.csv'\n=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_load_data\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_preprocess_data\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_split_data\n3 passed in 3.78s"
+}

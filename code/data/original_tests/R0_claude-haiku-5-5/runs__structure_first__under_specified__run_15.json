@@ -1,0 +1,17 @@
+{
+ "id": "runs/structure_first__under_specified/run_15",
+ "category": "some_fail",
+ "n_tests": 7,
+ "n_passed": 6,
+ "seconds": 11.0,
+ "outcomes": {
+  "test_pipeline.py::test_clean_data": "PASSED",
+  "test_pipeline.py::test_feature_engineering": "PASSED",
+  "test_pipeline.py::test_split_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_save_and_load_model": "PASSED",
+  "test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\pandas\\io\\common.py:707: FileNotFoundError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_clean_data\nPASSED test_pipeline.py::test_feature_engineering\nPASSED test_pipeline.py::test_split_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_save_and_load_model\nFAILED test_pipeline.py::test_load_data - FileNotFoundError: [Errno 2] No suc...\n1 failed, 6 passed in 8.59s"
+}

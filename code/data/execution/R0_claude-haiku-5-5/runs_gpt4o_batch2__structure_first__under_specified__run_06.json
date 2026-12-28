@@ -1,0 +1,23 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_06",
+ "category": "some_fail",
+ "n_tests": 13,
+ "n_passed": 12,
+ "seconds": 12.0,
+ "outcomes": {
+  "test_pipeline.py::test_load_data_missing_file": "PASSED",
+  "test_pipeline.py::test_clean_data": "PASSED",
+  "test_pipeline.py::test_split_data": "PASSED",
+  "test_pipeline.py::test_split_data_stratified_preserves_classes": "PASSED",
+  "test_pipeline.py::test_split_data_invalid_test_size": "PASSED",
+  "test_pipeline.py::test_generate_features": "PASSED",
+  "test_pipeline.py::test_generate_features_missing_label": "PASSED",
+  "test_pipeline.py::test_select_features": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_save_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_generate_report": "PASSED",
+  "test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "PASSED test_pipeline.py::test_split_data\nPASSED test_pipeline.py::test_split_data_stratified_preserves_classes\nPASSED test_pipeline.py::test_split_data_invalid_test_size\nPASSED test_pipeline.py::test_generate_features\nPASSED test_pipeline.py::test_generate_features_missing_label\nPASSED test_pipeline.py::test_select_features\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_save_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_generate_report\nFAILED test_pipeline.py::test_load_data - AssertionError: Attributes of DataF...\n1 failed, 12 passed in 9.39s"
+}

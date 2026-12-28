@@ -1,0 +1,17 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_19",
+ "category": "some_fail",
+ "n_tests": 7,
+ "n_passed": 1,
+ "seconds": 1.0,
+ "outcomes": {
+  "tests/test_pipeline.py::test_split_data": "PASSED",
+  "tests/test_pipeline.py::test_load_data": "FAILED",
+  "tests/test_pipeline.py::test_clean_data": "FAILED",
+  "tests/test_pipeline.py::test_generate_features": "FAILED",
+  "tests/test_pipeline.py::test_train_model": "FAILED",
+  "tests/test_pipeline.py::test_save_and_load_model": "FAILED",
+  "tests/test_pipeline.py::test_evaluate_model": "FAILED"
+ },
+ "tail": "\ntests\\test_pipeline.py:92: AssertionError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_split_data\nFAILED tests/test_pipeline.py::test_load_data - AssertionError: assert {} == ...\nFAILED tests/test_pipeline.py::test_clean_data - AssertionError: assert {'fie...\nFAILED tests/test_pipeline.py::test_generate_features - AssertionError: asser...\nFAILED tests/test_pipeline.py::test_train_model - AssertionError: assert {} =...\nFAILED tests/test_pipeline.py::test_save_and_load_model - AssertionError: ass...\nFAILED tests/test_pipeline.py::test_evaluate_model - AssertionError: assert {...\n6 failed, 1 passed in 0.15s"
+}

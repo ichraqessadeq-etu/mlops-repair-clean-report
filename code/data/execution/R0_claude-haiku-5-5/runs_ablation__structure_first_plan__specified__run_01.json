@@ -1,0 +1,18 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_01",
+ "category": "all_pass",
+ "n_tests": 8,
+ "n_passed": 8,
+ "seconds": 17.9,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data_missing_target_raises": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_flatten_metrics_returns_numeric_values": "PASSED",
+  "tests/test_pipeline.py::test_log_to_mlflow": "PASSED"
+ },
+ "tail": "........                                                                 [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_load_data_missing_file_raises\nPASSED tests/test_pipeline.py::test_preprocess_data\nPASSED tests/test_pipeline.py::test_preprocess_data_missing_target_raises\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_flatten_metrics_returns_numeric_values\nPASSED tests/test_pipeline.py::test_log_to_mlflow\n8 passed in 16.61s"
+}

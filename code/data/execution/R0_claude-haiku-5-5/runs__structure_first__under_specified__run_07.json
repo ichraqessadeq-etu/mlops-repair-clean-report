@@ -1,0 +1,16 @@
+{
+ "id": "runs/structure_first__under_specified/run_07",
+ "category": "some_fail",
+ "n_tests": 6,
+ "n_passed": 5,
+ "seconds": 4.4,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_deploy_model": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data": "FAILED"
+ },
+ "tail": "    errors=kwds.get(\"encoding_errors\", \"strict\"),\n  File \"C:\\Users\\user\\AppData\\Roaming\\Python\\Python37\\site-packages\\pandas\\io\\common.py\", line 707, in get_handle\n    newline=\"\",\nFileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-user\\\\pytest-320\\\\test_load_data_missing_file_ra0\\\\does_not_exist.csv'\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_load_data_missing_file_raises\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_deploy_model\nFAILED tests/test_pipeline.py::test_preprocess_data - assert 3 == 2\n1 failed, 5 passed in 3.39s"
+}

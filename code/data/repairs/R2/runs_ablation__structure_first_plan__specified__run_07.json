@@ -1,0 +1,38 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_07",
+ "arm": "R2",
+ "files": {
+  "project/pipeline/__init__.py": "# project/pipeline/__init__.py\n# This file can be left empty or used to initialize the module.\n\n# project/pipeline/data.py\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndef load_data() -> tuple:\n    \"\"\"Load and preprocess the credit card fraud dataset.\"\"\"\n    # Placeholder: Replace with actual data loading logic\n    data = pd.DataFrame()  # Assume this loads the dataset\n    features = data.drop('target', axis=1)\n    target = data['target']\n    return train_test_split(features, target, test_size=0.2, random_state=42)\n\ndef check_imbalance(data: tuple) -> bool:\n    \"\"\"Check if the dataset is imbalanced.\"\"\"\n    _, y_train, _, _ = data\n    class_counts = y_train.value_counts()\n    imbalance_ratio = class_counts.min() / class_counts.max()\n    return imbalance_ratio < 0.5\n\n# project/pipeline/training.py\nfrom sklearn.ensemble import RandomForestClassifier\nimport joblib\n\ndef train_model(data: tuple) -> object:\n    \"\"\"Train a RandomForestClassifier model.\"\"\"\n    X_train, y_train, _, _ = data\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\ndef save_model(model: object, path: str) -> None:\n    \"\"\"Save the trained model to a specified path.\"\"\"\n    joblib.dump(model, path)\n\n# project/pipeline/evaluation.py\nfrom sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score\n\ndef evaluate_model(model: object, data: tuple) -> dict:\n    \"\"\"Evaluate the model and return evaluation metrics.\"\"\"\n    _, _, X_test, y_test = data\n    predictions = model.predict(X_test)\n    metrics = {\n        'accuracy': accuracy_score(y_test, predictions),\n        'precision': precision_score(y_test, predictions),\n        'recall': recall_score(y_test, predictions),\n        'f1_score': f1_score(y_test, predictions)\n    }\n    return metrics\n\n# project/pipeline/logging.py\nimport mlflow\n\ndef log_to_mlflow(params: dict, metrics: dict, model: object) -> None:\n    \"\"\"Log the experiment details to MLflow.\"\"\"\n    mlflow.log_params(params)\n    mlflow.log_metrics(metrics)\n    mlflow.sklearn.log_model(model, \"model\")\n\n# project/pipeline/drift_detection.py\nfrom sklearn.metrics import roc_auc_score\n\ndef detect_concept_drift(data: tuple) -> bool:\n    \"\"\"Detect if concept drift has occurred.\"\"\"\n    # Placeholder: Implement actual drift detection logic\n    # For demonstration, let's assume a simple AUC comparison\n    _, y_train, X_test, y_test = data\n    current_model_auc = roc_auc_score(y_test, y_train[:len(y_test)])  # Simplified\n    baseline_auc = 0.90  # Placeholder for a baseline value\n    return current_model_auc < baseline_auc - 0.05\n",
+  "project/tests/test_pipeline.py": "# project/tests/test_pipeline.py\n\nimport pytest\nfrom project.pipeline.data import load_data, check_imbalance\nfrom project.pipeline.training import train_model\nfrom project.pipeline.evaluation import evaluate_model\n\n@pytest.fixture\ndef sample_data():\n    \"\"\"Fixture to load data for testing.\"\"\"\n    return load_data()\n\ndef test_load_data(sample_data):\n    \"\"\"Test if the data is loaded and preprocessed correctly.\"\"\"\n    X_train, X_test, y_train, y_test = sample_data\n    assert X_train is not None and X_test is not None\n    assert y_train is not None and y_test is not None\n    assert len(X_train) > 0 and len(X_test) > 0\n    assert len(y_train) > 0 and len(y_test) > 0\n\ndef test_check_imbalance(sample_data):\n    \"\"\"Test if the imbalance check function works correctly.\"\"\"\n    is_imbalanced = check_imbalance(sample_data)\n    assert isinstance(is_imbalanced, bool)\n\ndef test_train_model(sample_data):\n    \"\"\"Test if the model is trained successfully.\"\"\"\n    model = train_model(sample_data)\n    assert model is not None\n    assert hasattr(model, \"predict\")\n\ndef test_evaluate_model(sample_data):\n    \"\"\"Test if the model evaluation metrics are correct.\"\"\"\n    model = train_model(sample_data)\n    metrics = evaluate_model(model, sample_data)\n    assert isinstance(metrics, dict)\n    assert \"accuracy\" in metrics\n    assert \"precision\" in metrics\n    assert \"recall\" in metrics\n    assert \"f1_score\" in metrics\n    for metric in metrics.values():\n        assert isinstance(metric, float)\n        assert 0 <= metric <= 1\n"
+ },
+ "findings": [
+  {
+   "file": "project/tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "project.pipeline.data",
+   "line": 4
+  },
+  {
+   "file": "project/tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "project.pipeline.training",
+   "line": 5
+  },
+  {
+   "file": "project/tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "project.pipeline.evaluation",
+   "line": 6
+  }
+ ],
+ "stats": {
+  "statements": 80,
+  "functions": 8,
+  "tests": 4,
+  "asserts": 14
+ },
+ "changed": false
+}

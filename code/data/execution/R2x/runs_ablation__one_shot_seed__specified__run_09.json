@@ -1,0 +1,13 @@
+{
+ "id": "runs_ablation/one_shot_seed__specified/run_09",
+ "category": "some_fail",
+ "n_tests": 3,
+ "n_passed": 1,
+ "seconds": 11.8,
+ "outcomes": {
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_load_data": "FAILED",
+  "test_pipeline.py::test_train_model": "FAILED"
+ },
+ "tail": ">       assert isinstance(model, RandomForestClassifier), \"Model should be an instance of RandomForestClassifier\"\nE       AssertionError: Model should be an instance of RandomForestClassifier\nE       assert False\nE        +  where False = isinstance(Pipeline(steps=[('scaler', StandardScaler()),\\n                ('clf', RandomForestClassifier(random_state=42))]), RandomForestClassifier)\n\ntest_pipeline.py:43: AssertionError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_preprocess_data\nFAILED test_pipeline.py::test_load_data - urllib.error.URLError: <urlopen err...\nFAILED test_pipeline.py::test_train_model - AssertionError: Model should be a...\n2 failed, 1 passed in 9.74s"
+}

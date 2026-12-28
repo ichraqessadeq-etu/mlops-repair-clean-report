@@ -1,0 +1,13 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_16",
+ "category": "some_fail",
+ "n_tests": 3,
+ "n_passed": 1,
+ "seconds": 6.4,
+ "outcomes": {
+  "tests/test_data_loader.py::test_load_data_file_not_found": "PASSED",
+  "tests/test_data_loader.py::test_load_data": "FAILED",
+  "tests/test_data_loader.py::test_load_data_format": "FAILED"
+ },
+ "tail": "            return X, y\n        except FileNotFoundError:\n>           raise FileNotFoundError(f\"The file at path {file_path} was not found.\")\nE           FileNotFoundError: The file at path tests/test_data.csv was not found.\n\nsrc\\data_loader.py:13: FileNotFoundError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_data_loader.py::test_load_data_file_not_found\nFAILED tests/test_data_loader.py::test_load_data - FileNotFoundError: The fil...\nFAILED tests/test_data_loader.py::test_load_data_format - FileNotFoundError: ...\n2 failed, 1 passed in 5.44s"
+}

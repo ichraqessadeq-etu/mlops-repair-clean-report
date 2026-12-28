@@ -1,0 +1,22 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_11",
+ "category": "all_pass",
+ "n_tests": 12,
+ "n_passed": 12,
+ "seconds": 17.7,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_empty_file": "PASSED",
+  "test_pipeline.py::test_preprocess_data_default_target": "PASSED",
+  "test_pipeline.py::test_preprocess_data_named_target": "PASSED",
+  "test_pipeline.py::test_preprocess_data_invalid_inputs": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_train_model_respects_params": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_flatten_metrics": "PASSED",
+  "test_pipeline.py::test_log_experiment": "PASSED",
+  "test_pipeline.py::test_main_pipeline": "PASSED",
+  "test_pipeline.py::test_detect_concept_drift": "PASSED"
+ },
+ "tail": "PASSED test_pipeline.py::test_load_data_empty_file\nPASSED test_pipeline.py::test_preprocess_data_default_target\nPASSED test_pipeline.py::test_preprocess_data_named_target\nPASSED test_pipeline.py::test_preprocess_data_invalid_inputs\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_train_model_respects_params\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_flatten_metrics\nPASSED test_pipeline.py::test_log_experiment\nPASSED test_pipeline.py::test_main_pipeline\nPASSED test_pipeline.py::test_detect_concept_drift\n12 passed in 15.21s"
+}

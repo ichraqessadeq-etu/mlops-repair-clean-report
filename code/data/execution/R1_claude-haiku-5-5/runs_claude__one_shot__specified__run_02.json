@@ -1,0 +1,32 @@
+{
+ "id": "runs_claude/one_shot__specified/run_02",
+ "category": "some_fail",
+ "n_tests": 22,
+ "n_passed": 16,
+ "seconds": 87.3,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::TestDataValidator::test_validate_data_quality_clean_data": "PASSED",
+  "test_fraud_detection_pipeline.py::TestDataValidator::test_validate_data_quality_missing_values": "PASSED",
+  "test_fraud_detection_pipeline.py::TestDataValidator::test_validate_data_quality_duplicates": "PASSED",
+  "test_fraud_detection_pipeline.py::TestDataValidator::test_validate_data_quality_infinite_values": "PASSED",
+  "test_fraud_detection_pipeline.py::TestDataValidator::test_detect_concept_drift_no_reference": "PASSED",
+  "test_fraud_detection_pipeline.py::TestDataValidator::test_detect_concept_drift_no_drift": "PASSED",
+  "test_fraud_detection_pipeline.py::TestDataValidator::test_detect_concept_drift_with_drift": "PASSED",
+  "test_fraud_detection_pipeline.py::TestDataValidator::test_save_current_stats": "PASSED",
+  "test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_load_data_csv": "PASSED",
+  "test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_load_data_invalid_format": "PASSED",
+  "test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_load_data_missing_file": "PASSED",
+  "test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_preprocess_data": "PASSED",
+  "test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_train_model": "PASSED",
+  "test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_train_model_without_smote": "PASSED",
+  "test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_evaluate_model": "PASSED",
+  "test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_run_pipeline_error_handling": "PASSED",
+  "test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_log_to_mlflow": "FAILED",
+  "test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_run_pipeline_no_drift": "FAILED",
+  "test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_run_pipeline_with_force_retrain": "FAILED",
+  "test_fraud_detection_pipeline.py::TestIntegration::test_end_to_end_pipeline": "FAILED",
+  "test_fraud_detection_pipeline.py::TestIntegration::test_model_performance_threshold": "FAILED",
+  "test_fraud_detection_pipeline.py::TestIntegration::test_reproducibility": "FAILED"
+ },
+ "tail": "PASSED test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_preprocess_data\nPASSED test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_train_model\nPASSED test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_train_model_without_smote\nPASSED test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_evaluate_model\nPASSED test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_run_pipeline_error_handling\nFAILED test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_log_to_mlflow\nFAILED test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_run_pipeline_no_drift\nFAILED test_fraud_detection_pipeline.py::TestFraudDetectionPipeline::test_run_pipeline_with_force_retrain\nFAILED test_fraud_detection_pipeline.py::TestIntegration::test_end_to_end_pipeline\nFAILED test_fraud_detection_pipeline.py::TestIntegration::test_model_performance_threshold\nFAILED test_fraud_detection_pipeline.py::TestIntegration::test_reproducibility\n6 failed, 16 passed in 85.69s (0:01:25)"
+}

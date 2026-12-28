@@ -1,0 +1,16 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_12",
+ "category": "some_fail",
+ "n_tests": 6,
+ "n_passed": 5,
+ "seconds": 4.4,
+ "outcomes": {
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_save_and_load_model": "PASSED",
+  "test_pipeline.py::test_predict": "PASSED",
+  "test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "Model training completed.\n---------------------------- Captured stdout call -----------------------------\nData preprocessing completed.\nPredictions made successfully.\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_save_and_load_model\nPASSED test_pipeline.py::test_predict\nFAILED test_pipeline.py::test_load_data - Failed: Fixture \"sample_data\" calle...\n1 failed, 5 passed in 3.28s"
+}

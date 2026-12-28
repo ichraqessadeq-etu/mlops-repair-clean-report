@@ -1,0 +1,19 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_15",
+ "category": "some_fail",
+ "n_tests": 9,
+ "n_passed": 4,
+ "seconds": 12.2,
+ "outcomes": {
+  "tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "tests/test_data_preprocessing.py::test_split_data": "PASSED",
+  "tests/test_model_evaluation.py::test_log_metrics": "PASSED",
+  "tests/test_model_training.py::test_save_model": "PASSED",
+  "tests/test_data_preprocessing.py::test_load_data": "FAILED",
+  "tests/test_model_deployment.py::test_deploy_model": "FAILED",
+  "tests/test_model_deployment.py::test_check_endpoint_status": "FAILED",
+  "tests/test_model_evaluation.py::test_evaluate_model": "FAILED",
+  "tests/test_model_training.py::test_train_model": "FAILED"
+ },
+ "tail": "=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_data_preprocessing.py::test_clean_data\nPASSED tests/test_data_preprocessing.py::test_split_data\nPASSED tests/test_model_evaluation.py::test_log_metrics\nPASSED tests/test_model_training.py::test_save_model\nFAILED tests/test_data_preprocessing.py::test_load_data - Exception: Error lo...\nFAILED tests/test_model_deployment.py::test_deploy_model - Exception: Error d...\nFAILED tests/test_model_deployment.py::test_check_endpoint_status - Exception...\nFAILED tests/test_model_evaluation.py::test_evaluate_model - Exception: Error...\nFAILED tests/test_model_training.py::test_train_model - Exception: Error trai...\n5 failed, 4 passed in 9.54s"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_26",
+ "arm": "R2",
+ "files": {
+  "fraud_detection/pipeline/data_preprocessing.py": "# fraud_detection/pipeline/data_preprocessing.py\n\nimport pandas as pd\nfrom sklearn.preprocessing import StandardScaler\n\ndef load_data(file_path: str) -> pd.DataFrame:\n    \"\"\"Load data from the specified file path.\"\"\"\n    data = pd.read_csv(file_path)\n    return data\n\ndef preprocess_data(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Preprocess the loaded data.\"\"\"\n    # Assume data needs scaling and handling missing values\n    data.fillna(data.mean(), inplace=True)\n    scaler = StandardScaler()\n    scaled_data = scaler.fit_transform(data)\n    return pd.DataFrame(scaled_data, columns=data.columns)\n\n\n# fraud_detection/pipeline/model_training.py\n\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\n\ndef split_data(data: pd.DataFrame, test_size: float) -> tuple:\n    \"\"\"Split the data into training and test sets.\"\"\"\n    X = data.drop('target', axis=1)\n    y = data['target']\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=test_size, random_state=42)\n    return X_train, X_test, y_train, y_test\n\ndef train_model(train_data: tuple) -> LogisticRegression:\n    \"\"\"Train the model with the training data.\"\"\"\n    X_train, _, y_train, _ = train_data\n    model = LogisticRegression()\n    model.fit(X_train, y_train)\n    return model\n\n\n# fraud_detection/pipeline/model_evaluation.py\n\nfrom sklearn.metrics import classification_report\n\ndef evaluate_model(model: LogisticRegression, test_data: tuple) -> dict:\n    \"\"\"Evaluate the model with the test data.\"\"\"\n    _, X_test, _, y_test = test_data\n    predictions = model.predict(X_test)\n    report = classification_report(y_test, predictions, output_dict=True)\n    return report\n\ndef generate_report(evaluation_results: dict) -> None:\n    \"\"\"Generate a report from the evaluation results.\"\"\"\n    print(\"Model Evaluation Report:\")\n    for metric, scores in evaluation_results.items():\n        print(f\"{metric}: {scores}\")\n\n\n# fraud_detection/pipeline/model_deployment.py\n\nimport joblib\n\ndef prepare_model_for_deployment(model: LogisticRegression) -> str:\n    \"\"\"Prepare the trained model for deployment.\"\"\"\n    model_file_path = 'model.pkl'\n    joblib.dump(model, model_file_path)\n    return model_file_path\n\ndef deploy_model(prepared_model: str) -> None:\n    \"\"\"Deploy the prepared model to the production environment.\"\"\"\n    print(f\"Deploying model from {prepared_model} to production environment.\")\n    # Here you would typically upload the model to a server or cloud service\n\n",
+  "fraud_detection/tests/test_data_preprocessing.py": "# fraud_detection/tests/test_data_preprocessing.py\n\nimport pandas as pd\nfrom fraud_detection.pipeline.data_preprocessing import load_data, preprocess_data\n\ndef test_load_data():\n    \"\"\"Test the data loading functionality.\"\"\"\n    # Create a sample CSV file path or use a mock\n    file_path = \"sample.csv\"\n    # Create a sample dataframe to mimic the CSV content\n    sample_data = pd.DataFrame({\n        \"feature1\": [1, 2, 3],\n        \"feature2\": [4, 5, 6],\n        \"target\": [0, 1, 0]\n    })\n    sample_data.to_csv(file_path, index=False)\n    \n    # Load data using the function\n    data = load_data(file_path)\n    pd.testing.assert_frame_equal(data, sample_data)\n\ndef test_preprocess_data():\n    \"\"\"Test the data preprocessing functionality.\"\"\"\n    # Sample data\n    data = pd.DataFrame({\n        \"feature1\": [1, 2, None],\n        \"feature2\": [4, None, 6],\n        \"target\": [0, 1, 0]\n    })\n    # Expected data after preprocessing\n    expected_data = pd.DataFrame({\n        \"feature1\": [-1.0, 1.0, 0.0],\n        \"feature2\": [-1.0, 0.0, 1.0],\n        \"target\": [-1.0, 1.0, 0.0]\n    })\n\n    # Preprocess data using the function\n    processed_data = preprocess_data(data)\n    pd.testing.assert_frame_equal(processed_data, expected_data)\n\n\n# fraud_detection/tests/test_model_training.py\n\nimport pandas as pd\nfrom fraud_detection.pipeline.model_training import split_data, train_model\n\ndef test_split_data():\n    \"\"\"Test the data splitting functionality.\"\"\"\n    data = pd.DataFrame({\n        \"feature1\": [1, 2, 3, 4],\n        \"feature2\": [5, 6, 7, 8],\n        \"target\": [0, 1, 0, 1]\n    })\n    X_train, X_test, y_train, y_test = split_data(data, 0.25)\n    assert len(X_train) == 3\n    assert len(X_test) == 1\n    assert len(y_train) == 3\n    assert len(y_test) == 1\n\ndef test_train_model():\n    \"\"\"Test the model training functionality.\"\"\"\n    data = pd.DataFrame({\n        \"feature1\": [1, 2, 3, 4],\n        \"feature2\": [5, 6, 7, 8],\n        \"target\": [0, 1, 0, 1]\n    })\n    train_data = split_data(data, 0.25)\n    model = train_model(train_data)\n    assert model is not None\n    assert hasattr(model, 'predict')\n\n\n# fraud_detection/tests/test_model_evaluation.py\n\nfrom sklearn.linear_model import LogisticRegression\nfrom fraud_detection.pipeline.model_evaluation import evaluate_model, generate_report\n\ndef test_evaluate_model():\n    \"\"\"Test the model evaluation functionality.\"\"\"\n    model = LogisticRegression()\n    # Mock training\n    model.coef_ = [[0.1, 0.2]]\n    model.intercept_ = [0]\n    model.classes_ = [0, 1]\n\n    test_data = (None, [[2, 3]], None, [1])\n    report = evaluate_model(model, test_data)\n    assert \"accuracy\" in report\n\ndef test_generate_report():\n    \"\"\"Test the report generation functionality.\"\"\"\n    evaluation_results = {\"accuracy\": {\"precision\": 0.5, \"recall\": 0.6}}\n    generate_report(evaluation_results)\n    # This test is mostly to ensure no exceptions are raised\n\n\n# fraud_detection/tests/test_model_deployment.py\n\nfrom fraud_detection.pipeline.model_deployment import prepare_model_for_deployment, deploy_model\nfrom sklearn.linear_model import LogisticRegression\n\ndef test_prepare_model_for_deployment():\n    \"\"\"Test the model preparation for deployment functionality.\"\"\"\n    model = LogisticRegression()\n    # Mock training\n    model.coef_ = [[0.1, 0.2]]\n    model.intercept_ = [0]\n    model.classes_ = [0, 1]\n\n    model_path = prepare_model_for_deployment(model)\n    assert model_path == \"model.pkl\"\n\ndef test_deploy_model():\n    \"\"\"Test the model deployment functionality.\"\"\"\n    prepared_model = \"model.pkl\"\n    deploy_model(prepared_model)\n    # This test is mostly to ensure no exceptions are raised\n"
+ },
+ "findings": [
+  {
+   "file": "fraud_detection/tests/test_data_preprocessing.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.model_training",
+   "line": 45
+  },
+  {
+   "file": "fraud_detection/tests/test_data_preprocessing.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.model_evaluation",
+   "line": 76
+  },
+  {
+   "file": "fraud_detection/tests/test_data_preprocessing.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.model_deployment",
+   "line": 99
+  }
+ ],
+ "stats": {
+  "statements": 108,
+  "functions": 8,
+  "tests": 8,
+  "asserts": 10
+ },
+ "changed": false
+}

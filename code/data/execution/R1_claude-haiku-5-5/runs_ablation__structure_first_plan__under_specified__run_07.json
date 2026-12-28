@@ -1,0 +1,12 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_07",
+ "category": "some_fail",
+ "n_tests": 2,
+ "n_passed": 1,
+ "seconds": 4.5,
+ "outcomes": {
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_load_data": "FAILED"
+ },
+ "tail": "=================================== PASSES ====================================\n_______________________________ test_clean_data _______________________________\n---------------------------- Captured stdout call -----------------------------\nData cleaned\n=========================== short test summary info ===========================\nPASSED fraud_detection_pipeline/tests/test_data_preprocessing.py::test_clean_data\nSKIPPED [1] fraud_detection_pipeline\\tests\\test_data_preprocessing.py:24: could not import 'pipeline.feature_engineering': No module named 'pipeline.feature_engineering'\nSKIPPED [2] fraud_detection_pipeline\\tests\\test_data_preprocessing.py:24: could not import 'pipeline.model_training': No module named 'pipeline.model_training'\nSKIPPED [1] fraud_detection_pipeline\\tests\\test_data_preprocessing.py:24: could not import 'pipeline.model_evaluation': No module named 'pipeline.model_evaluation'\nSKIPPED [1] fraud_detection_pipeline\\tests\\test_data_preprocessing.py:24: could not import 'pipeline.model_deployment': No module named 'pipeline.model_deployment'\nFAILED fraud_detection_pipeline/tests/test_data_preprocessing.py::test_load_data\n1 failed, 1 passed, 5 skipped in 3.29s"
+}

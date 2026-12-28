@@ -1,0 +1,23 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_05",
+ "category": "all_pass",
+ "n_tests": 13,
+ "n_passed": 13,
+ "seconds": 10.7,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "tests/test_pipeline.py::test_clean_data": "PASSED",
+  "tests/test_pipeline.py::test_clean_data_removes_duplicates": "PASSED",
+  "tests/test_pipeline.py::test_generate_features": "PASSED",
+  "tests/test_pipeline.py::test_generate_features_does_not_mutate_input": "PASSED",
+  "tests/test_pipeline.py::test_generate_features_missing_column_raises": "PASSED",
+  "tests/test_pipeline.py::test_generate_features_negative_amount_raises": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_train_model_length_mismatch_raises": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model_perfect_predictions": "PASSED",
+  "tests/test_pipeline.py::test_deploy_model": "PASSED"
+ },
+ "tail": "PASSED tests/test_pipeline.py::test_clean_data\nPASSED tests/test_pipeline.py::test_clean_data_removes_duplicates\nPASSED tests/test_pipeline.py::test_generate_features\nPASSED tests/test_pipeline.py::test_generate_features_does_not_mutate_input\nPASSED tests/test_pipeline.py::test_generate_features_missing_column_raises\nPASSED tests/test_pipeline.py::test_generate_features_negative_amount_raises\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_train_model_length_mismatch_raises\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_evaluate_model_perfect_predictions\nPASSED tests/test_pipeline.py::test_deploy_model\n13 passed in 8.33s"
+}

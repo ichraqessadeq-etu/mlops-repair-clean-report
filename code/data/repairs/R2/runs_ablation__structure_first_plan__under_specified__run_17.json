@@ -1,0 +1,38 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_17",
+ "arm": "R2",
+ "files": {
+  "fraud_detection/pipeline/data_preprocessing.py": "# fraud_detection/pipeline/data_preprocessing.py\n\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndef load_data(file_path: str) -> pd.DataFrame:\n    \"\"\"Load the dataset from a given file path.\"\"\"\n    return pd.read_csv(file_path)\n\ndef clean_data(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Clean the dataset by handling missing values and outliers.\"\"\"\n    # Example: Fill missing values with median\n    data.fillna(data.median(), inplace=True)\n    return data\n\ndef feature_engineering(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Perform feature engineering on the dataset.\"\"\"\n    # Example: Create new features or transform existing ones\n    data['new_feature'] = data['existing_feature'] ** 2\n    return data\n\ndef split_data(data: pd.DataFrame, test_size: float) -> tuple:\n    \"\"\"Split the data into training and testing sets.\"\"\"\n    X = data.drop('target', axis=1)\n    y = data['target']\n    return train_test_split(X, y, test_size=test_size, random_state=42)\n\n\n# fraud_detection/pipeline/model_training.py\n\nfrom sklearn.ensemble import RandomForestClassifier\nimport joblib\n\ndef train_model(X_train: pd.DataFrame, y_train: pd.Series) -> RandomForestClassifier:\n    \"\"\"Train the machine learning model using training data.\"\"\"\n    model = RandomForestClassifier(random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\ndef save_model(model: RandomForestClassifier, file_path: str) -> None:\n    \"\"\"Save the trained model to a file.\"\"\"\n    joblib.dump(model, file_path)\n\n\n# fraud_detection/pipeline/model_evaluation.py\n\nimport joblib\nfrom sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score\n\ndef load_model(file_path: str) -> RandomForestClassifier:\n    \"\"\"Load the trained model from a file.\"\"\"\n    return joblib.load(file_path)\n\ndef evaluate_model(model: RandomForestClassifier, X_test: pd.DataFrame, y_test: pd.Series) -> dict:\n    \"\"\"Evaluate the model's performance on the test set.\"\"\"\n    predictions = model.predict(X_test)\n    return {\n        'accuracy': accuracy_score(y_test, predictions),\n        'precision': precision_score(y_test, predictions),\n        'recall': recall_score(y_test, predictions),\n        'f1_score': f1_score(y_test, predictions)\n    }\n\n\n# fraud_detection/pipeline/model_deployment.py\n\ndef deploy_model(model: RandomForestClassifier, deployment_config: dict) -> None:\n    \"\"\"Deploy the model to a production environment.\"\"\"\n    # Example: Save model to a specific location and register in deployment system\n    save_path = deployment_config.get('save_path', 'deployed_model.joblib')\n    save_model(model, save_path)\n    print(f\"Model deployed to {save_path}\")\n",
+  "fraud_detection/tests/test_pipeline.py": "# fraud_detection/tests/test_pipeline.py\n\nimport pytest\nimport pandas as pd\nfrom fraud_detection.pipeline.data_preprocessing import load_data, clean_data, feature_engineering, split_data\nfrom fraud_detection.pipeline.model_training import train_model, save_model\nfrom fraud_detection.pipeline.model_evaluation import load_model, evaluate_model\nfrom fraud_detection.pipeline.model_deployment import deploy_model\nfrom sklearn.ensemble import RandomForestClassifier\nimport joblib\nimport os\n\n# Mock data for testing\n@pytest.fixture\ndef mock_data():\n    return pd.DataFrame({\n        'existing_feature': [1, 2, 3, 4, 5],\n        'target': [0, 1, 0, 1, 0]\n    })\n\ndef test_load_data(mock_data, tmpdir):\n    \"\"\"Test loading of the dataset.\"\"\"\n    file_path = tmpdir.join(\"test_data.csv\")\n    mock_data.to_csv(file_path, index=False)\n    loaded_data = load_data(file_path)\n    pd.testing.assert_frame_equal(loaded_data, mock_data)\n\ndef test_clean_data(mock_data):\n    \"\"\"Test cleaning of the dataset.\"\"\"\n    mock_data.loc[0, 'existing_feature'] = None  # Introduce missing value\n    cleaned_data = clean_data(mock_data)\n    assert cleaned_data.isnull().sum().sum() == 0  # All missing values should be filled\n\ndef test_feature_engineering(mock_data):\n    \"\"\"Test feature engineering on the dataset.\"\"\"\n    engineered_data = feature_engineering(mock_data)\n    assert 'new_feature' in engineered_data.columns\n    assert (engineered_data['new_feature'] == mock_data['existing_feature'] ** 2).all()\n\ndef test_split_data(mock_data):\n    \"\"\"Test splitting of data into training and testing sets.\"\"\"\n    X_train, X_test, y_train, y_test = split_data(mock_data, test_size=0.2)\n    assert len(X_train) + len(X_test) == len(mock_data)\n    assert len(y_train) + len(y_test) == len(mock_data)\n\ndef test_train_model(mock_data):\n    \"\"\"Test training of the machine learning model.\"\"\"\n    X_train, _, y_train, _ = split_data(mock_data, test_size=0.2)\n    model = train_model(X_train, y_train)\n    assert isinstance(model, RandomForestClassifier)\n\ndef test_save_model(mock_data, tmpdir):\n    \"\"\"Test saving of the trained model to a file.\"\"\"\n    X_train, _, y_train, _ = split_data(mock_data, test_size=0.2)\n    model = train_model(X_train, y_train)\n    file_path = tmpdir.join(\"model.joblib\")\n    save_model(model, file_path)\n    assert os.path.exists(file_path)\n\ndef test_load_model(mock_data, tmpdir):\n    \"\"\"Test loading of the trained model from a file.\"\"\"\n    X_train, _, y_train, _ = split_data(mock_data, test_size=0.2)\n    model = train_model(X_train, y_train)\n    file_path = tmpdir.join(\"model.joblib\")\n    save_model(model, file_path)\n    loaded_model = load_model(file_path)\n    assert isinstance(loaded_model, RandomForestClassifier)\n\ndef test_evaluate_model(mock_data):\n    \"\"\"Test evaluation of the model's performance.\"\"\"\n    X_train, X_test, y_train, y_test = split_data(mock_data, test_size=0.2)\n    model = train_model(X_train, y_train)\n    evaluation_metrics = evaluate_model(model, X_test, y_test)\n    assert 'accuracy' in evaluation_metrics\n    assert 'precision' in evaluation_metrics\n    assert 'recall' in evaluation_metrics\n    assert 'f1_score' in evaluation_metrics\n\ndef test_deploy_model(mock_data, tmpdir):\n    \"\"\"Test deployment of the model to a production environment.\"\"\"\n    X_train, _, y_train, _ = split_data(mock_data, test_size=0.2)\n    model = train_model(X_train, y_train)\n    file_path = tmpdir.join(\"deployed_model.joblib\")\n    deploy_model(model, {'save_path': file_path})\n    assert os.path.exists(file_path)\n"
+ },
+ "findings": [
+  {
+   "file": "fraud_detection/tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.model_training",
+   "line": 6
+  },
+  {
+   "file": "fraud_detection/tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.model_evaluation",
+   "line": 7
+  },
+  {
+   "file": "fraud_detection/tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.model_deployment",
+   "line": 8
+  }
+ ],
+ "stats": {
+  "statements": 110,
+  "functions": 10,
+  "tests": 9,
+  "asserts": 14
+ },
+ "changed": false
+}

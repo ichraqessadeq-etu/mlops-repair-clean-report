@@ -1,0 +1,24 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_14",
+ "arm": "R2",
+ "files": {
+  "fraud_detection/tests/test_pipeline.py": "import pytest\nimport pandas as pd\nfrom fraud_detection.pipeline import load_data, preprocess_data, train_model, evaluate_model, save_model\nfrom sklearn.ensemble import RandomForestClassifier\nimport os\n\n# Sample data for testing\nsample_data = pd.DataFrame({\n    'feature1': [0.1, 0.2, 0.3, 0.4],\n    'feature2': [1.0, 1.1, 1.2, 1.3],\n    'label': [0, 1, 0, 1]\n})\n\n# Test load_data\ndef test_load_data(monkeypatch):\n    \"\"\"Test if data is loaded correctly from the source.\"\"\"\n    def mock_read_csv(file):\n        return sample_data\n\n    monkeypatch.setattr(pd, 'read_csv', mock_read_csv)\n    data = load_data('dummy_source.csv')\n    assert not data.empty\n    assert 'feature1' in data.columns\n\n# Test preprocess_data\ndef test_preprocess_data():\n    \"\"\"Test if data preprocessing is performed correctly.\"\"\"\n    features, labels = preprocess_data(sample_data)\n    assert not features.empty\n    assert len(features) == len(labels)\n    assert 'label' not in features.columns\n\n# Test train_model\ndef test_train_model():\n    \"\"\"Test if the model is trained correctly.\"\"\"\n    features, labels = preprocess_data(sample_data)\n    model = train_model((features, labels))\n    assert isinstance(model, RandomForestClassifier)\n    assert hasattr(model, 'predict')\n\n# Test evaluate_model\ndef test_evaluate_model():\n    \"\"\"Test if the model evaluation is accurate.\"\"\"\n    features, labels = preprocess_data(sample_data)\n    model = train_model((features, labels))\n    accuracy = evaluate_model(model, (features, labels))\n    assert 0 <= accuracy <= 1\n\n# Test save_model\ndef test_save_model(tmpdir):\n    \"\"\"Test if the model is saved correctly.\"\"\"\n    model = RandomForestClassifier(random_state=42)\n    destination = tmpdir.join(\"model.pkl\")\n    save_model(model, str(destination))\n    assert os.path.exists(destination)\n",
+  "pipeline.py": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\nimport joblib\n\n\ndef load_data(source: str) -> pd.DataFrame:\n    \"\"\"Load data from the specified source.\"\"\"\n    try:\n        data = pd.read_csv(source)\n        print(f\"Data loaded successfully from {source}\")\n        return data\n    except Exception as e:\n        print(f\"Error loading data from {source}: {e}\")\n        raise\n\n\ndef preprocess_data(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Preprocess the data for model training.\"\"\"\n    try:\n        # Dummy pre-processing: dropping NA and splitting features/labels\n        data = data.dropna()\n        features = data.drop(columns='label')\n        labels = data['label']\n        print(\"Data preprocessed successfully\")\n        return features, labels\n    except Exception as e:\n        print(f\"Error during data preprocessing: {e}\")\n        raise\n\n\ndef train_model(preprocessed_data: tuple) -> RandomForestClassifier:\n    \"\"\"Train the fraud detection model.\"\"\"\n    try:\n        features, labels = preprocessed_data\n        X_train, X_test, y_train, y_test = train_test_split(features, labels, test_size=0.2, random_state=42)\n        \n        model = RandomForestClassifier(n_estimators=100, random_state=42)\n        model.fit(X_train, y_train)\n        \n        print(\"Model training completed successfully\")\n        return model\n    except Exception as e:\n        print(f\"Error during model training: {e}\")\n        raise\n\n\ndef evaluate_model(model: RandomForestClassifier, test_data: tuple) -> float:\n    \"\"\"Evaluate the model performance.\"\"\"\n    try:\n        X_test, y_test = test_data\n        predictions = model.predict(X_test)\n        accuracy = accuracy_score(y_test, predictions)\n        \n        print(f\"Model evaluation completed with accuracy: {accuracy}\")\n        return accuracy\n    except Exception as e:\n        print(f\"Error during model evaluation: {e}\")\n        raise\n\n\ndef save_model(model: RandomForestClassifier, destination: str) -> None:\n    \"\"\"Save the trained model to the specified destination.\"\"\"\n    try:\n        joblib.dump(model, destination)\n        print(f\"Model saved successfully to {destination}\")\n    except Exception as e:\n        print(f\"Error saving model to {destination}: {e}\")\n        raise\n"
+ },
+ "findings": [
+  {
+   "file": "fraud_detection/tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline",
+   "line": 3
+  }
+ ],
+ "stats": {
+  "statements": 89,
+  "tests": 5,
+  "functions": 6,
+  "asserts": 9
+ },
+ "changed": true
+}

@@ -1,0 +1,45 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_27",
+ "arm": "R2",
+ "files": {
+  "pipeline/__init__.py": "# pipeline/__init__.py\n# This file can be left empty or used to initialize the module\n\n# pipeline/data_preprocessing.py\nimport pandas as pd\nfrom sklearn.preprocessing import StandardScaler\n\ndef load_data(file_path: str) -> pd.DataFrame:\n    \"\"\"Load data from the given file path.\"\"\"\n    try:\n        data = pd.read_csv(file_path)\n        return data\n    except Exception as e:\n        raise IOError(f\"Error loading data from {file_path}: {e}\")\n\ndef preprocess_data(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Preprocess the loaded data.\"\"\"\n    # Example preprocessing steps\n    data = data.dropna()  # Remove missing values\n    scaler = StandardScaler()\n    data_scaled = scaler.fit_transform(data)\n    return pd.DataFrame(data_scaled, columns=data.columns)\n\n# pipeline/model_training.py\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\n\ndef split_data(data: pd.DataFrame, target_column: str) -> tuple:\n    \"\"\"Split the data into training and testing sets.\"\"\"\n    X = data.drop(columns=[target_column])\n    y = data[target_column]\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    return X_train, X_test, y_train, y_test\n\ndef train_model(X_train: pd.DataFrame, y_train: pd.Series) -> LogisticRegression:\n    \"\"\"Train the model using the training data.\"\"\"\n    model = LogisticRegression()\n    model.fit(X_train, y_train)\n    return model\n\n# pipeline/model_evaluation.py\nfrom sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score\n\ndef evaluate_model(model: LogisticRegression, X_test: pd.DataFrame, y_test: pd.Series) -> dict:\n    \"\"\"Evaluate the model using the test data.\"\"\"\n    predictions = model.predict(X_test)\n    evaluation_metrics = {\n        'accuracy': accuracy_score(y_test, predictions),\n        'precision': precision_score(y_test, predictions),\n        'recall': recall_score(y_test, predictions),\n        'f1_score': f1_score(y_test, predictions)\n    }\n    return evaluation_metrics\n\n# pipeline/model_deployment.py\nimport joblib\n\ndef deploy_model(model: LogisticRegression, model_path: str = 'deployed_model.pkl') -> None:\n    \"\"\"Deploy the model to the production environment.\"\"\"\n    try:\n        joblib.dump(model, model_path)\n        print(f\"Model successfully deployed to {model_path}\")\n    except Exception as e:\n        raise IOError(f\"Error deploying model: {e}\")\n",
+  "test_pipeline.py": "import pytest\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom pipeline.data_preprocessing import load_data, preprocess_data\nfrom pipeline.model_training import split_data, train_model\nfrom pipeline.model_evaluation import evaluate_model\nfrom pipeline.model_deployment import deploy_model\nimport os\n\n# Sample data for testing\nTEST_DATA_PATH = 'test_data.csv'\nTARGET_COLUMN = 'target'\n\n@pytest.fixture\ndef sample_data():\n    # Create a small DataFrame for testing\n    data = pd.DataFrame({\n        'feature1': [1, 2, 3, 4, 5],\n        'feature2': [5, 4, 3, 2, 1],\n        'target': [0, 1, 0, 1, 0]\n    })\n    data.to_csv(TEST_DATA_PATH, index=False)\n    yield data\n    os.remove(TEST_DATA_PATH)\n\ndef test_load_data(sample_data):\n    \"\"\"Test loading data from a file.\"\"\"\n    data = load_data(TEST_DATA_PATH)\n    pd.testing.assert_frame_equal(data, sample_data)\n\ndef test_preprocess_data(sample_data):\n    \"\"\"Test the data preprocessing step.\"\"\"\n    processed_data = preprocess_data(sample_data.drop(columns=[TARGET_COLUMN]))\n    assert processed_data.shape == (5, 2)  # Check shape\n    assert processed_data.isnull().sum().sum() == 0  # Check no missing values\n\ndef test_split_data(sample_data):\n    \"\"\"Test splitting the data into training and testing sets.\"\"\"\n    X_train, X_test, y_train, y_test = split_data(sample_data, TARGET_COLUMN)\n    assert len(X_train) + len(X_test) == len(sample_data)\n    assert len(y_train) + len(y_test) == len(sample_data)\n\ndef test_train_model(sample_data):\n    \"\"\"Test the model training process.\"\"\"\n    X_train, X_test, y_train, y_test = split_data(sample_data, TARGET_COLUMN)\n    model = train_model(X_train, y_train)\n    assert isinstance(model, LogisticRegression)\n\ndef test_evaluate_model(sample_data):\n    \"\"\"Test the model evaluation metrics.\"\"\"\n    X_train, X_test, y_train, y_test = split_data(sample_data, TARGET_COLUMN)\n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n    assert 'accuracy' in metrics and 'precision' in metrics\n    assert 'recall' in metrics and 'f1_score' in metrics\n\ndef test_deploy_model(sample_data):\n    \"\"\"Test deploying the model to production.\"\"\"\n    X_train, X_test, y_train, y_test = split_data(sample_data, TARGET_COLUMN)\n    model = train_model(X_train, y_train)\n    deploy_model(model, 'test_deployed_model.pkl')\n    assert os.path.isfile('test_deployed_model.pkl')\n    os.remove('test_deployed_model.pkl')\n"
+ },
+ "findings": [
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.data_preprocessing",
+   "line": 4
+  },
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.model_training",
+   "line": 5
+  },
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.model_evaluation",
+   "line": 6
+  },
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.model_deployment",
+   "line": 7
+  }
+ ],
+ "stats": {
+  "statements": 88,
+  "functions": 7,
+  "tests": 6,
+  "asserts": 9
+ },
+ "changed": false
+}

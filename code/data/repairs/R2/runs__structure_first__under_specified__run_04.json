@@ -1,0 +1,38 @@
+{
+ "id": "runs/structure_first__under_specified/run_04",
+ "arm": "R2",
+ "files": {
+  "fraud_detection/pipeline/data_preprocessing.py": "# fraud_detection/pipeline/data_preprocessing.py\n\nimport pandas as pd\nfrom typing import Tuple\n\ndef load_data(file_path: str) -> pd.DataFrame:\n    \"\"\"Load data from a specified file path.\"\"\"\n    data = pd.read_csv(file_path)\n    return data\n\ndef clean_data(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Clean the input data by handling missing values and removing duplicates.\"\"\"\n    data = data.drop_duplicates()\n    data = data.fillna(method='ffill')  # Forward fill for missing values\n    return data\n\n# fraud_detection/pipeline/feature_engineering.py\n\nfrom sklearn.preprocessing import StandardScaler\n\ndef generate_features(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Generate features from the data.\"\"\"\n    scaler = StandardScaler()\n    features = data.drop('label', axis=1)\n    scaled_features = scaler.fit_transform(features)\n    return pd.DataFrame(scaled_features, columns=features.columns)\n\n# fraud_detection/pipeline/model_training.py\n\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\n\ndef train_model(features: pd.DataFrame, labels: pd.Series) -> RandomForestClassifier:\n    \"\"\"Train a model with the given features and labels.\"\"\"\n    X_train, X_val, y_train, y_val = train_test_split(features, labels, test_size=0.2, random_state=42)\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\n# fraud_detection/pipeline/model_evaluation.py\n\nfrom sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score\n\ndef evaluate_model(model: RandomForestClassifier, test_features: pd.DataFrame, test_labels: pd.Series) -> dict:\n    \"\"\"Evaluate the model performance.\"\"\"\n    predictions = model.predict(test_features)\n    evaluation_metrics = {\n        'accuracy': accuracy_score(test_labels, predictions),\n        'precision': precision_score(test_labels, predictions),\n        'recall': recall_score(test_labels, predictions),\n        'f1_score': f1_score(test_labels, predictions)\n    }\n    return evaluation_metrics\n\n# fraud_detection/pipeline/model_deployment.py\n\nimport joblib\n\ndef deploy_model(model: RandomForestClassifier, deployment_target: str) -> None:\n    \"\"\"Deploy the model to the specified target.\"\"\"\n    # For simplicity, we're just saving the model to a file\n    joblib.dump(model, deployment_target)\n",
+  "tests/test_pipeline.py": "# tests/test_pipeline.py\n\nimport pytest\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom fraud_detection.pipeline.data_preprocessing import load_data, clean_data\nfrom fraud_detection.pipeline.feature_engineering import generate_features\nfrom fraud_detection.pipeline.model_training import train_model\nfrom fraud_detection.pipeline.model_evaluation import evaluate_model\n\n@pytest.fixture\ndef sample_data():\n    return pd.DataFrame({\n        'feature1': [1, 2, 3, 4, 5, 6],\n        'feature2': [10, 20, 30, 40, 50, 60],\n        'label': [0, 1, 0, 1, 0, 1]\n    })\n\ndef test_load_data(tmp_path):\n    # Create a temporary CSV file\n    file_path = tmp_path / \"sample.csv\"\n    sample_df = pd.DataFrame({'A': [1, 2], 'B': [3, 4]})\n    sample_df.to_csv(file_path, index=False)\n\n    # Test loading data\n    loaded_df = load_data(file_path)\n    pd.testing.assert_frame_equal(sample_df, loaded_df)\n\ndef test_clean_data(sample_data):\n    # Add duplicates and missing values\n    sample_data.loc[6] = [None, None, 1]\n    sample_data = sample_data.append(sample_data.iloc[0])\n\n    cleaned_data = clean_data(sample_data)\n\n    assert cleaned_data.isnull().sum().sum() == 0  # No missing values\n    assert cleaned_data.duplicated().sum() == 0    # No duplicates\n\ndef test_generate_features(sample_data):\n    features = generate_features(sample_data)\n    assert features.shape[1] == sample_data.shape[1] - 1  # One less than original due to label\n    assert not features.isnull().values.any()            # No NaN values\n\ndef test_train_model(sample_data):\n    features = generate_features(sample_data)\n    labels = sample_data['label']\n    model = train_model(features, labels)\n    assert isinstance(model, RandomForestClassifier)\n\ndef test_evaluate_model(sample_data):\n    features = generate_features(sample_data)\n    labels = sample_data['label']\n    model = train_model(features, labels)\n    \n    metrics = evaluate_model(model, features, labels)\n    assert 'accuracy' in metrics\n    assert 'precision' in metrics\n    assert 'recall' in metrics\n    assert 'f1_score' in metrics\n"
+ },
+ "findings": [
+  {
+   "file": "tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.feature_engineering",
+   "line": 7
+  },
+  {
+   "file": "tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.model_training",
+   "line": 8
+  },
+  {
+   "file": "tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.model_evaluation",
+   "line": 9
+  }
+ ],
+ "stats": {
+  "statements": 75,
+  "functions": 7,
+  "tests": 5,
+  "asserts": 10
+ },
+ "changed": false
+}

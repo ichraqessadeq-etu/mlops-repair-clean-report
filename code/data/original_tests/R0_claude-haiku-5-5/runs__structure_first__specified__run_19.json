@@ -1,0 +1,13 @@
+{
+ "id": "runs/structure_first__specified/run_19",
+ "category": "some_fail",
+ "n_tests": 3,
+ "n_passed": 2,
+ "seconds": 18.2,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "FAILED"
+ },
+ "tail": "        # Check if the model is an instance of RandomForestClassifier\n>       assert isinstance(model, RandomForestClassifier)\nE       AssertionError: assert False\nE        +  where False = isinstance(Pipeline(steps=[('scaler', StandardScaler()),\\n                ('classifier',\\n                 RandomForestClassifier(n_jobs=-1, random_state=42))]), RandomForestClassifier)\n\ntests\\test_pipeline.py:33: AssertionError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_evaluate_model\nFAILED tests/test_pipeline.py::test_train_model - AssertionError: assert False\n1 failed, 2 passed in 15.65s"
+}

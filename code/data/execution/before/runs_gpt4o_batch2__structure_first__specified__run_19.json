@@ -1,0 +1,11 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_19",
+ "category": "collection_unresolved_first_party",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 17.1,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py": "ERROR"
+ },
+ "tail": "ImportError while importing test module 'C:\\Users\\user\\AppData\\Local\\Temp\\icais_ext\\before\\runs_gpt4o_batch2__structure_first__specified__run_19\\test_fraud_detection_pipeline.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Program Files\\Odoo 16.0.20230507\\python\\lib\\importlib\\__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntest_fraud_detection_pipeline.py:8: in <module>\n    from fraud_detection_pipeline.model.train import train_model\nE   ModuleNotFoundError: No module named 'fraud_detection_pipeline.model'\n=========================== short test summary info ===========================\nERROR test_fraud_detection_pipeline.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 14.61s"
+}

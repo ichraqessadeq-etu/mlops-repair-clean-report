@@ -1,0 +1,15 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_05",
+ "category": "all_pass",
+ "n_tests": 5,
+ "n_passed": 5,
+ "seconds": 6.8,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_clean_data": "PASSED",
+  "tests/test_pipeline.py::test_generate_features": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED"
+ },
+ "tail": "Model trained successfully.\n_____________________________ test_evaluate_model _____________________________\n---------------------------- Captured stdout call -----------------------------\nModel trained successfully.\nModel evaluated successfully.\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_clean_data\nPASSED tests/test_pipeline.py::test_generate_features\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\n5 passed in 5.08s"
+}

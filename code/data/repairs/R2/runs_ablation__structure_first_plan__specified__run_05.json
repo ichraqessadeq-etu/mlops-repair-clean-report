@@ -1,0 +1,115 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_05",
+ "arm": "R2",
+ "files": {
+  "pipeline/data_loader.py": "# pipeline/data_loader.py\n\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndef load_data(file_path: str) -> tuple:\n    \"\"\"Load and preprocess the dataset from the given file path.\"\"\"\n    try:\n        data = pd.read_csv(file_path)\n        # Assuming the last column is the target variable\n        X = data.iloc[:, :-1]\n        y = data.iloc[:, -1]\n        # Split the data into train and test sets\n        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n        return X_train, X_test, y_train, y_test\n    except FileNotFoundError:\n        raise Exception(f\"File not found: {file_path}\")\n    except Exception as e:\n        raise Exception(f\"An error occurred while loading data: {e}\")\n\n# pipeline/model_trainer.py\n\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\n\ndef train_model(X_train, y_train) -> RandomForestClassifier:\n    \"\"\"Train a RandomForestClassifier model on the training data.\"\"\"\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\ndef detect_concept_drift(X_train, y_train) -> bool:\n    \"\"\"Detect concept drift in the dataset.\"\"\"\n    # Placeholder for a concept drift detection logic\n    # This could be a statistical test or a drift detection algorithm\n    # For simplicity, we'll assume no drift is detected\n    return False\n\n# pipeline/evaluator.py\n\nfrom sklearn.metrics import classification_report\n\ndef evaluate_model(model, X_test, y_test) -> dict:\n    \"\"\"Evaluate the model and return evaluation metrics.\"\"\"\n    y_pred = model.predict(X_test)\n    report = classification_report(y_test, y_pred, output_dict=True)\n    return report\n\n# pipeline/mlflow_logger.py\n\nimport mlflow\n\ndef log_to_mlflow(params: dict, metrics: dict, model: object, run_name: str):\n    \"\"\"Log experiment details to MLflow.\"\"\"\n    mlflow.start_run(run_name=run_name)\n    try:\n        mlflow.log_params(params)\n        mlflow.log_metrics(metrics)\n        # Log the model\n        mlflow.sklearn.log_model(model, \"random_forest_model\")\n    finally:\n        mlflow.end_run()\n",
+  "tests/test_data_loader.py": "import numpy as _np_seed\n_np_seed.random.seed(42)\nimport random as _r_seed\n_r_seed.seed(42)\n# tests/test_data_loader.py\n\nimport pytest\nfrom pipeline.data_loader import load_data\n\ndef test_load_data():\n    \"\"\"Test the data loading function for correctness.\"\"\"\n    X_train, X_test, y_train, y_test = load_data('data/sample_data.csv')\n    assert len(X_train) > 0\n    assert len(X_test) > 0\n    assert len(y_train) > 0\n    assert len(y_test) > 0\n\ndef test_load_data_missing_file():\n    \"\"\"Test the data loading function for missing file error handling.\"\"\"\n    with pytest.raises(Exception) as excinfo:\n        load_data('data/non_existent_file.csv')\n    assert \"File not found\" in str(excinfo.value)\n\ndef test_load_data_format():\n    \"\"\"Test the data loading function for correct data format.\"\"\"\n    X_train, X_test, y_train, y_test = load_data('data/sample_data.csv')\n    assert X_train.shape[1] == X_test.shape[1]\n    assert y_train.ndim == 1\n    assert y_test.ndim == 1\n\n# tests/test_model_trainer.py\n\nimport numpy as np\nfrom pipeline.model_trainer import train_model, detect_concept_drift\n\ndef test_train_model():\n    \"\"\"Test the model training function for producing a valid model.\"\"\"\n    X_train = np.random.rand(100, 5)\n    y_train = np.random.randint(0, 2, 100)\n    model = train_model(X_train, y_train)\n    assert model is not None\n    assert hasattr(model, 'predict')\n\ndef test_detect_concept_drift_no_drift():\n    \"\"\"Test the concept drift detection function when there's no drift.\"\"\"\n    X_train = np.random.rand(100, 5)\n    y_train = np.random.randint(0, 2, 100)\n    drift_detected = detect_concept_drift(X_train, y_train)\n    assert drift_detected is False\n\ndef test_detect_concept_drift_with_drift():\n    \"\"\"Test the concept drift detection function when drift is present.\"\"\"\n    # Placeholder for drift detection test\n    # Assuming drift detection logic is implemented\n    assert True  # Replace with actual test once implemented\n\n# tests/test_evaluator.py\n\nimport numpy as np\nfrom sklearn.ensemble import RandomForestClassifier\nfrom pipeline.evaluator import evaluate_model\n\ndef test_evaluate_model():\n    \"\"\"Test the model evaluation function for accuracy of metrics.\"\"\"\n    X_test = np.random.rand(20, 5)\n    y_test = np.random.randint(0, 2, 20)\n    model = RandomForestClassifier(n_estimators=10, random_state=42)\n    model.fit(np.random.rand(100, 5), np.random.randint(0, 2, 100))\n    metrics = evaluate_model(model, X_test, y_test)\n    assert 'accuracy' in metrics\n    assert metrics['accuracy'] >= 0.0\n\ndef test_evaluate_model_with_edge_cases():\n    \"\"\"Test the model evaluation function with edge cases in data.\"\"\"\n    X_test = np.random.rand(0, 5)  # Edge case: No test data\n    y_test = np.random.randint(0, 2, 0)\n    model = RandomForestClassifier(n_estimators=10, random_state=42)\n    model.fit(np.random.rand(100, 5), np.random.randint(0, 2, 100))\n    with pytest.raises(ValueError):\n        evaluate_model(model, X_test, y_test)\n"
+ },
+ "findings": [
+  {
+   "file": "tests/test_data_loader.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.rand(...) with no np.random.seed",
+   "line": 38
+  },
+  {
+   "file": "tests/test_data_loader.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.randint(...) with no np.random.seed",
+   "line": 39
+  },
+  {
+   "file": "tests/test_data_loader.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.rand(...) with no np.random.seed",
+   "line": 46
+  },
+  {
+   "file": "tests/test_data_loader.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.randint(...) with no np.random.seed",
+   "line": 47
+  },
+  {
+   "file": "tests/test_data_loader.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.rand(...) with no np.random.seed",
+   "line": 65
+  },
+  {
+   "file": "tests/test_data_loader.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.randint(...) with no np.random.seed",
+   "line": 66
+  },
+  {
+   "file": "tests/test_data_loader.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.rand(...) with no np.random.seed",
+   "line": 75
+  },
+  {
+   "file": "tests/test_data_loader.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.randint(...) with no np.random.seed",
+   "line": 76
+  },
+  {
+   "file": "tests/test_data_loader.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.rand(...) with no np.random.seed",
+   "line": 68
+  },
+  {
+   "file": "tests/test_data_loader.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.randint(...) with no np.random.seed",
+   "line": 68
+  },
+  {
+   "file": "tests/test_data_loader.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.rand(...) with no np.random.seed",
+   "line": 78
+  },
+  {
+   "file": "tests/test_data_loader.py",
+   "cls": "RVH",
+   "rule": "unseeded_rng",
+   "detail": "np.random.randint(...) with no np.random.seed",
+   "line": 78
+  },
+  {
+   "file": "tests/test_data_loader.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.model_trainer",
+   "line": 34
+  },
+  {
+   "file": "tests/test_data_loader.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.evaluator",
+   "line": 61
+  }
+ ],
+ "stats": {
+  "statements": 99,
+  "functions": 5,
+  "tests": 8,
+  "asserts": 16
+ },
+ "changed": true
+}

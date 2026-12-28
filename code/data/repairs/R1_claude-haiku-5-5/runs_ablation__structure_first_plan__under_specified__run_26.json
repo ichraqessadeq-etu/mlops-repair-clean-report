@@ -1,0 +1,31 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_26",
+ "arm": "R1_claude-haiku-5-5",
+ "files": {
+  "fraud_detection/pipeline/data_preprocessing.py": "# fraud_detection/pipeline/data_preprocessing.py\n\nimport pandas as pd\nfrom sklearn.preprocessing import StandardScaler\n\ndef load_data(file_path: str) -> pd.DataFrame:\n    \"\"\"Load data from the specified file path.\"\"\"\n    data = pd.read_csv(file_path)\n    return data\n\ndef preprocess_data(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Preprocess the loaded data.\"\"\"\n    # Assume data needs scaling and handling missing values\n    data.fillna(data.mean(), inplace=True)\n    scaler = StandardScaler()\n    scaled_data = scaler.fit_transform(data)\n    return pd.DataFrame(scaled_data, columns=data.columns)\n\n\n# fraud_detection/pipeline/model_training.py\n\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\n\ndef split_data(data: pd.DataFrame, test_size: float) -> tuple:\n    \"\"\"Split the data into training and test sets.\"\"\"\n    X = data.drop('target', axis=1)\n    y = data['target']\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=test_size, random_state=42)\n    return X_train, X_test, y_train, y_test\n\ndef train_model(train_data: tuple) -> LogisticRegression:\n    \"\"\"Train the model with the training data.\"\"\"\n    X_train, _, y_train, _ = train_data\n    model = LogisticRegression()\n    model.fit(X_train, y_train)\n    return model\n\n\n# fraud_detection/pipeline/model_evaluation.py\n\nfrom sklearn.metrics import classification_report\n\ndef evaluate_model(model: LogisticRegression, test_data: tuple) -> dict:\n    \"\"\"Evaluate the model with the test data.\"\"\"\n    _, X_test, _, y_test = test_data\n    predictions = model.predict(X_test)\n    report = classification_report(y_test, predictions, output_dict=True)\n    return report\n\ndef generate_report(evaluation_results: dict) -> None:\n    \"\"\"Generate a report from the evaluation results.\"\"\"\n    print(\"Model Evaluation Report:\")\n    for metric, scores in evaluation_results.items():\n        print(f\"{metric}: {scores}\")\n\n\n# fraud_detection/pipeline/model_deployment.py\n\nimport joblib\n\ndef prepare_model_for_deployment(model: LogisticRegression) -> str:\n    \"\"\"Prepare the trained model for deployment.\"\"\"\n    model_file_path = 'model.pkl'\n    joblib.dump(model, model_file_path)\n    return model_file_path\n\ndef deploy_model(prepared_model: str) -> None:\n    \"\"\"Deploy the prepared model to the production environment.\"\"\"\n    print(f\"Deploying model from {prepared_model} to production environment.\")\n    # Here you would typically upload the model to a server or cloud service\n\n",
+  "fraud_detection/tests/test_data_preprocessing.py": "\nimport pandas as pd\nfrom fraud_detection.pipeline.data_preprocessing import load_data, preprocess_data\n\ndef test_load_data():\n    \"\"\"Test the data loading functionality.\"\"\"\n    # Create a sample CSV file path or use a mock\n    file_path = \"sample.csv\"\n    # Create a sample dataframe to mimic the CSV content\n    sample_data = pd.DataFrame({\n        \"feature1\": [1, 2, 3],\n        \"feature2\": [4, 5, 6],\n        \"target\": [0, 1, 0]\n    })\n    sample_data.to_csv(file_path, index=False)\n    \n    # Load data using the function\n    data = load_data(file_path)\n    pd.testing.assert_frame_equal(data, sample_data)\n\ndef test_preprocess_data():\n    \"\"\"Test the data preprocessing functionality.\"\"\"\n    # Sample data\n    data = pd.DataFrame({\n        \"feature1\": [1, 2, None],\n        \"feature2\": [4, None, 6],\n        \"target\": [0, 1, 0]\n    })\n    # Expected data after preprocessing\n    expected_data = pd.DataFrame({\n        \"feature1\": [-1.0, 1.0, 0.0],\n        \"feature2\": [-1.0, 0.0, 1.0],\n        \"target\": [-1.0, 1.0, 0.0]\n    })\n\n    # Preprocess data using the function\n    processed_data = preprocess_data(data)\n    pd.testing.assert_frame_equal(processed_data, expected_data)\n"
+ },
+ "findings": [],
+ "stats": {
+  "statements": 62,
+  "functions": 8,
+  "tests": 2,
+  "asserts": 2
+ },
+ "changed": true,
+ "rounds": 1,
+ "usd": 0.00109,
+ "log": [
+  {
+   "round": 1,
+   "prompt_tokens": 2988,
+   "completion_tokens": 1592,
+   "truncated": false,
+   "stop_reason": "end_turn",
+   "snapshot": "claude-haiku-5-5",
+   "answer": "```python\n# fraud_detection/tests/test_data_preprocessing.py\n\nimport pandas as pd\nfrom fraud_detection.pipeline.data_preprocessing import load_data, preprocess_data\n\ndef test_load_data():\n    \"\"\"Test the data loading functionality.\"\"\"\n    # Create a sample CSV file path or use a mock\n    file_path = \"sample.csv\"\n    # Create a sample dataframe to mimic the CSV content\n    sample_data = pd.DataFrame({\n        \"feature1\": [1, 2, 3],\n        \"feature2\": [4, 5, 6],\n        \"target\": [0, 1, 0]\n    })\n    sample_data.to_csv(file_path, index=False)\n    \n    # Load data using the function\n    data = load_data(file_path)\n    pd.testing.assert_frame_equal(data, sample_data)\n\ndef test_preprocess_data():\n    \"\"\"Test the data preprocessing functionality.\"\"\"\n    # Sample data\n    data = pd.DataFrame({\n        \"feature1\": [1, 2, None],\n        \"feature2\": [4, None, 6],\n        \"target\": [0, 1, 0]\n    })\n    # Expected data after preprocessing\n    expected_data = pd.DataFrame({\n        \"feature1\": [-1.0, 1.0, 0.0],\n        \"feature2\": [-1.0, 0.0, 1.0],\n        \"target\": [-1.0, 1.0, 0.0]\n    })\n\n    # Preprocess data using the function\n    processed_data = preprocess_data(data)\n    pd.testing.assert_frame_equal(processed_data, expected_data)\n```",
+   "blocks_without_name": 0,
+   "left": 0
+  }
+ ]
+}

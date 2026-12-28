@@ -1,0 +1,17 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_19",
+ "category": "some_fail",
+ "n_tests": 7,
+ "n_passed": 1,
+ "seconds": 6.8,
+ "outcomes": {
+  "tests/test_pipeline.py::test_save_and_load_model": "PASSED",
+  "tests/test_pipeline.py::test_load_data": "FAILED",
+  "tests/test_pipeline.py::test_clean_data": "FAILED",
+  "tests/test_pipeline.py::test_split_data": "FAILED",
+  "tests/test_pipeline.py::test_generate_features": "FAILED",
+  "tests/test_pipeline.py::test_train_model": "FAILED",
+  "tests/test_pipeline.py::test_evaluate_model": "FAILED"
+ },
+ "tail": "\nfraud_detection\\pipeline\\model_evaluation.py:28: AttributeError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_save_and_load_model\nFAILED tests/test_pipeline.py::test_load_data - FileNotFoundError: Data file ...\nFAILED tests/test_pipeline.py::test_clean_data - AttributeError: 'dict' objec...\nFAILED tests/test_pipeline.py::test_split_data - ValueError: With n_samples=1...\nFAILED tests/test_pipeline.py::test_generate_features - AssertionError: asser...\nFAILED tests/test_pipeline.py::test_train_model - TypeError: float() argument...\nFAILED tests/test_pipeline.py::test_evaluate_model - AttributeError: 'dict' o...\n6 failed, 1 passed in 5.04s"
+}

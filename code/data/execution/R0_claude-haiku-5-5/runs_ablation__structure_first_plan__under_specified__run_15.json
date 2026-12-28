@@ -1,0 +1,26 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_15",
+ "category": "some_fail",
+ "n_tests": 16,
+ "n_passed": 15,
+ "seconds": 10.3,
+ "outcomes": {
+  "tests/test_data_preprocessing.py::test_load_data": "PASSED",
+  "tests/test_data_preprocessing.py::test_load_data_missing_file": "PASSED",
+  "tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "tests/test_data_preprocessing.py::test_split_data": "PASSED",
+  "tests/test_data_preprocessing.py::test_split_data_stratified": "PASSED",
+  "tests/test_model_deployment.py::test_deploy_model_non_200_raises": "PASSED",
+  "tests/test_model_deployment.py::test_deploy_model_missing_file": "PASSED",
+  "tests/test_model_deployment.py::test_check_endpoint_status": "PASSED",
+  "tests/test_model_deployment.py::test_check_endpoint_status_unhealthy": "PASSED",
+  "tests/test_model_evaluation.py::test_evaluate_model": "PASSED",
+  "tests/test_model_evaluation.py::test_evaluate_model_missing_label": "PASSED",
+  "tests/test_model_evaluation.py::test_log_metrics": "PASSED",
+  "tests/test_model_training.py::test_train_model": "PASSED",
+  "tests/test_model_training.py::test_train_model_missing_label": "PASSED",
+  "tests/test_model_training.py::test_save_model": "PASSED",
+  "tests/test_model_deployment.py::test_deploy_model": "FAILED"
+ },
+ "tail": "PASSED tests/test_model_deployment.py::test_deploy_model_non_200_raises\nPASSED tests/test_model_deployment.py::test_deploy_model_missing_file\nPASSED tests/test_model_deployment.py::test_check_endpoint_status\nPASSED tests/test_model_deployment.py::test_check_endpoint_status_unhealthy\nPASSED tests/test_model_evaluation.py::test_evaluate_model\nPASSED tests/test_model_evaluation.py::test_evaluate_model_missing_label\nPASSED tests/test_model_evaluation.py::test_log_metrics\nPASSED tests/test_model_training.py::test_train_model\nPASSED tests/test_model_training.py::test_train_model_missing_label\nPASSED tests/test_model_training.py::test_save_model\nFAILED tests/test_model_deployment.py::test_deploy_model - TypeError: tuple i...\n1 failed, 15 passed in 7.87s"
+}

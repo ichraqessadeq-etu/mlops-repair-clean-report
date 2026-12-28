@@ -1,0 +1,17 @@
+{
+ "id": "runs/structure_first__under_specified/run_19",
+ "category": "some_fail",
+ "n_tests": 7,
+ "n_passed": 6,
+ "seconds": 10.8,
+ "outcomes": {
+  "tests/test_pipeline.py::test_preprocess_data": "PASSED",
+  "tests/test_pipeline.py::test_split_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_save_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_log_evaluation_results": "PASSED",
+  "tests/test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and\nhttps://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly about how to update your code.\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_preprocess_data\nPASSED tests/test_pipeline.py::test_split_data\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_save_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_log_evaluation_results\nFAILED tests/test_pipeline.py::test_load_data - Failed: Fixture \"raw_data\" ca...\n1 failed, 6 passed in 8.37s"
+}

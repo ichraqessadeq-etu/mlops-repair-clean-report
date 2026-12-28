@@ -1,0 +1,21 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_26",
+ "category": "all_pass",
+ "n_tests": 11,
+ "n_passed": 11,
+ "seconds": 8.6,
+ "outcomes": {
+  "fraud_detection/tests/test_data_preprocessing.py::test_load_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_preprocess_data_imputes_scales_and_keeps_target": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_preprocess_data_missing_target_raises": "PASSED",
+  "fraud_detection/tests/test_model_deployment.py::test_prepare_model_for_deployment": "PASSED",
+  "fraud_detection/tests/test_model_deployment.py::test_deploy_model": "PASSED",
+  "fraud_detection/tests/test_model_deployment.py::test_deploy_model_missing_file": "PASSED",
+  "fraud_detection/tests/test_model_evaluation.py::test_evaluate_model": "PASSED",
+  "fraud_detection/tests/test_model_evaluation.py::test_generate_report": "PASSED",
+  "fraud_detection/tests/test_model_training.py::test_split_data": "PASSED",
+  "fraud_detection/tests/test_model_training.py::test_split_data_invalid_test_size": "PASSED",
+  "fraud_detection/tests/test_model_training.py::test_train_model": "PASSED"
+ },
+ "tail": "PASSED fraud_detection/tests/test_data_preprocessing.py::test_load_data\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_preprocess_data_imputes_scales_and_keeps_target\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_preprocess_data_missing_target_raises\nPASSED fraud_detection/tests/test_model_deployment.py::test_prepare_model_for_deployment\nPASSED fraud_detection/tests/test_model_deployment.py::test_deploy_model\nPASSED fraud_detection/tests/test_model_deployment.py::test_deploy_model_missing_file\nPASSED fraud_detection/tests/test_model_evaluation.py::test_evaluate_model\nPASSED fraud_detection/tests/test_model_evaluation.py::test_generate_report\nPASSED fraud_detection/tests/test_model_training.py::test_split_data\nPASSED fraud_detection/tests/test_model_training.py::test_split_data_invalid_test_size\nPASSED fraud_detection/tests/test_model_training.py::test_train_model\n11 passed in 6.28s"
+}

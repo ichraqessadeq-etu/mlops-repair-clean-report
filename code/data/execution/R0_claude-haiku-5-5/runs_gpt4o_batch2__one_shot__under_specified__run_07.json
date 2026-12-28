@@ -1,0 +1,19 @@
+{
+ "id": "runs_gpt4o_batch2/one_shot__under_specified/run_07",
+ "category": "all_pass",
+ "n_tests": 9,
+ "n_passed": 9,
+ "seconds": 12.3,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_is_reproducible": "PASSED",
+  "test_pipeline.py::test_train": "PASSED",
+  "test_pipeline.py::test_evaluate": "PASSED",
+  "test_pipeline.py::test_evaluate_requires_training": "PASSED",
+  "test_pipeline.py::test_save_model": "PASSED",
+  "test_pipeline.py::test_save_and_load_model_roundtrip": "PASSED",
+  "test_pipeline.py::test_run_pipeline_returns_metrics": "PASSED",
+  "test_pipeline.py::test_run_pipeline_uses_config_model_path": "PASSED"
+ },
+ "tail": "=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_load_data_is_reproducible\nPASSED test_pipeline.py::test_train\nPASSED test_pipeline.py::test_evaluate\nPASSED test_pipeline.py::test_evaluate_requires_training\nPASSED test_pipeline.py::test_save_model\nPASSED test_pipeline.py::test_save_and_load_model_roundtrip\nPASSED test_pipeline.py::test_run_pipeline_returns_metrics\nPASSED test_pipeline.py::test_run_pipeline_uses_config_model_path\n9 passed in 9.81s"
+}

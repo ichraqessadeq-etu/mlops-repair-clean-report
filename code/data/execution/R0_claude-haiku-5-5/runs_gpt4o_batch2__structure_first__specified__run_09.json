@@ -1,0 +1,15 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_09",
+ "category": "all_pass",
+ "n_tests": 5,
+ "n_passed": 5,
+ "seconds": 16.8,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_target_raises": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model_returns_flat_numeric_metrics": "PASSED",
+  "tests/test_pipeline.py::test_log_to_mlflow": "PASSED"
+ },
+ "tail": ".....                                                                    [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_load_data_missing_target_raises\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model_returns_flat_numeric_metrics\nPASSED tests/test_pipeline.py::test_log_to_mlflow\n5 passed in 14.30s"
+}

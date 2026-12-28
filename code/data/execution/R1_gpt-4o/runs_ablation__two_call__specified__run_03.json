@@ -1,0 +1,15 @@
+{
+ "id": "runs_ablation/two_call__specified/run_03",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 3,
+ "seconds": 7.8,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "FAILED",
+  "test_pipeline.py::test_log_experiment": "FAILED"
+ },
+ "tail": "  C:\\Users\\user\\AppData\\Roaming\\Python\\Python37\\site-packages\\sklearn\\metrics\\_classification.py:1318: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.\n    _warn_prf(average, modifier, msg_start, len(result))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nFAILED test_pipeline.py::test_preprocess_data - assert (6 + 2) == (8 // 2)\nFAILED test_pipeline.py::test_log_experiment - Failed: Logging failed: __enter__\n2 failed, 3 passed, 3 warnings in 6.43s"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "runs_ablation/one_shot_seed__specified/run_30",
+ "category": "some_fail",
+ "n_tests": 3,
+ "n_passed": 0,
+ "seconds": 17.4,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "ERROR",
+  "test_pipeline.py::test_preprocess_data": "ERROR",
+  "test_pipeline.py::test_train_model": "ERROR"
+ },
+ "tail": "            'V2': np.random.rand(100),\n            # Add more features as needed\n            'Class': np.random.choice([0, 1], size=100, p=[0.83, 0.17])\n        }\nE       NameError: name 'np' is not defined\n\ntest_pipeline.py:17: NameError\n=========================== short test summary info ===========================\nERROR test_pipeline.py::test_load_data - NameError: name 'np' is not defined\nERROR test_pipeline.py::test_preprocess_data - NameError: name 'np' is not de...\nERROR test_pipeline.py::test_train_model - NameError: name 'np' is not defined\n3 errors in 14.82s"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_10",
+ "category": "some_fail",
+ "n_tests": 15,
+ "n_passed": 14,
+ "seconds": 8.3,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_detect_concept_drift": "PASSED",
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_file": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_target": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_train_model_param_override": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_run_pipeline_without_tracking": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift_returns_bool": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift_detects_shift": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift_feature_mismatch": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift_no_drift_on_same_distribution": "FAILED"
+ },
+ "tail": "PASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_load_data_missing_file\nPASSED tests/test_pipeline.py::test_load_data_missing_target\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_train_model_param_override\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_run_pipeline_without_tracking\nPASSED tests/test_pipeline.py::test_detect_concept_drift_returns_bool\nPASSED tests/test_pipeline.py::test_detect_concept_drift_detects_shift\nPASSED tests/test_pipeline.py::test_detect_concept_drift_feature_mismatch\nFAILED tests/test_pipeline.py::test_detect_concept_drift_no_drift_on_same_distribution\n1 failed, 14 passed in 7.16s"
+}

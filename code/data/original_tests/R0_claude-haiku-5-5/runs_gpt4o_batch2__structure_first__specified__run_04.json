@@ -1,0 +1,13 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_04",
+ "category": "some_fail",
+ "n_tests": 3,
+ "n_passed": 2,
+ "seconds": 20.2,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "FAILED"
+ },
+ "tail": ">       assert 'precision' in metrics, \"Evaluation metrics should include precision\"\nE       AssertionError: Evaluation metrics should include precision\nE       assert 'precision' in {'0': {'f1-score': 0.9166666666666666, 'precision': 1.0, 'recall': 0.8461538461538461, 'support': 13}, '1': {'f1-score...': {'f1-score': 0.8958333333333334, 'precision': 0.8888888888888888, 'recall': 0.9230769230769231, 'support': 20}, ...}\n\ntests\\test_pipeline.py:40: AssertionError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_train_model\nSKIPPED [1] tests\\test_pipeline.py:44: MLflow logging is an integration test and requires MLflow setup.\nFAILED tests/test_pipeline.py::test_evaluate_model - AssertionError: Evaluati...\n1 failed, 2 passed, 1 skipped in 17.50s"
+}

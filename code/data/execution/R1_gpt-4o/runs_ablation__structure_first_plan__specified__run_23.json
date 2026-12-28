@@ -1,0 +1,11 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_23",
+ "category": "all_pass",
+ "n_tests": 1,
+ "n_passed": 1,
+ "seconds": 3.4,
+ "outcomes": {
+  "fraud_detection/tests/test_pipeline.py::test_load_data": "PASSED"
+ },
+ "tail": ".                                                                        [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_pipeline.py::test_load_data\n1 passed in 2.43s"
+}

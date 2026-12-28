@@ -1,0 +1,60 @@
+{
+ "id": "runs/structure_first__specified/run_20",
+ "arm": "R0_claude-haiku-5-5",
+ "files": {
+  "pipeline.py": "\nimport argparse\nimport logging\nfrom typing import Any, Dict, Tuple\n\nimport numpy as np\n\nfrom src.data_loader import load_data\nfrom src.train_model import train_random_forest\nfrom src.evaluate import evaluate_model\nfrom src.detect_drift import detect_concept_drift\n\nlogger = logging.getLogger(__name__)\n\n\ndef compute_reference_stats(X) -> Dict[str, Any]:\n    \"\"\"Compute per-feature reference statistics from the training features.\"\"\"\n    X_arr = np.asarray(X, dtype=float)\n    return {\"mean\": X_arr.mean(axis=0), \"std\": X_arr.std(axis=0)}\n\n\ndef run_pipeline(data_path: str) -> Dict[str, Any]:\n    \"\"\"Execute the full pipeline: load data, train model, evaluate, and check drift.\n\n    Returns a dictionary with the evaluation metrics and drift result.\n    \"\"\"\n    # Step 1: Load and preprocess the data\n    logger.info(\"Loading and preprocessing data from %s\", data_path)\n    (X_train, y_train), (X_test, y_test) = load_data(data_path)\n    logger.info(\"Data loaded successfully.\")\n\n    # Step 2: Train the model\n    logger.info(\"Training the model...\")\n    model = train_random_forest(X_train, y_train)\n    logger.info(\"Model trained successfully.\")\n\n    # Step 3: Evaluate the model\n    logger.info(\"Evaluating the model...\")\n    evaluation_metrics = evaluate_model(model, X_test, y_test)\n    logger.info(\"Model evaluation completed. Metrics: %s\", evaluation_metrics)\n\n    # Step 4: Detect concept drift (example: compare held-out data against training stats)\n    logger.info(\"Detecting concept drift...\")\n    reference_stats = compute_reference_stats(X_train)\n    drift_detected = bool(detect_concept_drift(X_test, reference_stats))\n    logger.info(\"Concept drift detected: %s\", drift_detected)\n\n    if drift_detected:\n        logger.warning(\"Concept drift detected. Consider retraining the model with new data.\")\n    else:\n        logger.info(\"No concept drift detected. Model performance is stable.\")\n\n    logger.info(\"Pipeline execution completed.\")\n    return {\"metrics\": evaluation_metrics, \"drift_detected\": drift_detected}\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=\"Run the fraud detection pipeline.\")\n    parser.add_argument(\"--data-path\", type=str, required=True, help=\"Path to the dataset file\")\n    parser.add_argument(\n        \"--log-level\",\n        type=str,\n        default=\"INFO\",\n        choices=[\"DEBUG\", \"INFO\", \"WARNING\", \"ERROR\"],\n        help=\"Logging verbosity\",\n    )\n    args = parser.parse_args()\n\n    logging.basicConfig(\n        level=getattr(logging, args.log_level),\n        format=\"%(asctime)s %(levelname)s %(name)s: %(message)s\",\n    )\n    run_pipeline(args.data_path)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "test_pipeline.py": "\nfrom unittest.mock import patch, MagicMock\n\nimport pytest\n\nfrom pipeline import run_pipeline, compute_reference_stats\n\n\n@pytest.fixture\ndef mocked_components():\n    \"\"\"Patch the names as they are bound inside the pipeline module.\"\"\"\n    with patch(\"pipeline.load_data\") as mock_load_data, \\\n         patch(\"pipeline.train_random_forest\") as mock_train, \\\n         patch(\"pipeline.evaluate_model\") as mock_evaluate, \\\n         patch(\"pipeline.detect_concept_drift\") as mock_drift:\n\n        mock_load_data.return_value = (([1, 2, 3], [0, 1, 0]), ([4, 5, 6], [1, 0, 1]))\n        mock_train.return_value = MagicMock(name=\"RandomForestModel\")\n        mock_evaluate.return_value = {\"accuracy\": 0.95, \"f1_score\": 0.96}\n        mock_drift.return_value = False\n\n        yield {\n            \"load_data\": mock_load_data,\n            \"train\": mock_train,\n            \"evaluate\": mock_evaluate,\n            \"drift\": mock_drift,\n        }\n\n\ndef test_pipeline_execution(mocked_components):\n    result = run_pipeline(\"dummy_path\")\n\n    mocked_components[\"load_data\"].assert_called_once_with(\"dummy_path\")\n    mocked_components[\"train\"].assert_called_once_with([1, 2, 3], [0, 1, 0])\n    mocked_components[\"evaluate\"].assert_called_once()\n    mocked_components[\"drift\"].assert_called_once()\n\n    assert result[\"metrics\"] == {\"accuracy\": 0.95, \"f1_score\": 0.96}\n    assert result[\"drift_detected\"] is False\n\n\ndef test_pipeline_reports_drift(mocked_components):\n    mocked_components[\"drift\"].return_value = True\n\n    result = run_pipeline(\"dummy_path\")\n\n    assert result[\"drift_detected\"] is True\n\n\ndef test_drift_uses_training_reference_stats(mocked_components):\n    run_pipeline(\"dummy_path\")\n\n    _, reference_stats = mocked_components[\"drift\"].call_args[0]\n    assert reference_stats[\"mean\"] == pytest.approx(2.0)\n    assert reference_stats[\"std\"] == pytest.approx(0.8164965, rel=1e-5)\n\n\ndef test_compute_reference_stats_per_feature():\n    stats = compute_reference_stats([[1.0, 10.0], [3.0, 30.0]])\n\n    assert stats[\"mean\"].tolist() == [2.0, 20.0]\n    assert stats[\"std\"].tolist() == [1.0, 10.0]\n"
+ },
+ "findings": [
+  {
+   "file": "pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "src.data_loader",
+   "line": 8
+  },
+  {
+   "file": "pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "src.train_model",
+   "line": 9
+  },
+  {
+   "file": "pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "src.evaluate",
+   "line": 10
+  },
+  {
+   "file": "pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "src.detect_drift",
+   "line": 11
+  }
+ ],
+ "stats": {
+  "statements": 74,
+  "functions": 4,
+  "tests": 4,
+  "asserts": 11
+ },
+ "changed": true,
+ "rounds": 1,
+ "usd": 0.00178,
+ "log": [
+  {
+   "round": 1,
+   "prompt_tokens": 1389,
+   "completion_tokens": 3285,
+   "truncated": false,
+   "stop_reason": "end_turn",
+   "snapshot": "claude-haiku-5-5",
+   "answer": "```python\n# pipeline.py\n\nimport argparse\nimport logging\nfrom typing import Any, Dict, Tuple\n\nimport numpy as np\n\nfrom src.data_loader import load_data\nfrom src.train_model import train_random_forest\nfrom src.evaluate import evaluate_model\nfrom src.detect_drift import detect_concept_drift\n\nlogger = logging.getLogger(__name__)\n\n\ndef compute_reference_stats(X) -> Dict[str, Any]:\n    \"\"\"Compute per-feature reference statistics from the training features.\"\"\"\n    X_arr = np.asarray(X, dtype=float)\n    return {\"mean\": X_arr.mean(axis=0), \"std\": X_arr.std(axis=0)}\n\n\ndef run_pipeline(data_path: str) -> Dict[str, Any]:\n    \"\"\"Execute the full pipeline: load data, train model, evaluate, and check drift.\n\n    Returns a dictionary with the evaluation metrics and drift result.\n    \"\"\"\n    # Step 1: Load and preprocess the data\n    logger.info(\"Loading and preprocessing data from %s\", data_path)\n    (X_train, y_train), (X_test, y_test) = load_data(data_path)\n    logger.info(\"Data loaded successfully.\")\n\n    # Step 2: Train the model\n    logger.info(\"Training the model...\")\n    model = train_random_forest(X_train, y_train)\n    logger.info(\"Model trained successfully.\")\n\n    # Step 3: Evaluate the model\n    logger.info(\"Evaluating the model...\")\n    evaluation_metrics = evaluate_model(model, X_test, y_test)\n    logger.info(\"Model evaluation completed. Metrics: %s\", evaluation_metrics)\n\n    # Step 4: Detect concept drift (example: compare held-out data against training stats)\n    logger.info(\"Detecting concept drift...\")\n    reference_stats = compute_reference_stats(X_train)\n    drift_detected = bool(detect_concept_drift(X_test, reference_stats))\n    logger.info(\"Concept drift detected: %s\", drift_detected)\n\n    if drift_detected:\n        logger.warning(\"Concept drift detected. Consider retraining the model with new data.\")\n    else:\n        logger.info(\"No concept drift detected. Model performance is stable.\")\n\n    logger.info(\"Pipeline execution completed.\")\n    return {\"metrics\": evaluation_metrics, \"drift_detected\": drift_detected}\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=\"Run the fraud detection pipeline.\")\n    parser.add_argument(\"--data-path\", type=str, required=True, help=\"Path to the dataset file\")\n    parser.add_argument(\n        \"--log-level\",\n        type=str,\n        default=\"INFO\",\n        choices=[\"DEBUG\", \"INFO\", \"WARNING\", \"ERROR\"],\n        help=\"Logging verbosity\",\n    )\n    args = parser.parse_args()\n\n    logging.basicConfig(\n        level=getattr(logging, args.log_level),\n        format=\"%(asctime)s %(levelname)s %(name)s: %(message)s\",\n    )\n    run_pipeline(args.data_path)\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python\n# test_pipeline.py\n\nfrom unittest.mock import patch, MagicMock\n\nimport pytest\n\nfrom pipeline import run_pipeline, compute_reference_stats\n\n\n@pytest.fixture\ndef mocked_components():\n    \"\"\"Patch the names as they are bound inside the pipeline module.\"\"\"\n    with patch(\"pipeline.load_data\") as mock_load_data, \\\n         patch(\"pipeline.train_random_forest\") as mock_train, \\\n         patch(\"pipeline.evaluate_model\") as mock_evaluate, \\\n         patch(\"pipeline.detect_concept_drift\") as mock_drift:\n\n        mock_load_data.return_value = (([1, 2, 3], [0, 1, 0]), ([4, 5, 6], [1, 0, 1]))\n        mock_train.return_value = MagicMock(name=\"RandomForestModel\")\n        mock_evaluate.return_value = {\"accuracy\": 0.95, \"f1_score\": 0.96}\n        mock_drift.return_value = False\n\n        yield {\n            \"load_data\": mock_load_data,\n            \"train\": mock_train,\n            \"evaluate\": mock_evaluate,\n            \"drift\": mock_drift,\n        }\n\n\ndef test_pipeline_execution(mocked_components):\n    result = run_pipeline(\"dummy_path\")\n\n    mocked_components[\"load_data\"].assert_called_once_with(\"dummy_path\")\n    mocked_components[\"train\"].assert_called_once_with([1, 2, 3], [0, 1, 0])\n    mocked_components[\"evaluate\"].assert_called_once()\n    mocked_components[\"drift\"].assert_called_once()\n\n    assert result[\"metrics\"] == {\"accuracy\": 0.95, \"f1_score\": 0.96}\n    assert result[\"drift_detected\"] is False\n\n\ndef test_pipeline_reports_drift(mocked_components):\n    mocked_components[\"drift\"].return_value = True\n\n    result = run_pipeline(\"dummy_path\")\n\n    assert result[\"drift_detected\"] is True\n\n\ndef test_drift_uses_training_reference_stats(mocked_components):\n    run_pipeline(\"dummy_path\")\n\n    _, reference_stats = mocked_components[\"drift\"].call_args[0]\n    assert reference_stats[\"mean\"] == pytest.approx(2.0)\n    assert reference_stats[\"std\"] == pytest.approx(0.8164965, rel=1e-5)\n\n\ndef test_compute_reference_stats_per_feature():\n    stats = compute_reference_stats([[1.0, 10.0], [3.0, 30.0]])\n\n    assert stats[\"mean\"].tolist() == [2.0, 20.0]\n    assert stats[\"std\"].tolist() == [1.0, 10.0]\n```",
+   "blocks_without_name": 0,
+   "left": 4
+  }
+ ]
+}

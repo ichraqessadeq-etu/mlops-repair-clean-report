@@ -1,0 +1,20 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_29",
+ "category": "all_pass",
+ "n_tests": 10,
+ "n_passed": 10,
+ "seconds": 7.9,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "tests/test_pipeline.py::test_load_data_empty_file_raises": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data_missing_target_raises": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data_non_numeric_features_raises": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift_no_drift": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift_detects_drift": "PASSED"
+ },
+ "tail": "=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_load_data_missing_file_raises\nPASSED tests/test_pipeline.py::test_load_data_empty_file_raises\nPASSED tests/test_pipeline.py::test_preprocess_data\nPASSED tests/test_pipeline.py::test_preprocess_data_missing_target_raises\nPASSED tests/test_pipeline.py::test_preprocess_data_non_numeric_features_raises\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_detect_concept_drift_no_drift\nPASSED tests/test_pipeline.py::test_detect_concept_drift_detects_drift\n10 passed in 6.68s"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_23",
+ "arm": "R1_gpt-4o",
+ "files": {
+  "fraud_detection/pipeline/data_preprocessing.py": "\ndef load_data(file_path: str) -> object:\n    \"\"\"Load the data from a given file path.\"\"\"\n    import pandas as pd\n    data = pd.read_csv(file_path)\n    return data\n\ndef clean_data(data: object) -> object:\n    \"\"\"Clean the raw data.\"\"\"\n    # Example cleaning step: drop missing values\n    data = data.dropna()\n    return data\n\ndef split_data(data: object, test_size: float, random_state: int = 42) -> tuple:\n    \"\"\"Split the data into training and testing sets.\"\"\"\n    from sklearn.model_selection import train_test_split\n    train_data, test_data = train_test_split(data, test_size=test_size, random_state=random_state)\n    return train_data, test_data\n\n# fraud_detection/pipeline/model_training.py\n\ndef train_model(features: object, labels: object) -> object:\n    \"\"\"Train the model with the given features and labels.\"\"\"\n    from sklearn.ensemble import RandomForestClassifier\n    model = RandomForestClassifier(random_state=42)\n    model.fit(features, labels)\n    return model\n\ndef save_model(model: object, file_path: str) -> None:\n    \"\"\"Save the trained model to a file.\"\"\"\n    import joblib\n    joblib.dump(model, file_path)\n",
+  "fraud_detection/tests/test_data_preprocessing.py": "# fraud_detection/tests/test_data_preprocessing.py\n\nimport pytest\nimport pandas as pd\nfrom fraud_detection.pipeline.data_preprocessing import load_data, clean_data, split_data\n\ndef test_load_data():\n    \"\"\"Test the data loading functionality.\"\"\"\n    # Create a temporary CSV file for testing\n    test_file = \"test.csv\"\n    pd.DataFrame({\"col1\": [1, 2], \"col2\": [3, 4]}).to_csv(test_file, index=False)\n    \n    data = load_data(test_file)\n    assert data is not None\n    assert len(data) == 2\n    assert list(data.columns) == [\"col1\", \"col2\"]\n\ndef test_clean_data():\n    \"\"\"Test the data cleaning functionality.\"\"\"\n    raw_data = pd.DataFrame({\"col1\": [1, None, 2], \"col2\": [3, 4, None]})\n    cleaned_data = clean_data(raw_data)\n    assert cleaned_data.isnull().sum().sum() == 0\n    assert len(cleaned_data) == 1  # Only one row should be left after dropping NAs\n\ndef test_split_data():\n    \"\"\"Test the data splitting functionality.\"\"\"\n    data = pd.DataFrame({\"col1\": range(10), \"col2\": range(10, 20)})\n    train_data, test_data = split_data(data, test_size=0.2)\n    assert len(train_data) == 8\n    assert len(test_data) == 2\n"
+ },
+ "findings": [],
+ "stats": {
+  "statements": 47,
+  "functions": 5,
+  "tests": 3,
+  "asserts": 7
+ },
+ "changed": true,
+ "rounds": 1,
+ "usd": 0.00556,
+ "log": [
+  {
+   "round": 1,
+   "prompt_tokens": 1132,
+   "completion_tokens": 273,
+   "truncated": false,
+   "snapshot": "gpt-4o-2024-08-06",
+   "answer": "```python\n# fraud_detection/pipeline/data_preprocessing.py\n\ndef load_data(file_path: str) -> object:\n    \"\"\"Load the data from a given file path.\"\"\"\n    import pandas as pd\n    data = pd.read_csv(file_path)\n    return data\n\ndef clean_data(data: object) -> object:\n    \"\"\"Clean the raw data.\"\"\"\n    # Example cleaning step: drop missing values\n    data = data.dropna()\n    return data\n\ndef split_data(data: object, test_size: float, random_state: int = 42) -> tuple:\n    \"\"\"Split the data into training and testing sets.\"\"\"\n    from sklearn.model_selection import train_test_split\n    train_data, test_data = train_test_split(data, test_size=test_size, random_state=random_state)\n    return train_data, test_data\n\n# fraud_detection/pipeline/model_training.py\n\ndef train_model(features: object, labels: object) -> object:\n    \"\"\"Train the model with the given features and labels.\"\"\"\n    from sklearn.ensemble import RandomForestClassifier\n    model = RandomForestClassifier(random_state=42)\n    model.fit(features, labels)\n    return model\n\ndef save_model(model: object, file_path: str) -> None:\n    \"\"\"Save the trained model to a file.\"\"\"\n    import joblib\n    joblib.dump(model, file_path)\n```",
+   "blocks_without_name": 0,
+   "left": 0
+  }
+ ]
+}

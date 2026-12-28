@@ -1,0 +1,15 @@
+{
+ "id": "runs_ablation/two_call__specified/run_01",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 1,
+ "seconds": 12.1,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "FAILED",
+  "test_pipeline.py::test_train_model": "FAILED",
+  "test_pipeline.py::test_evaluate_model": "FAILED",
+  "test_pipeline.py::test_log_to_mlflow": "FAILED"
+ },
+ "tail": ">           raise TypeError(f\"must be absolute import path string, not {import_path!r}\")\nE           TypeError: must be absolute import path string, not 'mlflow'\n\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\_pytest\\monkeypatch.py:101: TypeError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nFAILED test_pipeline.py::test_preprocess_data - SystemExit: 1\nFAILED test_pipeline.py::test_train_model - SystemExit: 1\nFAILED test_pipeline.py::test_evaluate_model - SystemExit: 1\nFAILED test_pipeline.py::test_log_to_mlflow - TypeError: must be absolute imp...\n4 failed, 1 passed in 10.28s"
+}

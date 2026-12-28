@@ -1,0 +1,21 @@
+{
+ "id": "runs/one_shot__under_specified/run_11",
+ "category": "all_pass",
+ "n_tests": 11,
+ "n_passed": 11,
+ "seconds": 4.5,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_load_data_splits_features_and_labels": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data_missing_label_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_invalid_test_size_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_model_training_returns_accuracy_and_metrics": "PASSED",
+  "test_fraud_detection_pipeline.py::test_model_learns_signal": "PASSED",
+  "test_fraud_detection_pipeline.py::test_model_prediction": "PASSED",
+  "test_fraud_detection_pipeline.py::test_predict_proba_shape": "PASSED",
+  "test_fraud_detection_pipeline.py::test_predict_before_training_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_save_and_load_roundtrip": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_model_missing_file_raises": "PASSED"
+ },
+ "tail": "PASSED test_fraud_detection_pipeline.py::test_load_data_splits_features_and_labels\nPASSED test_fraud_detection_pipeline.py::test_load_data_missing_file_raises\nPASSED test_fraud_detection_pipeline.py::test_load_data_missing_label_raises\nPASSED test_fraud_detection_pipeline.py::test_invalid_test_size_raises\nPASSED test_fraud_detection_pipeline.py::test_model_training_returns_accuracy_and_metrics\nPASSED test_fraud_detection_pipeline.py::test_model_learns_signal\nPASSED test_fraud_detection_pipeline.py::test_model_prediction\nPASSED test_fraud_detection_pipeline.py::test_predict_proba_shape\nPASSED test_fraud_detection_pipeline.py::test_predict_before_training_raises\nPASSED test_fraud_detection_pipeline.py::test_save_and_load_roundtrip\nPASSED test_fraud_detection_pipeline.py::test_load_model_missing_file_raises\n11 passed in 3.49s"
+}

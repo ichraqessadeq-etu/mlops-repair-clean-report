@@ -1,0 +1,17 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_02",
+ "category": "some_fail",
+ "n_tests": 7,
+ "n_passed": 3,
+ "seconds": 4.9,
+ "outcomes": {
+  "tests/test_pipeline.py::test_clean_data": "PASSED",
+  "tests/test_pipeline.py::test_feature_engineering": "PASSED",
+  "tests/test_pipeline.py::test_split_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "FAILED",
+  "tests/test_pipeline.py::test_save_and_load_model": "FAILED",
+  "tests/test_pipeline.py::test_evaluate_model": "FAILED",
+  "tests/test_pipeline.py::test_generate_classification_report": "FAILED"
+ },
+ "tail": "\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\sklearn\\linear_model\\_logistic.py:1558: ValueError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_clean_data\nPASSED tests/test_pipeline.py::test_feature_engineering\nPASSED tests/test_pipeline.py::test_split_data\nFAILED tests/test_pipeline.py::test_train_model - ValueError: This solver nee...\nFAILED tests/test_pipeline.py::test_save_and_load_model - ValueError: This so...\nFAILED tests/test_pipeline.py::test_evaluate_model - ValueError: This solver ...\nFAILED tests/test_pipeline.py::test_generate_classification_report - ValueErr...\n4 failed, 3 passed in 3.68s"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "runs/structure_first__under_specified/run_18",
+ "category": "all_pass",
+ "n_tests": 12,
+ "n_passed": 12,
+ "seconds": 4.7,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_clean_data": "PASSED",
+  "tests/test_pipeline.py::test_split_data": "PASSED",
+  "tests/test_pipeline.py::test_split_data_invalid_test_size": "PASSED",
+  "tests/test_pipeline.py::test_generate_features": "PASSED",
+  "tests/test_pipeline.py::test_select_features": "PASSED",
+  "tests/test_pipeline.py::test_select_features_missing_column": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_train_model_length_mismatch": "PASSED",
+  "tests/test_pipeline.py::test_save_and_load_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_deploy_model": "PASSED"
+ },
+ "tail": "PASSED tests/test_pipeline.py::test_clean_data\nPASSED tests/test_pipeline.py::test_split_data\nPASSED tests/test_pipeline.py::test_split_data_invalid_test_size\nPASSED tests/test_pipeline.py::test_generate_features\nPASSED tests/test_pipeline.py::test_select_features\nPASSED tests/test_pipeline.py::test_select_features_missing_column\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_train_model_length_mismatch\nPASSED tests/test_pipeline.py::test_save_and_load_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_deploy_model\n12 passed in 3.48s"
+}

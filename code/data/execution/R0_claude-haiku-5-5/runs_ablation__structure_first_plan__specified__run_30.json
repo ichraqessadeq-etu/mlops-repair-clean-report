@@ -1,0 +1,15 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_30",
+ "category": "all_pass",
+ "n_tests": 5,
+ "n_passed": 5,
+ "seconds": 16.6,
+ "outcomes": {
+  "fraud_detection/tests/test_pipeline.py::test_load_data": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_load_data_missing_target": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_train_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_log_to_mlflow": "PASSED"
+ },
+ "tail": ".....                                                                    [100%]\n=================================== PASSES ====================================\n_____________________________ test_log_to_mlflow ______________________________\n---------------------------- Captured stderr call -----------------------------\n2026/12/27 18:10:57 INFO mlflow.tracking.fluent: Experiment with name 'test_fraud_detection' does not exist. Creating a new experiment.\n=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_pipeline.py::test_load_data\nPASSED fraud_detection/tests/test_pipeline.py::test_load_data_missing_target\nPASSED fraud_detection/tests/test_pipeline.py::test_train_model\nPASSED fraud_detection/tests/test_pipeline.py::test_evaluate_model\nPASSED fraud_detection/tests/test_pipeline.py::test_log_to_mlflow\n5 passed in 15.38s"
+}

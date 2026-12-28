@@ -1,0 +1,17 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_16",
+ "category": "some_fail",
+ "n_tests": 7,
+ "n_passed": 5,
+ "seconds": 10.9,
+ "outcomes": {
+  "tests/test_data_loader.py::test_load_data_file_not_found": "PASSED",
+  "tests/test_data_loader.py::test_train_model": "PASSED",
+  "tests/test_data_loader.py::test_detect_concept_drift": "PASSED",
+  "tests/test_data_loader.py::test_evaluate_model": "PASSED",
+  "tests/test_data_loader.py::test_evaluate_model_metrics": "PASSED",
+  "tests/test_data_loader.py::test_load_data": "FAILED",
+  "tests/test_data_loader.py::test_load_data_format": "FAILED"
+ },
+ "tail": "\nsrc\\data_loader.py:23: FileNotFoundError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_data_loader.py::test_load_data_file_not_found\nPASSED tests/test_data_loader.py::test_train_model\nPASSED tests/test_data_loader.py::test_detect_concept_drift\nPASSED tests/test_data_loader.py::test_evaluate_model\nPASSED tests/test_data_loader.py::test_evaluate_model_metrics\nFAILED tests/test_data_loader.py::test_load_data - FileNotFoundError: The fil...\nFAILED tests/test_data_loader.py::test_load_data_format - FileNotFoundError: ...\n2 failed, 5 passed in 8.22s"
+}

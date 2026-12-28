@@ -1,0 +1,16 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_11",
+ "category": "some_fail",
+ "n_tests": 6,
+ "n_passed": 5,
+ "seconds": 6.6,
+ "outcomes": {
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_log_experiment": "PASSED",
+  "test_pipeline.py::test_detect_concept_drift": "PASSED",
+  "test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "=================================== PASSES ====================================\n_____________________________ test_log_experiment _____________________________\n---------------------------- Captured stderr call -----------------------------\n2026/12/27 13:29:45 INFO mlflow.tracking.fluent: Experiment with name 'fraud_detection' does not exist. Creating a new experiment.\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_log_experiment\nPASSED test_pipeline.py::test_detect_concept_drift\nFAILED test_pipeline.py::test_load_data - RuntimeError: Failed to load data: ...\n1 failed, 5 passed in 5.67s"
+}

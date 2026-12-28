@@ -1,0 +1,30 @@
+{
+ "id": "runs/one_shot__under_specified/run_20",
+ "arm": "R1_gpt-4o",
+ "files": {
+  "fraud_detection_pipeline.py": "\nimport numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\n\nclass FraudDetectionModel:\n    def __init__(self):\n        self.model = RandomForestClassifier(random_state=42)\n\n    def load_data(self):\n        np.random.seed(42)  # Set seed for reproducibility\n        # Assume X and y are loaded from your data source\n        X = np.random.rand(100, 10)  # Dummy feature data\n        y = np.random.randint(0, 2, 100)  # Dummy target data\n        return X, y\n\n    def train(self, X, y):\n        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n        self.model.fit(X_train, y_train)\n        predictions = self.model.predict(X_test)\n        accuracy = accuracy_score(y_test, predictions)\n        return accuracy\n\nif __name__ == \"__main__\":\n    model = FraudDetectionModel()\n    X, y = model.load_data()\n    accuracy = model.train(X, y)\n    print(f\"Model accuracy: {accuracy}\")\n\n",
+  "test_fraud_detection_pipeline.py": "# test_fraud_detection_pipeline.py\n\nfrom fraud_detection_pipeline import FraudDetectionModel\n\ndef test_model_accuracy():\n    model = FraudDetectionModel()\n    X, y = model.load_data()\n    accuracy = model.train(X, y)\n    assert accuracy >= 0.5  # Example threshold, adjust as needed\n\ndef test_data_loading():\n    model = FraudDetectionModel()\n    X, y = model.load_data()\n    assert X is not None\n    assert y is not None\n    assert len(X) == len(y)\n"
+ },
+ "findings": [],
+ "stats": {
+  "statements": 35,
+  "functions": 3,
+  "tests": 2,
+  "asserts": 4
+ },
+ "changed": true,
+ "rounds": 1,
+ "usd": 0.00428,
+ "log": [
+  {
+   "round": 1,
+   "prompt_tokens": 671,
+   "completion_tokens": 260,
+   "truncated": false,
+   "snapshot": "gpt-4o-2024-08-06",
+   "answer": "```python\n# fraud_detection_pipeline.py\n\nimport numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\n\nclass FraudDetectionModel:\n    def __init__(self):\n        self.model = RandomForestClassifier(random_state=42)\n\n    def load_data(self):\n        np.random.seed(42)  # Set seed for reproducibility\n        # Assume X and y are loaded from your data source\n        X = np.random.rand(100, 10)  # Dummy feature data\n        y = np.random.randint(0, 2, 100)  # Dummy target data\n        return X, y\n\n    def train(self, X, y):\n        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n        self.model.fit(X_train, y_train)\n        predictions = self.model.predict(X_test)\n        accuracy = accuracy_score(y_test, predictions)\n        return accuracy\n\nif __name__ == \"__main__\":\n    model = FraudDetectionModel()\n    X, y = model.load_data()\n    accuracy = model.train(X, y)\n    print(f\"Model accuracy: {accuracy}\")\n\n```",
+   "blocks_without_name": 0,
+   "left": 0
+  }
+ ]
+}

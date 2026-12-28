@@ -1,0 +1,14 @@
+{
+ "id": "runs/one_shot__under_specified/run_03",
+ "category": "some_fail",
+ "n_tests": 4,
+ "n_passed": 3,
+ "seconds": 13.0,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_preprocess_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_train_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_evaluate_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "        if not path.is_file():\n>           raise FileNotFoundError(f\"Data file not found: {path}\")\nE           FileNotFoundError: Data file not found: data\\fraud_data.csv\n\nfraud_detection_pipeline.py:23: FileNotFoundError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_fraud_detection_pipeline.py::test_preprocess_data\nPASSED test_fraud_detection_pipeline.py::test_train_model\nPASSED test_fraud_detection_pipeline.py::test_evaluate_model\nFAILED test_fraud_detection_pipeline.py::test_load_data - FileNotFoundError: ...\n1 failed, 3 passed in 8.02s"
+}

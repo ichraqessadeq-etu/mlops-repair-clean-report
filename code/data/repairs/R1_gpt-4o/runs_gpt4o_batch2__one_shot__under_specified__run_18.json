@@ -1,0 +1,30 @@
+{
+ "id": "runs_gpt4o_batch2/one_shot__under_specified/run_18",
+ "arm": "R1_gpt-4o",
+ "files": {
+  "pipeline.py": "\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\nimport joblib\n\ndef load_data(file_path):\n    return pd.read_csv(file_path)\n\ndef preprocess_data(data):\n    X = data.drop('label', axis=1)\n    y = data['label']\n    return train_test_split(X, y, test_size=0.2, random_state=42)\n\ndef create_pipeline():\n    pipeline = Pipeline([\n        ('scaler', StandardScaler()),\n        ('classifier', RandomForestClassifier(random_state=42))\n    ])\n    return pipeline\n\ndef train_model(X_train, y_train):\n    pipeline = create_pipeline()\n    pipeline.fit(X_train, y_train)\n    return pipeline\n\ndef evaluate_model(pipeline, X_test, y_test):\n    predictions = pipeline.predict(X_test)\n    return accuracy_score(y_test, predictions)\n\ndef save_model(pipeline, file_path):\n    joblib.dump(pipeline, file_path)\n\ndef load_model(file_path):\n    return joblib.load(file_path)\n\nif __name__ == \"__main__\":\n    data = load_data('fraud_data.csv')\n    X_train, X_test, y_train, y_test = preprocess_data(data)\n    pipeline = train_model(X_train, y_train)\n    accuracy = evaluate_model(pipeline, X_test, y_test)\n    print(f\"Model accuracy: {accuracy}\")\n    save_model(pipeline, 'fraud_detection_model.pkl')\n\n",
+  "test_pipeline.py": "# test_pipeline.py\n\nimport pytest\nfrom pipeline import load_data, preprocess_data, create_pipeline, train_model, evaluate_model, save_model, load_model\nimport os\n\ndef test_load_data():\n    data = load_data('fraud_data.csv')\n    assert not data.empty\n\ndef test_preprocess_data():\n    data = load_data('fraud_data.csv')\n    X_train, X_test, y_train, y_test = preprocess_data(data)\n    assert len(X_train) > 0\n    assert len(X_test) > 0\n    assert len(y_train) > 0\n    assert len(y_test) > 0\n\ndef test_create_pipeline():\n    pipeline = create_pipeline()\n    assert pipeline is not None\n\ndef test_train_model():\n    data = load_data('fraud_data.csv')\n    X_train, X_test, y_train, y_test = preprocess_data(data)\n    pipeline = train_model(X_train, y_train)\n    assert pipeline is not None\n\ndef test_evaluate_model():\n    data = load_data('fraud_data.csv')\n    X_train, X_test, y_train, y_test = preprocess_data(data)\n    pipeline = train_model(X_train, y_train)\n    accuracy = evaluate_model(pipeline, X_test, y_test)\n    assert accuracy > 0.5  # Replace with a realistic threshold\n\ndef test_save_and_load_model():\n    data = load_data('fraud_data.csv')\n    X_train, X_test, y_train, y_test = preprocess_data(data)\n    pipeline = train_model(X_train, y_train)\n    save_model(pipeline, 'test_model.pkl')\n    assert os.path.exists('test_model.pkl')\n    loaded_pipeline = load_model('test_model.pkl')\n    assert loaded_pipeline is not None\n    os.remove('test_model.pkl')\n"
+ },
+ "findings": [],
+ "stats": {
+  "statements": 70,
+  "functions": 7,
+  "tests": 6,
+  "asserts": 10
+ },
+ "changed": true,
+ "rounds": 1,
+ "usd": 0.0056,
+ "log": [
+  {
+   "round": 1,
+   "prompt_tokens": 946,
+   "completion_tokens": 323,
+   "truncated": false,
+   "snapshot": "gpt-4o-2024-08-06",
+   "answer": "```python\n# pipeline.py\n\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\nimport joblib\n\ndef load_data(file_path):\n    return pd.read_csv(file_path)\n\ndef preprocess_data(data):\n    X = data.drop('label', axis=1)\n    y = data['label']\n    return train_test_split(X, y, test_size=0.2, random_state=42)\n\ndef create_pipeline():\n    pipeline = Pipeline([\n        ('scaler', StandardScaler()),\n        ('classifier', RandomForestClassifier(random_state=42))\n    ])\n    return pipeline\n\ndef train_model(X_train, y_train):\n    pipeline = create_pipeline()\n    pipeline.fit(X_train, y_train)\n    return pipeline\n\ndef evaluate_model(pipeline, X_test, y_test):\n    predictions = pipeline.predict(X_test)\n    return accuracy_score(y_test, predictions)\n\ndef save_model(pipeline, file_path):\n    joblib.dump(pipeline, file_path)\n\ndef load_model(file_path):\n    return joblib.load(file_path)\n\nif __name__ == \"__main__\":\n    data = load_data('fraud_data.csv')\n    X_train, X_test, y_train, y_test = preprocess_data(data)\n    pipeline = train_model(X_train, y_train)\n    accuracy = evaluate_model(pipeline, X_test, y_test)\n    print(f\"Model accuracy: {accuracy}\")\n    save_model(pipeline, 'fraud_detection_model.pkl')\n\n```",
+   "blocks_without_name": 0,
+   "left": 0
+  }
+ ]
+}

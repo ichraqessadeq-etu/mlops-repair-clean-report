@@ -1,0 +1,15 @@
+{
+ "id": "runs/structure_first__under_specified/run_04",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 4,
+ "seconds": 4.0,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_generate_features": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_clean_data": "FAILED"
+ },
+ "tail": "E        +      where 0    False\\n1    False\\n2    False\\n3    False\\n4    False\\n5    False\\n6     True\\ndtype: bool = <bound method DataFrame.duplicated of    feature1  feature2  label\\n0       1.0      10.0    0.0\\n1       2.0      20.0 ....0\\n3       4.0      40.0    1.0\\n4       5.0      50.0    0.0\\n5       6.0      60.0    1.0\\n6       6.0      60.0    1.0>()\nE        +        where <bound method DataFrame.duplicated of    feature1  feature2  label\\n0       1.0      10.0    0.0\\n1       2.0      20.0 ....0\\n3       4.0      40.0    1.0\\n4       5.0      50.0    0.0\\n5       6.0      60.0    1.0\\n6       6.0      60.0    1.0> =    feature1  feature2  label\\n0       1.0      10.0    0.0\\n1       2.0      20.0    1.0\\n2       3.0      30.0    0.0\\n3       4.0      40.0    1.0\\n4       5.0      50.0    0.0\\n5       6.0      60.0    1.0\\n6       6.0      60.0    1.0.duplicated\n\ntests\\test_pipeline.py:36: AssertionError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_generate_features\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nFAILED tests/test_pipeline.py::test_clean_data - assert 1 == 0\n1 failed, 4 passed in 2.99s"
+}

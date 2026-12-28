@@ -1,0 +1,20 @@
+{
+ "id": "runs_gpt4o_batch2/one_shot__under_specified/run_19",
+ "category": "all_pass",
+ "n_tests": 10,
+ "n_passed": 10,
+ "seconds": 12.0,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_train_and_evaluate": "PASSED",
+  "test_fraud_detection_pipeline.py::test_save_and_load_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_predict": "PASSED",
+  "test_fraud_detection_pipeline.py::test_predict_before_train_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_save_before_train_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_train_empty_dataset_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data_missing_label_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data_splits_correctly": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_model_missing_file_raises": "PASSED"
+ },
+ "tail": "=========================== short test summary info ===========================\nPASSED test_fraud_detection_pipeline.py::test_train_and_evaluate\nPASSED test_fraud_detection_pipeline.py::test_save_and_load_model\nPASSED test_fraud_detection_pipeline.py::test_predict\nPASSED test_fraud_detection_pipeline.py::test_predict_before_train_raises\nPASSED test_fraud_detection_pipeline.py::test_save_before_train_raises\nPASSED test_fraud_detection_pipeline.py::test_train_empty_dataset_raises\nPASSED test_fraud_detection_pipeline.py::test_load_data_missing_file_raises\nPASSED test_fraud_detection_pipeline.py::test_load_data_missing_label_raises\nPASSED test_fraud_detection_pipeline.py::test_load_data_splits_correctly\nPASSED test_fraud_detection_pipeline.py::test_load_model_missing_file_raises\n10 passed in 9.51s"
+}

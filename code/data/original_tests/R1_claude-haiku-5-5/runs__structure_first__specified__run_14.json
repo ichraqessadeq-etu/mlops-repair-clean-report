@@ -1,0 +1,15 @@
+{
+ "id": "runs/structure_first__specified/run_14",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 0,
+ "seconds": 9.4,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "FAILED",
+  "tests/test_pipeline.py::test_preprocess_data": "FAILED",
+  "tests/test_pipeline.py::test_train_model": "FAILED",
+  "tests/test_pipeline.py::test_evaluate_model": "FAILED",
+  "tests/test_pipeline.py::test_detect_concept_drift": "FAILED"
+ },
+ "tail": "                )\nE               FileNotFoundError: [Errno 2] No such file or directory: 'sample_data.csv'\n\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\pandas\\io\\common.py:707: FileNotFoundError\n=========================== short test summary info ===========================\nSKIPPED [1] tests\\test_pipeline.py:50: MLflow logging requires a setup environment.\nFAILED tests/test_pipeline.py::test_load_data - FileNotFoundError: [Errno 2] ...\nFAILED tests/test_pipeline.py::test_preprocess_data - FileNotFoundError: [Err...\nFAILED tests/test_pipeline.py::test_train_model - FileNotFoundError: [Errno 2...\nFAILED tests/test_pipeline.py::test_evaluate_model - FileNotFoundError: [Errn...\nFAILED tests/test_pipeline.py::test_detect_concept_drift - FileNotFoundError:...\n5 failed, 1 skipped in 8.14s"
+}

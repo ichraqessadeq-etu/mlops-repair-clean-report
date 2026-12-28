@@ -1,0 +1,14 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_02",
+ "category": "all_pass",
+ "n_tests": 4,
+ "n_passed": 4,
+ "seconds": 10.2,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_detect_concept_drift": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED"
+ },
+ "tail": "....                                                                     [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_detect_concept_drift\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\n4 passed in 8.44s"
+}

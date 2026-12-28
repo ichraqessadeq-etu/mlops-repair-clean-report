@@ -1,0 +1,18 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_18",
+ "category": "some_fail",
+ "n_tests": 8,
+ "n_passed": 6,
+ "seconds": 4.5,
+ "outcomes": {
+  "tests/test_data_preprocessing.py::test_split_data": "PASSED",
+  "tests/test_model_deployment.py::test_deploy_model": "PASSED",
+  "tests/test_model_evaluation.py::test_evaluate_model": "PASSED",
+  "tests/test_model_evaluation.py::test_generate_report": "PASSED",
+  "tests/test_model_training.py::test_train_model": "PASSED",
+  "tests/test_model_training.py::test_save_model": "PASSED",
+  "tests/test_data_preprocessing.py::test_load_data": "FAILED",
+  "tests/test_data_preprocessing.py::test_clean_data": "FAILED"
+ },
+ "tail": "Deploying model to local...\nModel deployed locally.\n=========================== short test summary info ===========================\nPASSED tests/test_data_preprocessing.py::test_split_data\nPASSED tests/test_model_deployment.py::test_deploy_model\nPASSED tests/test_model_evaluation.py::test_evaluate_model\nPASSED tests/test_model_evaluation.py::test_generate_report\nPASSED tests/test_model_training.py::test_train_model\nPASSED tests/test_model_training.py::test_save_model\nFAILED tests/test_data_preprocessing.py::test_load_data - RuntimeError: Error...\nFAILED tests/test_data_preprocessing.py::test_clean_data - AssertionError: Da...\n2 failed, 6 passed, 1 warning in 3.39s"
+}

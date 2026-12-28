@@ -1,0 +1,16 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_20",
+ "category": "some_fail",
+ "n_tests": 6,
+ "n_passed": 1,
+ "seconds": 6.4,
+ "outcomes": {
+  "tests/test_pipeline.py::test_detect_concept_drift": "PASSED",
+  "tests/test_pipeline.py::test_load_data": "FAILED",
+  "tests/test_pipeline.py::test_preprocess_data": "FAILED",
+  "tests/test_pipeline.py::test_train_model": "FAILED",
+  "tests/test_pipeline.py::test_save_model": "FAILED",
+  "tests/test_pipeline.py::test_evaluate_model": "FAILED"
+ },
+ "tail": "__________________________ test_detect_concept_drift __________________________\n---------------------------- Captured stdout call -----------------------------\nDrift detected in column feature1 with JS distance: 0.11911499702697789\nDrift detected in column feature2 with JS distance: 0.13185924781622024\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_detect_concept_drift\nFAILED tests/test_pipeline.py::test_load_data - AssertionError: Attributes of...\nFAILED tests/test_pipeline.py::test_preprocess_data - NameError: name 'SMOTE'...\nFAILED tests/test_pipeline.py::test_train_model - NameError: name 'SMOTE' is ...\nFAILED tests/test_pipeline.py::test_save_model - NameError: name 'SMOTE' is n...\nFAILED tests/test_pipeline.py::test_evaluate_model - NameError: name 'SMOTE' ...\n5 failed, 1 passed in 5.47s"
+}

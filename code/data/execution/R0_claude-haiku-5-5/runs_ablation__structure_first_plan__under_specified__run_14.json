@@ -1,0 +1,23 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_14",
+ "category": "all_pass",
+ "n_tests": 13,
+ "n_passed": 13,
+ "seconds": 9.9,
+ "outcomes": {
+  "fraud_detection/tests/test_pipeline.py::test_load_data_reads_csv": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_load_data_empty_file_raises": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_preprocess_data_splits_features_and_labels": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_preprocess_data_drops_missing_values": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_preprocess_data_missing_target_raises": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_split_data_sizes": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_train_model_returns_fitted_classifier": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_train_model_empty_raises": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_evaluate_model_accuracy_in_range": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_evaluate_model_empty_raises": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_save_and_load_model_roundtrip": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_run_pipeline_end_to_end": "PASSED"
+ },
+ "tail": "PASSED fraud_detection/tests/test_pipeline.py::test_load_data_empty_file_raises\nPASSED fraud_detection/tests/test_pipeline.py::test_preprocess_data_splits_features_and_labels\nPASSED fraud_detection/tests/test_pipeline.py::test_preprocess_data_drops_missing_values\nPASSED fraud_detection/tests/test_pipeline.py::test_preprocess_data_missing_target_raises\nPASSED fraud_detection/tests/test_pipeline.py::test_split_data_sizes\nPASSED fraud_detection/tests/test_pipeline.py::test_train_model_returns_fitted_classifier\nPASSED fraud_detection/tests/test_pipeline.py::test_train_model_empty_raises\nPASSED fraud_detection/tests/test_pipeline.py::test_evaluate_model_accuracy_in_range\nPASSED fraud_detection/tests/test_pipeline.py::test_evaluate_model_empty_raises\nPASSED fraud_detection/tests/test_pipeline.py::test_save_and_load_model_roundtrip\nPASSED fraud_detection/tests/test_pipeline.py::test_run_pipeline_end_to_end\n13 passed in 7.42s"
+}

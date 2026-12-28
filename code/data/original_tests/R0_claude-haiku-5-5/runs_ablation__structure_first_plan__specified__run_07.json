@@ -1,0 +1,14 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_07",
+ "category": "some_fail",
+ "n_tests": 4,
+ "n_passed": 0,
+ "seconds": 9.3,
+ "outcomes": {
+  "project/tests/test_pipeline.py::test_load_data": "FAILED",
+  "project/tests/test_pipeline.py::test_check_imbalance": "FAILED",
+  "project/tests/test_pipeline.py::test_train_model": "FAILED",
+  "project/tests/test_pipeline.py::test_evaluate_model": "FAILED"
+ },
+ "tail": "        Class weights are balanced by default to handle fraud class imbalance.\n        \"\"\"\n>       X_train, _, y_train, _ = data\nE       ValueError: too many values to unpack (expected 4)\n\nproject\\pipeline\\training.py:22: ValueError\n=========================== short test summary info ===========================\nFAILED project/tests/test_pipeline.py::test_load_data - ValueError: too many ...\nFAILED project/tests/test_pipeline.py::test_check_imbalance - ValueError: too...\nFAILED project/tests/test_pipeline.py::test_train_model - ValueError: too man...\nFAILED project/tests/test_pipeline.py::test_evaluate_model - ValueError: too ...\n4 failed in 7.45s"
+}

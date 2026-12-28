@@ -1,0 +1,20 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_16",
+ "category": "some_fail",
+ "n_tests": 10,
+ "n_passed": 8,
+ "seconds": 5.7,
+ "outcomes": {
+  "fraud_detection/tests/test_data_preprocessing.py::test_feature_engineering": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_split_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_train_model": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_save_model": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_evaluate_model": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_plot_evaluation_metrics": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_load_model": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_make_prediction": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_load_data": "FAILED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_clean_data": "FAILED"
+ },
+ "tail": "=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_feature_engineering\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_split_data\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_train_model\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_save_model\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_evaluate_model\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_plot_evaluation_metrics\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_load_model\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_make_prediction\nFAILED fraud_detection/tests/test_data_preprocessing.py::test_load_data - Fil...\nFAILED fraud_detection/tests/test_data_preprocessing.py::test_clean_data - as...\n2 failed, 8 passed, 4 warnings in 4.60s"
+}

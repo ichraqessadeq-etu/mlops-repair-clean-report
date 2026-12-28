@@ -1,0 +1,12 @@
+{
+ "id": "runs/one_shot__under_specified/run_20",
+ "category": "some_fail",
+ "n_tests": 2,
+ "n_passed": 1,
+ "seconds": 5.2,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_data_loading": "PASSED",
+  "test_fraud_detection_pipeline.py::test_model_accuracy": "FAILED"
+ },
+ "tail": "        model = FraudDetectionModel()\n        X, y = model.load_data()\n        accuracy = model.train(X, y)\n>       assert accuracy >= 0.5  # Example threshold, adjust as needed\nE       assert 0.45 >= 0.5\n\ntest_fraud_detection_pipeline.py:9: AssertionError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_fraud_detection_pipeline.py::test_data_loading\nFAILED test_fraud_detection_pipeline.py::test_model_accuracy - assert 0.45 >=...\n1 failed, 1 passed in 3.35s"
+}

@@ -1,0 +1,17 @@
+{
+ "id": "runs/structure_first__under_specified/run_18",
+ "category": "some_fail",
+ "n_tests": 7,
+ "n_passed": 4,
+ "seconds": 10.1,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_clean_data": "PASSED",
+  "tests/test_pipeline.py::test_split_data": "PASSED",
+  "tests/test_pipeline.py::test_select_features": "PASSED",
+  "tests/test_pipeline.py::test_generate_features": "FAILED",
+  "tests/test_pipeline.py::test_train_model": "FAILED",
+  "tests/test_pipeline.py::test_evaluate_model": "FAILED"
+ },
+ "tail": "\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\sklearn\\utils\\validation.py:116: ValueError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_clean_data\nPASSED tests/test_pipeline.py::test_split_data\nPASSED tests/test_pipeline.py::test_select_features\nFAILED tests/test_pipeline.py::test_generate_features - assert False\nFAILED tests/test_pipeline.py::test_train_model - ValueError: Input contains ...\nFAILED tests/test_pipeline.py::test_evaluate_model - ValueError: Input contai...\n3 failed, 4 passed in 7.72s"
+}

@@ -1,0 +1,19 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_17",
+ "category": "some_fail",
+ "n_tests": 9,
+ "n_passed": 6,
+ "seconds": 5.9,
+ "outcomes": {
+  "fraud_detection/tests/test_pipeline.py::test_load_data": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_clean_data": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_feature_engineering": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_split_data": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_train_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_save_model": "FAILED",
+  "fraud_detection/tests/test_pipeline.py::test_load_model": "FAILED",
+  "fraud_detection/tests/test_pipeline.py::test_deploy_model": "FAILED"
+ },
+ "tail": "=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_pipeline.py::test_load_data\nPASSED fraud_detection/tests/test_pipeline.py::test_clean_data\nPASSED fraud_detection/tests/test_pipeline.py::test_feature_engineering\nPASSED fraud_detection/tests/test_pipeline.py::test_split_data\nPASSED fraud_detection/tests/test_pipeline.py::test_train_model\nPASSED fraud_detection/tests/test_pipeline.py::test_evaluate_model\nFAILED fraud_detection/tests/test_pipeline.py::test_save_model - UnicodeDecod...\nFAILED fraud_detection/tests/test_pipeline.py::test_load_model - UnicodeDecod...\nFAILED fraud_detection/tests/test_pipeline.py::test_deploy_model - UnicodeDec...\n3 failed, 6 passed, 1 warning in 4.82s"
+}

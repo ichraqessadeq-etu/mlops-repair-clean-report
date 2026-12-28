@@ -1,0 +1,9 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_21",
+ "category": "collection_import_or_name_error",
+ "n_tests": 0,
+ "n_passed": 0,
+ "seconds": 9.1,
+ "outcomes": {},
+ "tail": "ImportError while loading conftest 'C:\\Users\\user\\AppData\\Local\\Temp\\icais_ext_8444\\R0_claude-haiku-5-5\\runs_ablation__structure_first_plan__under_specified__run_21\\tests\\conftest.py'.\ntests\\conftest.py:8: in <module>\n    from fraud_detection.pipeline.model_training import split_data, train_model\nfraud_detection\\pipeline\\model_training.py:14: in <module>\n    ) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:\nE   TypeError: 'type' object is not subscriptable"
+}

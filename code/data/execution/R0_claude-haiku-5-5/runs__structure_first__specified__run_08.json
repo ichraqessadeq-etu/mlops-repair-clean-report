@@ -1,0 +1,18 @@
+{
+ "id": "runs/structure_first__specified/run_08",
+ "category": "all_pass",
+ "n_tests": 8,
+ "n_passed": 8,
+ "seconds": 9.1,
+ "outcomes": {
+  "test/test_pipeline.py::test_load_data_shapes": "PASSED",
+  "test/test_pipeline.py::test_load_data_no_overlap_and_full_coverage": "PASSED",
+  "test/test_pipeline.py::test_load_data_missing_target_raises": "PASSED",
+  "test/test_pipeline.py::test_load_data_accepts_path_objects": "PASSED",
+  "test/test_pipeline.py::test_train_model": "PASSED",
+  "test/test_pipeline.py::test_train_model_param_override": "PASSED",
+  "test/test_pipeline.py::test_evaluate_model": "PASSED",
+  "test/test_pipeline.py::test_log_metrics_to_mlflow": "PASSED"
+ },
+ "tail": "---------------------------- Captured stderr call -----------------------------\n2026/12/27 18:08:49 INFO mlflow.tracking.fluent: Experiment with name 'test_experiment' does not exist. Creating a new experiment.\n=========================== short test summary info ===========================\nPASSED test/test_pipeline.py::test_load_data_shapes\nPASSED test/test_pipeline.py::test_load_data_no_overlap_and_full_coverage\nPASSED test/test_pipeline.py::test_load_data_missing_target_raises\nPASSED test/test_pipeline.py::test_load_data_accepts_path_objects\nPASSED test/test_pipeline.py::test_train_model\nPASSED test/test_pipeline.py::test_train_model_param_override\nPASSED test/test_pipeline.py::test_evaluate_model\nPASSED test/test_pipeline.py::test_log_metrics_to_mlflow\n8 passed in 7.97s"
+}

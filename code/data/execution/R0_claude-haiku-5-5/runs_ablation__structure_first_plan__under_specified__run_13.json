@@ -1,0 +1,27 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_13",
+ "category": "all_pass",
+ "n_tests": 17,
+ "n_passed": 17,
+ "seconds": 10.6,
+ "outcomes": {
+  "tests/test_data_preprocessing.py::test_load_data": "PASSED",
+  "tests/test_data_preprocessing.py::test_load_data_missing_file": "PASSED",
+  "tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "tests/test_data_preprocessing.py::test_clean_data_removes_duplicates": "PASSED",
+  "tests/test_data_preprocessing.py::test_feature_engineering": "PASSED",
+  "tests/test_data_preprocessing.py::test_feature_engineering_does_not_mutate_input": "PASSED",
+  "tests/test_data_preprocessing.py::test_feature_engineering_missing_column": "PASSED",
+  "tests/test_model_deployment.py::test_deploy_model": "PASSED",
+  "tests/test_model_deployment.py::test_deploy_model_invalid_endpoint[]": "PASSED",
+  "tests/test_model_deployment.py::test_deploy_model_invalid_endpoint[not-a-url]": "PASSED",
+  "tests/test_model_deployment.py::test_deploy_model_invalid_endpoint[None]": "PASSED",
+  "tests/test_model_evaluation.py::test_load_model": "PASSED",
+  "tests/test_model_evaluation.py::test_evaluate_model": "PASSED",
+  "tests/test_model_training.py::test_split_data": "PASSED",
+  "tests/test_model_training.py::test_split_data_is_deterministic": "PASSED",
+  "tests/test_model_training.py::test_train_model": "PASSED",
+  "tests/test_model_training.py::test_save_model": "PASSED"
+ },
+ "tail": "PASSED tests/test_data_preprocessing.py::test_feature_engineering_missing_column\nPASSED tests/test_model_deployment.py::test_deploy_model\nPASSED tests/test_model_deployment.py::test_deploy_model_invalid_endpoint[]\nPASSED tests/test_model_deployment.py::test_deploy_model_invalid_endpoint[not-a-url]\nPASSED tests/test_model_deployment.py::test_deploy_model_invalid_endpoint[None]\nPASSED tests/test_model_evaluation.py::test_load_model\nPASSED tests/test_model_evaluation.py::test_evaluate_model\nPASSED tests/test_model_training.py::test_split_data\nPASSED tests/test_model_training.py::test_split_data_is_deterministic\nPASSED tests/test_model_training.py::test_train_model\nPASSED tests/test_model_training.py::test_save_model\n17 passed in 8.60s"
+}

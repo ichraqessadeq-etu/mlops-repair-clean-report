@@ -1,0 +1,19 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_11",
+ "category": "all_pass",
+ "n_tests": 9,
+ "n_passed": 9,
+ "seconds": 4.8,
+ "outcomes": {
+  "fraud_detection/tests/test_data_preprocessing.py::test_load_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_clean_data_removes_duplicates": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_transform_data": "PASSED",
+  "fraud_detection/tests/test_model_deployment.py::test_deploy_model_logs_endpoint": "PASSED",
+  "fraud_detection/tests/test_model_deployment.py::test_deploy_model_rejects_invalid_url": "PASSED",
+  "fraud_detection/tests/test_model_deployment.py::test_deploy_model_rejects_none_model": "PASSED",
+  "fraud_detection/tests/test_model_evaluation.py::test_load_model": "PASSED",
+  "fraud_detection/tests/test_model_evaluation.py::test_evaluate_model": "PASSED"
+ },
+ "tail": "INFO     fraud_detection.pipeline.model_deployment:model_deployment.py:20 Model deployed to http://example.com/deploy\n=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_load_data\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_clean_data\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_clean_data_removes_duplicates\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_transform_data\nPASSED fraud_detection/tests/test_model_deployment.py::test_deploy_model_logs_endpoint\nPASSED fraud_detection/tests/test_model_deployment.py::test_deploy_model_rejects_invalid_url\nPASSED fraud_detection/tests/test_model_deployment.py::test_deploy_model_rejects_none_model\nPASSED fraud_detection/tests/test_model_evaluation.py::test_load_model\nPASSED fraud_detection/tests/test_model_evaluation.py::test_evaluate_model\n9 passed in 3.72s"
+}

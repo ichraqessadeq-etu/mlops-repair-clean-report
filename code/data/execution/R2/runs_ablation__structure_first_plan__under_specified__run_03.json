@@ -1,0 +1,12 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_03",
+ "category": "collection_unresolved_first_party",
+ "n_tests": 2,
+ "n_passed": 0,
+ "seconds": 9.5,
+ "outcomes": {
+  "tests/test_evaluation.py": "ERROR",
+  "tests/test_model_training.py": "ERROR"
+ },
+ "tail": "Hint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Program Files\\Odoo 16.0.20230507\\python\\lib\\importlib\\__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests\\test_model_training.py:4: in <module>\n    from fraud_detection.pipeline.model_training import split_data, train_model, save_model\nE   ModuleNotFoundError: No module named 'fraud_detection.pipeline.model_training'\n=========================== short test summary info ===========================\nERROR tests/test_evaluation.py\nERROR tests/test_model_training.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!\n2 errors in 7.12s"
+}

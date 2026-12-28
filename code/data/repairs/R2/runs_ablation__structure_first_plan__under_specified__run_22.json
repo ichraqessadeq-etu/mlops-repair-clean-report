@@ -1,0 +1,38 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_22",
+ "arm": "R2",
+ "files": {
+  "fraud_detection/pipeline/data_preprocessing.py": "# fraud_detection/pipeline/data_preprocessing.py\n\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndef load_data(file_path: str) -> pd.DataFrame:\n    \"\"\"Load data from a specified file path.\"\"\"\n    try:\n        data = pd.read_csv(file_path)\n        return data\n    except Exception as e:\n        print(f\"Error loading data: {e}\")\n        return pd.DataFrame()\n\ndef preprocess_data(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Preprocess the data for training.\"\"\"\n    # Placeholder: Add your preprocessing steps here\n    data = data.dropna()  # Simple example: removing missing values\n    return data\n\ndef split_data(data: pd.DataFrame, test_size: float) -> tuple:\n    \"\"\"Split the data into train and test sets.\"\"\"\n    train_data, test_data = train_test_split(data, test_size=test_size, random_state=42)\n    return train_data, test_data\n\n# fraud_detection/pipeline/model_training.py\n\nfrom sklearn.ensemble import RandomForestClassifier\nimport joblib\n\ndef train_model(train_data: pd.DataFrame, model_params: dict) -> RandomForestClassifier:\n    \"\"\"Train the model with specified training data and parameters.\"\"\"\n    X_train = train_data.drop('label', axis=1)\n    y_train = train_data['label']\n    \n    model = RandomForestClassifier(**model_params, random_state=42)\n    model.fit(X_train, y_train)\n    \n    return model\n\ndef save_model(model: RandomForestClassifier, file_path: str) -> None:\n    \"\"\"Save the trained model to a file.\"\"\"\n    joblib.dump(model, file_path)\n\n# fraud_detection/pipeline/model_evaluation.py\n\nfrom sklearn.metrics import classification_report\n\ndef evaluate_model(model: RandomForestClassifier, test_data: pd.DataFrame) -> dict:\n    \"\"\"Evaluate the model's performance on test data.\"\"\"\n    X_test = test_data.drop('label', axis=1)\n    y_test = test_data['label']\n    \n    predictions = model.predict(X_test)\n    report = classification_report(y_test, predictions, output_dict=True)\n    \n    return report\n\n# fraud_detection/pipeline/deployment.py\n\ndef deploy_model(model: RandomForestClassifier, endpoint: str) -> None:\n    \"\"\"Deploy the model to a specified endpoint.\"\"\"\n    # Placeholder for deployment logic\n    print(f\"Model deployed to {endpoint}\")\n",
+  "fraud_detection/tests/test_data_preprocessing.py": "# fraud_detection/tests/test_data_preprocessing.py\n\nimport pytest\nimport pandas as pd\nfrom fraud_detection.pipeline.data_preprocessing import load_data, preprocess_data, split_data\n\ndef test_load_data():\n    \"\"\"Test loading data from file.\"\"\"\n    data = load_data('path/to/sample.csv')  # Replace with an actual path to a sample CSV\n    assert isinstance(data, pd.DataFrame), \"Loaded data should be a DataFrame\"\n\ndef test_preprocess_data():\n    \"\"\"Test data preprocessing.\"\"\"\n    sample_data = pd.DataFrame({'feature1': [1, 2, None], 'feature2': [3, None, 5]})\n    processed_data = preprocess_data(sample_data)\n    assert processed_data.isnull().sum().sum() == 0, \"Preprocessed data should have no missing values\"\n\ndef test_split_data():\n    \"\"\"Test splitting data into train and test sets.\"\"\"\n    sample_data = pd.DataFrame({'feature1': [1, 2, 3, 4], 'label': [0, 1, 0, 1]})\n    train_data, test_data = split_data(sample_data, test_size=0.5)\n    assert len(train_data) + len(test_data) == len(sample_data), \"Train and test data should sum to original data\"\n\n# fraud_detection/tests/test_model_training.py\n\nimport pytest\nfrom sklearn.ensemble import RandomForestClassifier\nfrom fraud_detection.pipeline.model_training import train_model, save_model\nimport os\n\ndef test_train_model():\n    \"\"\"Test model training.\"\"\"\n    sample_data = pd.DataFrame({'feature1': [1, 2, 3, 4], 'label': [0, 1, 0, 1]})\n    model_params = {'n_estimators': 10}\n    model = train_model(sample_data, model_params)\n    assert isinstance(model, RandomForestClassifier), \"Model should be a RandomForestClassifier\"\n\ndef test_save_model(tmp_path):\n    \"\"\"Test saving the model to file.\"\"\"\n    sample_data = pd.DataFrame({'feature1': [1, 2, 3, 4], 'label': [0, 1, 0, 1]})\n    model_params = {'n_estimators': 10}\n    model = train_model(sample_data, model_params)\n    file_path = tmp_path / \"model.joblib\"\n    save_model(model, file_path)\n    assert os.path.exists(file_path), \"Model file should exist after saving\"\n\n# fraud_detection/tests/test_model_evaluation.py\n\nimport pytest\nfrom fraud_detection.pipeline.model_evaluation import evaluate_model\nfrom sklearn.ensemble import RandomForestClassifier\nimport pandas as pd\n\ndef test_evaluate_model():\n    \"\"\"Test model evaluation.\"\"\"\n    sample_data = pd.DataFrame({'feature1': [1, 2, 3, 4], 'label': [0, 1, 0, 1]})\n    model = RandomForestClassifier(n_estimators=10, random_state=42).fit(sample_data[['feature1']], sample_data['label'])\n    report = evaluate_model(model, sample_data)\n    assert 'accuracy' in report, \"Evaluation report should contain accuracy\"\n\n# fraud_detection/tests/test_deployment.py\n\nimport pytest\nfrom fraud_detection.pipeline.deployment import deploy_model\nfrom unittest.mock import patch\nfrom sklearn.ensemble import RandomForestClassifier\n\ndef test_deploy_model():\n    \"\"\"Test model deployment.\"\"\"\n    model = RandomForestClassifier(random_state=42)\n    with patch('builtins.print') as mocked_print:\n        deploy_model(model, 'http://example.com')\n        mocked_print.assert_called_with(\"Model deployed to http://example.com\")\n"
+ },
+ "findings": [
+  {
+   "file": "fraud_detection/tests/test_data_preprocessing.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.model_training",
+   "line": 28
+  },
+  {
+   "file": "fraud_detection/tests/test_data_preprocessing.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.model_evaluation",
+   "line": 50
+  },
+  {
+   "file": "fraud_detection/tests/test_data_preprocessing.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.deployment",
+   "line": 64
+  }
+ ],
+ "stats": {
+  "statements": 95,
+  "functions": 7,
+  "tests": 7,
+  "asserts": 7
+ },
+ "changed": true
+}

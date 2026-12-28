@@ -1,0 +1,19 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_25",
+ "category": "all_pass",
+ "n_tests": 9,
+ "n_passed": 9,
+ "seconds": 15.9,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data_shapes_and_target_removed": "PASSED",
+  "tests/test_pipeline.py::test_load_data_explicit_target_column": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_target_column_raises": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model_range": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model_known_values": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model_no_positive_predictions": "PASSED",
+  "tests/test_pipeline.py::test_log_to_mlflow_records_run": "PASSED"
+ },
+ "tail": "2026/12/27 18:10:47 INFO mlflow.tracking.fluent: Experiment with name 'test_exp' does not exist. Creating a new experiment.\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data_shapes_and_target_removed\nPASSED tests/test_pipeline.py::test_load_data_explicit_target_column\nPASSED tests/test_pipeline.py::test_load_data_missing_file_raises\nPASSED tests/test_pipeline.py::test_load_data_missing_target_column_raises\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model_range\nPASSED tests/test_pipeline.py::test_evaluate_model_known_values\nPASSED tests/test_pipeline.py::test_evaluate_model_no_positive_predictions\nPASSED tests/test_pipeline.py::test_log_to_mlflow_records_run\n9 passed in 14.68s"
+}

@@ -1,0 +1,16 @@
+{
+ "id": "runs/structure_first__under_specified/run_11",
+ "category": "some_fail",
+ "n_tests": 6,
+ "n_passed": 4,
+ "seconds": 4.6,
+ "outcomes": {
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_save_and_load_model": "PASSED",
+  "test_pipeline.py::test_load_data": "FAILED",
+  "test_pipeline.py::test_predict": "FAILED"
+ },
+ "tail": "E        +    where <class 'pandas.core.series.Series'> = pd.Series\n\ntest_pipeline.py:61: AssertionError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_save_and_load_model\nFAILED test_pipeline.py::test_load_data - FileNotFoundError: The data source ...\nFAILED test_pipeline.py::test_predict - AssertionError: assert False\n2 failed, 4 passed in 3.43s"
+}

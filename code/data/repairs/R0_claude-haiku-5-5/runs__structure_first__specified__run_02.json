@@ -1,0 +1,91 @@
+{
+ "id": "runs/structure_first__specified/run_02",
+ "arm": "R0_claude-haiku-5-5",
+ "files": {
+  "fraud_detection/pipeline/data_loader.py": "\nimport logging\nfrom typing import Optional, Tuple\n\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\nlogger = logging.getLogger(__name__)\n\n\ndef load_data(\n    file_path: str,\n    target_column: str = \"target\",\n    test_size: float = 0.2,\n    random_state: int = 42,\n    stratify: bool = True,\n) -> Tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:\n    \"\"\"Load a CSV dataset and split it into train and test sets.\n\n    Args:\n        file_path: Path to the CSV file.\n        target_column: Name of the label column.\n        test_size: Fraction of the data reserved for testing.\n        random_state: Seed for reproducible splitting.\n        stratify: Whether to stratify the split on the target label.\n\n    Returns:\n        X_train, X_test, y_train, y_test\n\n    Raises:\n        FileNotFoundError: If the file does not exist.\n        ValueError: If the dataset is empty or the target column is missing.\n    \"\"\"\n    logger.info(\"Loading data from %s\", file_path)\n    data = pd.read_csv(file_path)\n\n    if data.empty:\n        raise ValueError(f\"Dataset at '{file_path}' is empty.\")\n    if target_column not in data.columns:\n        raise ValueError(\n            f\"Target column '{target_column}' not found in dataset columns: {list(data.columns)}\"\n        )\n\n    X = data.drop(columns=[target_column])\n    y = data[target_column]\n\n    stratify_labels: Optional[pd.Series] = y if stratify and y.nunique() > 1 else None\n\n    X_train, X_test, y_train, y_test = train_test_split(\n        X,\n        y,\n        test_size=test_size,\n        random_state=random_state,\n        stratify=stratify_labels,\n    )\n    logger.info(\"Split data into %d train and %d test samples\", len(X_train), len(X_test))\n    return X_train, X_test, y_train, y_test\n",
+  "test_pipeline.py": "\nimport pandas as pd\nimport pytest\nfrom sklearn.ensemble import RandomForestClassifier\n\nfrom pipeline.data_loader import load_data\nfrom pipeline.model_trainer import train_model\nfrom pipeline.evaluator import evaluate_model\nfrom pipeline.utils import detect_concept_drift\n\n\n@pytest.fixture\ndef sample_data() -> pd.DataFrame:\n    \"\"\"Small, deterministic, balanced dataset (20 rows, 10 per class).\"\"\"\n    n = 20\n    return pd.DataFrame({\n        \"feature1\": list(range(n)),\n        \"feature2\": [n - i for i in range(n)],\n        \"target\": [i % 2 for i in range(n)],\n    })\n\n\n@pytest.fixture\ndef csv_path(sample_data, tmp_path):\n    path = tmp_path / \"test_data.csv\"\n    sample_data.to_csv(path, index=False)\n    return str(path)\n\n\ndef test_load_data(sample_data, csv_path):\n    \"\"\"Splitting should preserve every row and separate features from the target.\"\"\"\n    X_train, X_test, y_train, y_test = load_data(csv_path)\n    assert len(X_train) + len(X_test) == len(sample_data)\n    assert len(y_train) + len(y_test) == len(sample_data)\n    assert \"target\" not in X_train.columns\n    assert \"target\" not in X_test.columns\n\n\ndef test_load_data_missing_target(csv_path):\n    \"\"\"A missing target column should raise a clear error.\"\"\"\n    with pytest.raises(ValueError, match=\"Target column\"):\n        load_data(csv_path, target_column=\"does_not_exist\")\n\n\ndef test_train_model(sample_data):\n    \"\"\"Training should return a fitted RandomForestClassifier.\"\"\"\n    X_train = sample_data.drop(columns=[\"target\"])\n    y_train = sample_data[\"target\"]\n    model = train_model(X_train, y_train)\n    assert isinstance(model, RandomForestClassifier)\n    assert hasattr(model, \"estimators_\")\n\n\ndef test_evaluate_model(sample_data, csv_path):\n    \"\"\"Evaluation should return all expected metrics on held-out data.\"\"\"\n    X_train, X_test, y_train, y_test = load_data(csv_path)\n    model = train_model(X_train, y_train)\n\n    metrics = evaluate_model(model, X_test, y_test)\n    for key in (\"accuracy\", \"precision\", \"recall\", \"f1_score\"):\n        assert key in metrics\n        assert 0.0 <= metrics[key] <= 1.0\n\n\ndef test_detect_concept_drift():\n    \"\"\"Placeholder drift detector should currently report no drift.\"\"\"\n    drift_detected = detect_concept_drift()\n    assert isinstance(drift_detected, bool)\n    assert not drift_detected\n",
+  "fraud_detection/pipeline/model_trainer.py": "\nimport logging\n\nfrom sklearn.ensemble import RandomForestClassifier\n\nlogger = logging.getLogger(__name__)\n\n\ndef train_model(\n    X_train,\n    y_train,\n    n_estimators: int = 100,\n    random_state: int = 42,\n    class_weight: str = \"balanced\",\n) -> RandomForestClassifier:\n    \"\"\"Train a RandomForestClassifier model.\n\n    Fraud datasets are typically highly imbalanced, so balanced class weights\n    are used by default.\n    \"\"\"\n    logger.info(\"Training RandomForestClassifier with %d estimators\", n_estimators)\n    model = RandomForestClassifier(\n        n_estimators=n_estimators,\n        random_state=random_state,\n        class_weight=class_weight,\n        n_jobs=-1,\n    )\n    model.fit(X_train, y_train)\n    return model\n",
+  "fraud_detection/pipeline/evaluator.py": "\nimport logging\n\nimport numpy as np\nfrom sklearn.metrics import (\n    accuracy_score,\n    f1_score,\n    precision_score,\n    recall_score,\n    roc_auc_score,\n)\n\nlogger = logging.getLogger(__name__)\n\n\ndef evaluate_model(model, X_test, y_test) -> dict:\n    \"\"\"Evaluate the model and return a dictionary of metrics.\n\n    ROC AUC is included when the model exposes probabilities and the test\n    set contains both classes.\n    \"\"\"\n    predictions = model.predict(X_test)\n    metrics = {\n        \"accuracy\": float(accuracy_score(y_test, predictions)),\n        \"precision\": float(precision_score(y_test, predictions, zero_division=0)),\n        \"recall\": float(recall_score(y_test, predictions, zero_division=0)),\n        \"f1_score\": float(f1_score(y_test, predictions, zero_division=0)),\n    }\n\n    if hasattr(model, \"predict_proba\") and np.unique(y_test).size > 1:\n        probabilities = model.predict_proba(X_test)[:, 1]\n        metrics[\"roc_auc\"] = float(roc_auc_score(y_test, probabilities))\n\n    logger.info(\"Evaluation metrics: %s\", metrics)\n    return metrics\n",
+  "fraud_detection/pipeline/main.py": "\nimport argparse\nimport logging\n\nfrom pipeline.data_loader import load_data\nfrom pipeline.model_trainer import train_model\nfrom pipeline.evaluator import evaluate_model\nfrom pipeline.utils import detect_concept_drift\n\nlogging.basicConfig(level=logging.INFO, format=\"%(asctime)s %(levelname)s %(name)s: %(message)s\")\nlogger = logging.getLogger(__name__)\n\n\ndef parse_args() -> argparse.Namespace:\n    parser = argparse.ArgumentParser(description=\"Fraud detection training pipeline\")\n    parser.add_argument(\"--data-path\", default=\"data/fraud_data.csv\", help=\"Path to the input CSV file\")\n    parser.add_argument(\"--target-column\", default=\"target\", help=\"Name of the label column\")\n    parser.add_argument(\"--test-size\", type=float, default=0.2, help=\"Fraction of data used for testing\")\n    parser.add_argument(\"--random-state\", type=int, default=42, help=\"Random seed\")\n    return parser.parse_args()\n\n\ndef main() -> dict:\n    \"\"\"Orchestrate the training and evaluation pipeline.\"\"\"\n    args = parse_args()\n\n    X_train, X_test, y_train, y_test = load_data(\n        args.data_path,\n        target_column=args.target_column,\n        test_size=args.test_size,\n        random_state=args.random_state,\n    )\n\n    if detect_concept_drift():\n        logger.warning(\"Concept drift detected. Retraining the model.\")\n\n    model = train_model(X_train, y_train, random_state=args.random_state)\n\n    metrics = evaluate_model(model, X_test, y_test)\n    logger.info(\"Model evaluation metrics: %s\", metrics)\n    print(\"Model evaluation metrics:\", metrics)\n    return metrics\n\n\nif __name__ == \"__main__\":\n    main()\n"
+ },
+ "findings": [
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.data_loader",
+   "line": 6
+  },
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.model_trainer",
+   "line": 7
+  },
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.evaluator",
+   "line": 8
+  },
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.utils",
+   "line": 9
+  },
+  {
+   "file": "fraud_detection/pipeline/main.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.data_loader",
+   "line": 5
+  },
+  {
+   "file": "fraud_detection/pipeline/main.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.model_trainer",
+   "line": 6
+  },
+  {
+   "file": "fraud_detection/pipeline/main.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.evaluator",
+   "line": 7
+  },
+  {
+   "file": "fraud_detection/pipeline/main.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.utils",
+   "line": 8
+  }
+ ],
+ "stats": {
+  "statements": 115,
+  "functions": 7,
+  "tests": 5,
+  "asserts": 11
+ },
+ "changed": true,
+ "rounds": 1,
+ "usd": 0.00249,
+ "log": [
+  {
+   "round": 1,
+   "prompt_tokens": 1854,
+   "completion_tokens": 4618,
+   "truncated": false,
+   "stop_reason": "end_turn",
+   "snapshot": "claude-haiku-5-5",
+   "answer": "```python\n# fraud_detection/pipeline/data_loader.py\n\nimport logging\nfrom typing import Optional, Tuple\n\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\nlogger = logging.getLogger(__name__)\n\n\ndef load_data(\n    file_path: str,\n    target_column: str = \"target\",\n    test_size: float = 0.2,\n    random_state: int = 42,\n    stratify: bool = True,\n) -> Tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:\n    \"\"\"Load a CSV dataset and split it into train and test sets.\n\n    Args:\n        file_path: Path to the CSV file.\n        target_column: Name of the label column.\n        test_size: Fraction of the data reserved for testing.\n        random_state: Seed for reproducible splitting.\n        stratify: Whether to stratify the split on the target label.\n\n    Returns:\n        X_train, X_test, y_train, y_test\n\n    Raises:\n        FileNotFoundError: If the file does not exist.\n        ValueError: If the dataset is empty or the target column is missing.\n    \"\"\"\n    logger.info(\"Loading data from %s\", file_path)\n    data = pd.read_csv(file_path)\n\n    if data.empty:\n        raise ValueError(f\"Dataset at '{file_path}' is empty.\")\n    if target_column not in data.columns:\n        raise ValueError(\n            f\"Target column '{target_column}' not found in dataset columns: {list(data.columns)}\"\n        )\n\n    X = data.drop(columns=[target_column])\n    y = data[target_column]\n\n    stratify_labels: Optional[pd.Series] = y if stratify and y.nunique() > 1 else None\n\n    X_train, X_test, y_train, y_test = train_test_split(\n        X,\n        y,\n        test_size=test_size,\n        random_state=random_state,\n        stratify=stratify_labels,\n    )\n    logger.info(\"Split data into %d train and %d test samples\", len(X_train), len(X_test))\n    return X_train, X_test, y_train, y_test\n```\n\n```python\n# fraud_detection/pipeline/model_trainer.py\n\nimport logging\n\nfrom sklearn.ensemble import RandomForestClassifier\n\nlogger = logging.getLogger(__name__)\n\n\ndef train_model(\n    X_train,\n    y_train,\n    n_estimators: int = 100,\n    random_state: int = 42,\n    class_weight: str = \"balanced\",\n) -> RandomForestClassifier:\n    \"\"\"Train a RandomForestClassifier model.\n\n    Fraud datasets are typically highly imbalanced, so balanced class weights\n    are used by default.\n    \"\"\"\n    logger.info(\"Training RandomForestClassifier with %d estimators\", n_estimators)\n    model = RandomForestClassifier(\n        n_estimators=n_estimators,\n        random_state=random_state,\n        class_weight=class_weight,\n        n_jobs=-1,\n    )\n    model.fit(X_train, y_train)\n    return model\n```\n\n```python\n# fraud_detection/pipeline/evaluator.py\n\nimport logging\n\nimport numpy as np\nfrom sklearn.metrics import (\n    accuracy_score,\n    f1_score,\n    precision_score,\n    recall_score,\n    roc_auc_score,\n)\n\nlogger = logging.getLogger(__name__)\n\n\ndef evaluate_model(model, X_test, y_test) -> dict:\n    \"\"\"Evaluate the model and return a dictionary of metrics.\n\n    ROC AUC is included when the model exposes probabilities and the test\n    set contains both classes.\n    \"\"\"\n    predictions = model.predict(X_test)\n    metrics = {\n        \"accuracy\": float(accuracy_score(y_test, predictions)),\n        \"precision\": float(precision_score(y_test, predictions, zero_division=0)),\n        \"recall\": float(recall_score(y_test, predictions, zero_division=0)),\n        \"f1_score\": float(f1_score(y_test, predictions, zero_division=0)),\n    }\n\n    if hasattr(model, \"predict_proba\") and np.unique(y_test).size > 1:\n        probabilities = model.predict_proba(X_test)[:, 1]\n        metrics[\"roc_auc\"] = float(roc_auc_score(y_test, probabilities))\n\n    logger.info(\"Evaluation metrics: %s\", metrics)\n    return metrics\n```\n\n```python\n# fraud_detection/pipeline/main.py\n\nimport argparse\nimport logging\n\nfrom pipeline.data_loader import load_data\nfrom pipeline.model_trainer import train_model\nfrom pipeline.evaluator import evaluate_model\nfrom pipeline.utils import detect_concept_drift\n\nlogging.basicConfig(level=logging.INFO, format=\"%(asctime)s %(levelname)s %(name)s: %(message)s\")\nlogger = logging.getLogger(__name__)\n\n\ndef parse_args() -> argparse.Namespace:\n    parser = argparse.ArgumentParser(description=\"Fraud detection training pipeline\")\n    parser.add_argument(\"--data-path\", default=\"data/fraud_data.csv\", help=\"Path to the input CSV file\")\n    parser.add_argument(\"--target-column\", default=\"target\", help=\"Name of the label column\")\n    parser.add_argument(\"--test-size\", type=float, default=0.2, help=\"Fraction of data used for testing\")\n    parser.add_argument(\"--random-state\", type=int, default=42, help=\"Random seed\")\n    return parser.parse_args()\n\n\ndef main() -> dict:\n    \"\"\"Orchestrate the training and evaluation pipeline.\"\"\"\n    args = parse_args()\n\n    X_train, X_test, y_train, y_test = load_data(\n        args.data_path,\n        target_column=args.target_column,\n        test_size=args.test_size,\n        random_state=args.random_state,\n    )\n\n    if detect_concept_drift():\n        logger.warning(\"Concept drift detected. Retraining the model.\")\n\n    model = train_model(X_train, y_train, random_state=args.random_state)\n\n    metrics = evaluate_model(model, X_test, y_test)\n    logger.info(\"Model evaluation metrics: %s\", metrics)\n    print(\"Model evaluation metrics:\", metrics)\n    return metrics\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python\n# test_pipeline.py\n\nimport pandas as pd\nimport pytest\nfrom sklearn.ensemble import RandomForestClassifier\n\nfrom pipeline.data_loader import load_data\nfrom pipeline.model_trainer import train_model\nfrom pipeline.evaluator import evaluate_model\nfrom pipeline.utils import detect_concept_drift\n\n\n@pytest.fixture\ndef sample_data() -> pd.DataFrame:\n    \"\"\"Small, deterministic, balanced dataset (20 rows, 10 per class).\"\"\"\n    n = 20\n    return pd.DataFrame({\n        \"feature1\": list(range(n)),\n        \"feature2\": [n - i for i in range(n)],\n        \"target\": [i % 2 for i in range(n)],\n    })\n\n\n@pytest.fixture\ndef csv_path(sample_data, tmp_path):\n    path = tmp_path / \"test_data.csv\"\n    sample_data.to_csv(path, index=False)\n    return str(path)\n\n\ndef test_load_data(sample_data, csv_path):\n    \"\"\"Splitting should preserve every row and separate features from the target.\"\"\"\n    X_train, X_test, y_train, y_test = load_data(csv_path)\n    assert len(X_train) + len(X_test) == len(sample_data)\n    assert len(y_train) + len(y_test) == len(sample_data)\n    assert \"target\" not in X_train.columns\n    assert \"target\" not in X_test.columns\n\n\ndef test_load_data_missing_target(csv_path):\n    \"\"\"A missing target column should raise a clear error.\"\"\"\n    with pytest.raises(ValueError, match=\"Target column\"):\n        load_data(csv_path, target_column=\"does_not_exist\")\n\n\ndef test_train_model(sample_data):\n    \"\"\"Training should return a fitted RandomForestClassifier.\"\"\"\n    X_train = sample_data.drop(columns=[\"target\"])\n    y_train = sample_data[\"target\"]\n    model = train_model(X_train, y_train)\n    assert isinstance(model, RandomForestClassifier)\n    assert hasattr(model, \"estimators_\")\n\n\ndef test_evaluate_model(sample_data, csv_path):\n    \"\"\"Evaluation should return all expected metrics on held-out data.\"\"\"\n    X_train, X_test, y_train, y_test = load_data(csv_path)\n    model = train_model(X_train, y_train)\n\n    metrics = evaluate_model(model, X_test, y_test)\n    for key in (\"accuracy\", \"precision\", \"recall\", \"f1_score\"):\n        assert key in metrics\n        assert 0.0 <= metrics[key] <= 1.0\n\n\ndef test_detect_concept_drift():\n    \"\"\"Placeholder drift detector should currently report no drift.\"\"\"\n    drift_detected = detect_concept_drift()\n    assert isinstance(drift_detected, bool)\n    assert not drift_detected\n```",
+   "blocks_without_name": 0,
+   "left": 8
+  }
+ ]
+}

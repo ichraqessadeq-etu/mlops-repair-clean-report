@@ -1,0 +1,12 @@
+{
+ "id": "runs/one_shot__under_specified/run_11",
+ "category": "some_fail",
+ "n_tests": 2,
+ "n_passed": 1,
+ "seconds": 7.0,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_model_prediction": "PASSED",
+  "test_fraud_detection_pipeline.py::test_model_training": "FAILED"
+ },
+ "tail": "\ntest_fraud_detection_pipeline.py:24: AssertionError\n---------------------------- Captured stdout call -----------------------------\nModel accuracy: 0.0\n=================================== PASSES ====================================\n____________________________ test_model_prediction ____________________________\n---------------------------- Captured stdout call -----------------------------\nModel accuracy: 1.0\n=========================== short test summary info ===========================\nPASSED test_fraud_detection_pipeline.py::test_model_prediction\nFAILED test_fraud_detection_pipeline.py::test_model_training - AssertionError...\n1 failed, 1 passed in 5.33s"
+}

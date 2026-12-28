@@ -1,0 +1,19 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_06",
+ "category": "some_fail",
+ "n_tests": 9,
+ "n_passed": 8,
+ "seconds": 5.5,
+ "outcomes": {
+  "test_pipeline.py::test_clean_data": "PASSED",
+  "test_pipeline.py::test_split_data": "PASSED",
+  "test_pipeline.py::test_generate_features": "PASSED",
+  "test_pipeline.py::test_select_features": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_save_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_generate_report": "PASSED",
+  "test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "Model evaluated successfully.\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_clean_data\nPASSED test_pipeline.py::test_split_data\nPASSED test_pipeline.py::test_generate_features\nPASSED test_pipeline.py::test_select_features\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_save_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_generate_report\nFAILED test_pipeline.py::test_load_data - AssertionError: Attributes of DataF...\n1 failed, 8 passed in 4.30s"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "runs/structure_first__specified/run_07",
+ "arm": "R2",
+ "files": {
+  "pipeline/data_loader.py": "# pipeline/data_loader.py\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndef load_data(file_path: str) -> tuple:\n    \"\"\"Load the credit card fraud dataset.\"\"\"\n    data = pd.read_csv(file_path)\n    return data\n\ndef preprocess_data(data: pd.DataFrame) -> tuple:\n    \"\"\"Preprocess the data to handle imbalance and prepare features.\"\"\"\n    X = data.drop('Class', axis=1)\n    y = data['Class']\n\n    # Feature scaling\n    scaler = StandardScaler()\n    X_scaled = scaler.fit_transform(X)\n\n    # Splitting the dataset\n    X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2, random_state=42, stratify=y)\n    return X_train, X_test, y_train, y_test\n\n# pipeline/model_trainer.py\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\nimport numpy as np\n\ndef train_model(X_train: pd.DataFrame, y_train: pd.Series) -> RandomForestClassifier:\n    \"\"\"Train a RandomForestClassifier model.\"\"\"\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\ndef check_concept_drift(X_new: pd.DataFrame, model: RandomForestClassifier) -> bool:\n    \"\"\"Check for concept drift between old and new data.\"\"\"\n    try:\n        predictions = model.predict(X_new)\n        accuracy = accuracy_score(y_new, predictions)\n        # Placeholder threshold for drift detection\n        drift_detected = accuracy < 0.8\n        return drift_detected\n    except Exception as e:\n        print(f\"Error checking concept drift: {e}\")\n        return False\n\n# pipeline/model_evaluator.py\nfrom sklearn.metrics import classification_report, roc_auc_score\n\ndef evaluate_model(model: RandomForestClassifier, X_test: pd.DataFrame, y_test: pd.Series) -> dict:\n    \"\"\"Evaluate the model and return metrics.\"\"\"\n    predictions = model.predict(X_test)\n    report = classification_report(y_test, predictions, output_dict=True)\n    roc_auc = roc_auc_score(y_test, model.predict_proba(X_test)[:, 1])\n    report['roc_auc'] = roc_auc\n    return report\n\n# pipeline/mlflow_logger.py\nimport mlflow\nimport mlflow.sklearn\n\ndef log_to_mlflow(params: dict, metrics: dict, model: RandomForestClassifier):\n    \"\"\"Log the model, parameters, and metrics to MLflow.\"\"\"\n    mlflow.start_run()\n    mlflow.log_params(params)\n    mlflow.log_metrics(metrics)\n    mlflow.sklearn.log_model(model, \"model\")\n    mlflow.end_run()\n",
+  "test_pipeline.py": "# test_pipeline.py\nimport pytest\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom pipeline.data_loader import load_data, preprocess_data\nfrom pipeline.model_trainer import train_model\nfrom pipeline.model_evaluator import evaluate_model\nfrom pipeline.mlflow_logger import log_to_mlflow\n\n# Mock data for testing\n@pytest.fixture\ndef mock_data():\n    data = {\n        'feature1': [0.1, 0.2, 0.3, 0.4, 0.5],\n        'feature2': [1.1, 1.2, 1.3, 1.4, 1.5],\n        'Class': [0, 1, 0, 1, 0]\n    }\n    return pd.DataFrame(data)\n\ndef test_load_data(mock_data, monkeypatch):\n    def mock_read_csv(file_path):\n        return mock_data\n    monkeypatch.setattr(pd, 'read_csv', mock_read_csv)\n    data = load_data(\"fake_path.csv\")\n    assert not data.empty\n\ndef test_preprocess_data(mock_data):\n    X_train, X_test, y_train, y_test = preprocess_data(mock_data)\n    assert X_train.shape[1] == mock_data.shape[1] - 1  # Check number of features\n    assert len(X_train) > 0\n    assert len(X_test) > 0\n\ndef test_train_model(mock_data):\n    X_train, X_test, y_train, y_test = preprocess_data(mock_data)\n    model = train_model(X_train, y_train)\n    assert isinstance(model, RandomForestClassifier)\n    assert model.n_estimators == 100\n\ndef test_evaluate_model(mock_data):\n    X_train, X_test, y_train, y_test = preprocess_data(mock_data)\n    model = train_model(X_train, y_train)\n    report = evaluate_model(model, X_test, y_test)\n    assert 'accuracy' in report\n    assert 'roc_auc' in report\n\ndef test_log_to_mlflow(mock_data, monkeypatch):\n    X_train, X_test, y_train, y_test = preprocess_data(mock_data)\n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n\n    def mock_start_run():\n        return None\n\n    def mock_end_run():\n        return None\n\n    monkeypatch.setattr(mlflow, 'start_run', mock_start_run)\n    monkeypatch.setattr(mlflow, 'end_run', mock_end_run)\n\n    log_to_mlflow({}, metrics, model)\n    assert True  # If no exception is raised, the test should pass\n"
+ },
+ "findings": [
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.model_trainer",
+   "line": 6
+  },
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.model_evaluator",
+   "line": 7
+  },
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.mlflow_logger",
+   "line": 8
+  }
+ ],
+ "stats": {
+  "statements": 93,
+  "functions": 10,
+  "tests": 5,
+  "asserts": 9
+ },
+ "changed": false
+}

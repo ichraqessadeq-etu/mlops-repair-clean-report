@@ -1,0 +1,14 @@
+{
+ "id": "runs/one_shot__specified/run_14",
+ "category": "some_fail",
+ "n_tests": 4,
+ "n_passed": 3,
+ "seconds": 62.4,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_check_concept_drift": "FAILED"
+ },
+ "tail": "E               FileNotFoundError: [Errno 2] No such file or directory: 'baseline_creditcard.csv'\n\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\pandas\\io\\common.py:707: FileNotFoundError\n------------------------------ Captured log call ------------------------------\nERROR    pipeline:pipeline.py:21 Error loading data: [Errno 2] No such file or directory: 'baseline_creditcard.csv'\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nFAILED test_pipeline.py::test_check_concept_drift - FileNotFoundError: [Errno...\n1 failed, 3 passed in 57.70s"
+}

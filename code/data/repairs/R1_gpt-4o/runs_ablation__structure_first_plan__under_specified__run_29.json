@@ -1,0 +1,30 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_29",
+ "arm": "R1_gpt-4o",
+ "files": {
+  "fraud_detection/pipeline/data_preprocessing.py": "# fraud_detection/pipeline/data_preprocessing.py\n\nimport pandas as pd\n\ndef load_data(file_path: str) -> pd.DataFrame:\n    \"\"\"Load data from a file.\"\"\"\n    return pd.read_csv(file_path)\n\ndef clean_data(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Clean the data.\"\"\"\n    # Example cleaning: dropping missing values\n    return data.dropna()\n\ndef feature_engineering(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Perform feature engineering on the data.\"\"\"\n    # Example feature engineering: one-hot encoding for categorical variables\n    return pd.get_dummies(data)\n",
+  "fraud_detection/tests/test_data_preprocessing.py": "# fraud_detection/tests/test_data_preprocessing.py\n\nimport pandas as pd\nimport pytest\nfrom fraud_detection.pipeline.data_preprocessing import load_data, clean_data, feature_engineering\n\ndef test_load_data():\n    \"\"\"Test the data loading functionality.\"\"\"\n    # Assuming a test CSV file path\n    file_path = 'tests/data/test_data.csv'\n    data = load_data(file_path)\n    assert isinstance(data, pd.DataFrame)\n\ndef test_clean_data():\n    \"\"\"Test the data cleaning functionality.\"\"\"\n    data = pd.DataFrame({'col1': [1, 2, None], 'col2': [4, None, 6]})\n    cleaned_data = clean_data(data)\n    assert cleaned_data.isnull().sum().sum() == 0\n\ndef test_feature_engineering():\n    \"\"\"Test the feature engineering functionality.\"\"\"\n    data = pd.DataFrame({'col1': [1, 2], 'col2': ['A', 'B']})\n    engineered_data = feature_engineering(data)\n    assert 'col2_A' in engineered_data.columns\n    assert 'col2_B' in engineered_data.columns\n"
+ },
+ "findings": [],
+ "stats": {
+  "statements": 29,
+  "functions": 3,
+  "tests": 3,
+  "asserts": 4
+ },
+ "changed": true,
+ "rounds": 1,
+ "usd": 0.00827,
+ "log": [
+  {
+   "round": 1,
+   "prompt_tokens": 1789,
+   "completion_tokens": 380,
+   "truncated": false,
+   "snapshot": "gpt-4o-2024-08-06",
+   "answer": "```python\n# fraud_detection/pipeline/data_preprocessing.py\n# fraud_detection/pipeline/data_preprocessing.py\n\nimport pandas as pd\n\ndef load_data(file_path: str) -> pd.DataFrame:\n    \"\"\"Load data from a file.\"\"\"\n    return pd.read_csv(file_path)\n\ndef clean_data(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Clean the data.\"\"\"\n    # Example cleaning: dropping missing values\n    return data.dropna()\n\ndef feature_engineering(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Perform feature engineering on the data.\"\"\"\n    # Example feature engineering: one-hot encoding for categorical variables\n    return pd.get_dummies(data)\n```\n\n```python\n# fraud_detection/tests/test_data_preprocessing.py\n# fraud_detection/tests/test_data_preprocessing.py\n\nimport pandas as pd\nimport pytest\nfrom fraud_detection.pipeline.data_preprocessing import load_data, clean_data, feature_engineering\n\ndef test_load_data():\n    \"\"\"Test the data loading functionality.\"\"\"\n    # Assuming a test CSV file path\n    file_path = 'tests/data/test_data.csv'\n    data = load_data(file_path)\n    assert isinstance(data, pd.DataFrame)\n\ndef test_clean_data():\n    \"\"\"Test the data cleaning functionality.\"\"\"\n    data = pd.DataFrame({'col1': [1, 2, None], 'col2': [4, None, 6]})\n    cleaned_data = clean_data(data)\n    assert cleaned_data.isnull().sum().sum() == 0\n\ndef test_feature_engineering():\n    \"\"\"Test the feature engineering functionality.\"\"\"\n    data = pd.DataFrame({'col1': [1, 2], 'col2': ['A', 'B']})\n    engineered_data = feature_engineering(data)\n    assert 'col2_A' in engineered_data.columns\n    assert 'col2_B' in engineered_data.columns\n```",
+   "blocks_without_name": 0,
+   "left": 0
+  }
+ ]
+}

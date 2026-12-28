@@ -1,0 +1,17 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_07",
+ "category": "some_fail",
+ "n_tests": 7,
+ "n_passed": 4,
+ "seconds": 5.4,
+ "outcomes": {
+  "tests/test_pipeline.py::test_clean_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_save_and_load_model": "PASSED",
+  "tests/test_pipeline.py::test_load_data": "FAILED",
+  "tests/test_pipeline.py::test_feature_engineering": "FAILED",
+  "tests/test_pipeline.py::test_split_data": "FAILED"
+ },
+ "tail": "\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_clean_data\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_save_and_load_model\nFAILED tests/test_pipeline.py::test_load_data - Failed: Fixture \"sample_data\"...\nFAILED tests/test_pipeline.py::test_feature_engineering - assert not True\nFAILED tests/test_pipeline.py::test_split_data - assert 2 == 3\n3 failed, 4 passed, 1 warning in 4.18s"
+}

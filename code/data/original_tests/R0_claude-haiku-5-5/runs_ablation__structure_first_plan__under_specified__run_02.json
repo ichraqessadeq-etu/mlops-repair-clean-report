@@ -1,0 +1,17 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_02",
+ "category": "all_pass",
+ "n_tests": 7,
+ "n_passed": 7,
+ "seconds": 6.8,
+ "outcomes": {
+  "fraud_detection/tests/test_fraud_pipeline.py::test_load_data": "PASSED",
+  "fraud_detection/tests/test_fraud_pipeline.py::test_preprocess_data": "PASSED",
+  "fraud_detection/tests/test_fraud_pipeline.py::test_train_model": "PASSED",
+  "fraud_detection/tests/test_fraud_pipeline.py::test_evaluate_model": "PASSED",
+  "fraud_detection/tests/test_fraud_pipeline.py::test_save_model": "PASSED",
+  "fraud_detection/tests/test_fraud_pipeline.py::test_load_model": "PASSED",
+  "fraud_detection/tests/test_fraud_pipeline.py::test_predict": "PASSED"
+ },
+ "tail": ".......                                                                  [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_fraud_pipeline.py::test_load_data\nPASSED fraud_detection/tests/test_fraud_pipeline.py::test_preprocess_data\nPASSED fraud_detection/tests/test_fraud_pipeline.py::test_train_model\nPASSED fraud_detection/tests/test_fraud_pipeline.py::test_evaluate_model\nPASSED fraud_detection/tests/test_fraud_pipeline.py::test_save_model\nPASSED fraud_detection/tests/test_fraud_pipeline.py::test_load_model\nPASSED fraud_detection/tests/test_fraud_pipeline.py::test_predict\n7 passed in 5.09s"
+}

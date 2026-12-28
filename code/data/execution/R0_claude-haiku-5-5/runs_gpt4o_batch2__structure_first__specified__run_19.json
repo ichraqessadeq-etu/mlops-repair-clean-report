@@ -1,0 +1,12 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_19",
+ "category": "collection_other",
+ "n_tests": 2,
+ "n_passed": 0,
+ "seconds": 9.6,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py": "ERROR",
+  "fraud_detection_pipeline/tests/test_pipeline.py": "ERROR"
+ },
+ "tail": "E   TypeError: 'type' object is not subscriptable\n______ ERROR collecting fraud_detection_pipeline/tests/test_pipeline.py _______\nfraud_detection_pipeline\\tests\\test_pipeline.py:7: in <module>\n    from fraud_detection_pipeline.data.load_data import load_data\nfraud_detection_pipeline\\data\\load_data.py:10: in <module>\n    def load_data(file_path: str, target_column: str = \"label\") -> tuple[pd.DataFrame, pd.Series]:\nE   TypeError: 'type' object is not subscriptable\n=========================== short test summary info ===========================\nERROR test_fraud_detection_pipeline.py - TypeError: 'type' object is not subs...\nERROR fraud_detection_pipeline/tests/test_pipeline.py - TypeError: 'type' obj...\n!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!\n2 errors in 7.30s"
+}

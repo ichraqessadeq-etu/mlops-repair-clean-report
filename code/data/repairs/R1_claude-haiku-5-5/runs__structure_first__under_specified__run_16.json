@@ -1,0 +1,31 @@
+{
+ "id": "runs/structure_first__under_specified/run_16",
+ "arm": "R1_claude-haiku-5-5",
+ "files": {
+  "pipeline_module.py": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\nimport joblib\n\ndef load_data(file_path: str) -> pd.DataFrame:\n    \"\"\"Load data from the specified file path.\"\"\"\n    try:\n        data = pd.read_csv(file_path)\n        print(f\"Data loaded successfully from {file_path}\")\n        return data\n    except Exception as e:\n        print(f\"Error loading data: {e}\")\n        raise\n\ndef preprocess_data(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Preprocess the input data.\"\"\"\n    try:\n        # Example preprocessing: fill missing values\n        data.fillna(method='ffill', inplace=True)\n        print(\"Data preprocessing completed\")\n        return data\n    except Exception as e:\n        print(f\"Error in data preprocessing: {e}\")\n        raise\n\ndef train_model(preprocessed_data: pd.DataFrame) -> RandomForestClassifier:\n    \"\"\"Train the model using the preprocessed data.\"\"\"\n    try:\n        X = preprocessed_data.drop('label', axis=1)\n        y = preprocessed_data['label']\n        \n        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n        \n        model = RandomForestClassifier(n_estimators=100, random_state=42)\n        model.fit(X_train, y_train)\n        \n        print(\"Model training completed\")\n        return model\n    except Exception as e:\n        print(f\"Error in model training: {e}\")\n        raise\n\ndef evaluate_model(model: RandomForestClassifier, test_data: pd.DataFrame) -> float:\n    \"\"\"Evaluate the model on the test data.\"\"\"\n    try:\n        X_test = test_data.drop('label', axis=1)\n        y_test = test_data['label']\n        \n        predictions = model.predict(X_test)\n        accuracy = accuracy_score(y_test, predictions)\n        \n        print(f\"Model evaluation completed with accuracy: {accuracy}\")\n        return accuracy\n    except Exception as e:\n        print(f\"Error in model evaluation: {e}\")\n        raise\n\ndef save_model(model: RandomForestClassifier, file_path: str) -> None:\n    \"\"\"Save the trained model to the specified file path.\"\"\"\n    try:\n        joblib.dump(model, file_path)\n        print(f\"Model saved successfully to {file_path}\")\n    except Exception as e:\n        print(f\"Error saving model: {e}\")\n        raise\n",
+  "test_pipeline.py": "# test_pipeline.py\n\nimport pytest\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom pipeline_module import load_data, preprocess_data, train_model, evaluate_model, save_model\n\ndef test_load_data():\n    file_path = 'sample_data.csv'\n    # Create a sample CSV to test loading\n    sample_data = pd.DataFrame({'feature1': [1, 2, 3], 'label': [0, 1, 0]})\n    sample_data.to_csv(file_path, index=False)\n\n    data = load_data(file_path)\n    assert isinstance(data, pd.DataFrame)\n    assert not data.empty\n\ndef test_preprocess_data():\n    data = pd.DataFrame({'feature1': [1, None, 3], 'label': [0, 1, 0]})\n    preprocessed_data = preprocess_data(data)\n    \n    assert not preprocessed_data.isnull().values.any()\n\ndef test_train_model():\n    data = pd.DataFrame({'feature1': [1, 2, 3, 4], 'label': [0, 1, 0, 1]})\n    preprocessed_data = preprocess_data(data)\n    model = train_model(preprocessed_data)\n    \n    assert isinstance(model, RandomForestClassifier)\n\ndef test_evaluate_model():\n    data = pd.DataFrame({'feature1': [1, 2, 3, 4], 'label': [0, 1, 0, 1]})\n    preprocessed_data = preprocess_data(data)\n    model = train_model(preprocessed_data)\n    accuracy = evaluate_model(model, preprocessed_data)\n    \n    assert isinstance(accuracy, float)\n    assert 0 <= accuracy <= 1\n\ndef test_save_model(tmp_path):\n    model = RandomForestClassifier(random_state=42)\n    file_path = tmp_path / \"model.joblib\"\n    save_model(model, file_path)\n    \n    assert file_path.exists()\n\n"
+ },
+ "findings": [],
+ "stats": {
+  "statements": 83,
+  "functions": 5,
+  "tests": 5,
+  "asserts": 7
+ },
+ "changed": true,
+ "rounds": 1,
+ "usd": 0.00077,
+ "log": [
+  {
+   "round": 1,
+   "prompt_tokens": 1871,
+   "completion_tokens": 1174,
+   "truncated": false,
+   "stop_reason": "end_turn",
+   "snapshot": "claude-haiku-5-5",
+   "answer": "```python\n# test_pipeline.py\n# test_pipeline.py\n\nimport pytest\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom pipeline_module import load_data, preprocess_data, train_model, evaluate_model, save_model\n\ndef test_load_data():\n    file_path = 'sample_data.csv'\n    # Create a sample CSV to test loading\n    sample_data = pd.DataFrame({'feature1': [1, 2, 3], 'label': [0, 1, 0]})\n    sample_data.to_csv(file_path, index=False)\n\n    data = load_data(file_path)\n    assert isinstance(data, pd.DataFrame)\n    assert not data.empty\n\ndef test_preprocess_data():\n    data = pd.DataFrame({'feature1': [1, None, 3], 'label': [0, 1, 0]})\n    preprocessed_data = preprocess_data(data)\n    \n    assert not preprocessed_data.isnull().values.any()\n\ndef test_train_model():\n    data = pd.DataFrame({'feature1': [1, 2, 3, 4], 'label': [0, 1, 0, 1]})\n    preprocessed_data = preprocess_data(data)\n    model = train_model(preprocessed_data)\n    \n    assert isinstance(model, RandomForestClassifier)\n\ndef test_evaluate_model():\n    data = pd.DataFrame({'feature1': [1, 2, 3, 4], 'label': [0, 1, 0, 1]})\n    preprocessed_data = preprocess_data(data)\n    model = train_model(preprocessed_data)\n    accuracy = evaluate_model(model, preprocessed_data)\n    \n    assert isinstance(accuracy, float)\n    assert 0 <= accuracy <= 1\n\ndef test_save_model(tmp_path):\n    model = RandomForestClassifier(random_state=42)\n    file_path = tmp_path / \"model.joblib\"\n    save_model(model, file_path)\n    \n    assert file_path.exists()\n\n```",
+   "blocks_without_name": 0,
+   "left": 0
+  }
+ ]
+}

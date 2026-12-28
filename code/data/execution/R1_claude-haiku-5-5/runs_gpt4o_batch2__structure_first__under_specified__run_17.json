@@ -1,0 +1,21 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_17",
+ "category": "some_fail",
+ "n_tests": 11,
+ "n_passed": 8,
+ "seconds": 4.1,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_clean_data": "PASSED",
+  "tests/test_pipeline.py::test_split_data": "PASSED",
+  "tests/test_pipeline.py::test_create_features": "PASSED",
+  "tests/test_pipeline.py::test_save_model": "PASSED",
+  "tests/test_pipeline.py::test_log_evaluation_metrics": "PASSED",
+  "tests/test_pipeline.py::test_deploy_model": "PASSED",
+  "tests/test_pipeline.py::test_monitor_model": "PASSED",
+  "tests/test_pipeline.py::test_select_features": "FAILED",
+  "tests/test_pipeline.py::test_train_model": "FAILED",
+  "tests/test_pipeline.py::test_evaluate_model": "FAILED"
+ },
+ "tail": "PASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_clean_data\nPASSED tests/test_pipeline.py::test_split_data\nPASSED tests/test_pipeline.py::test_create_features\nPASSED tests/test_pipeline.py::test_save_model\nPASSED tests/test_pipeline.py::test_log_evaluation_metrics\nPASSED tests/test_pipeline.py::test_deploy_model\nPASSED tests/test_pipeline.py::test_monitor_model\nFAILED tests/test_pipeline.py::test_select_features - ValueError: could not c...\nFAILED tests/test_pipeline.py::test_train_model - ValueError: could not conve...\nFAILED tests/test_pipeline.py::test_evaluate_model - ValueError: could not co...\n3 failed, 8 passed in 3.20s"
+}

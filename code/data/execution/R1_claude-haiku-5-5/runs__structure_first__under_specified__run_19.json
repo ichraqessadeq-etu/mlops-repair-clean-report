@@ -1,0 +1,17 @@
+{
+ "id": "runs/structure_first__under_specified/run_19",
+ "category": "some_fail",
+ "n_tests": 7,
+ "n_passed": 6,
+ "seconds": 5.9,
+ "outcomes": {
+  "tests/test_pipeline.py::test_preprocess_data": "PASSED",
+  "tests/test_pipeline.py::test_split_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_save_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_log_evaluation_results": "PASSED",
+  "tests/test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_preprocess_data\nPASSED tests/test_pipeline.py::test_split_data\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_save_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_log_evaluation_results\nFAILED tests/test_pipeline.py::test_load_data - Failed: Fixture \"raw_data\" ca...\n1 failed, 6 passed, 12 warnings in 4.23s"
+}

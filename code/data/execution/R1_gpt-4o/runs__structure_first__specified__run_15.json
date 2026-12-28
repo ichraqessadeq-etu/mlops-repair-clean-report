@@ -1,0 +1,12 @@
+{
+ "id": "runs/structure_first__specified/run_15",
+ "category": "some_fail",
+ "n_tests": 2,
+ "n_passed": 1,
+ "seconds": 2.3,
+ "outcomes": {
+  "tests/test_pipeline.py::test_detect_concept_drift": "PASSED",
+  "tests/test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "            data = pd.read_csv(file_path)\n            return data\n        except Exception as e:\n>           raise Exception(f\"Error loading data: {e}\")\nE           Exception: Error loading data: [Errno 2] No such file or directory: 'tests/mock_data.csv'\n\npipeline\\data_loader.py:9: Exception\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_detect_concept_drift\nFAILED tests/test_pipeline.py::test_load_data - Exception: Error loading data...\n1 failed, 1 passed in 1.42s"
+}

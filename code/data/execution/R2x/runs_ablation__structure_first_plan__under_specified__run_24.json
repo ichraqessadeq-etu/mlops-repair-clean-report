@@ -1,0 +1,19 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_24",
+ "category": "some_fail",
+ "n_tests": 9,
+ "n_passed": 8,
+ "seconds": 4.9,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_split_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_generate_report": "PASSED",
+  "test_pipeline.py::test_deploy_model": "PASSED",
+  "test_pipeline.py::test_monitor_model": "PASSED",
+  "test_pipeline.py::test_save_model": "FAILED"
+ },
+ "tail": "Monitoring model at http://example.com...\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_split_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_generate_report\nPASSED test_pipeline.py::test_deploy_model\nPASSED test_pipeline.py::test_monitor_model\nFAILED test_pipeline.py::test_save_model - RuntimeError: Failed to save model...\n1 failed, 8 passed in 3.73s"
+}

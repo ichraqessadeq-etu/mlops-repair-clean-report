@@ -1,0 +1,21 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_09",
+ "category": "all_pass",
+ "n_tests": 11,
+ "n_passed": 11,
+ "seconds": 22.6,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_label": "PASSED",
+  "tests/test_pipeline.py::test_split_data_is_stratified": "PASSED",
+  "tests/test_pipeline.py::test_build_pipeline_contains_scaler_and_model": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_detect_feature_drift_no_drift": "PASSED",
+  "tests/test_pipeline.py::test_detect_feature_drift_detects_shift": "PASSED",
+  "tests/test_pipeline.py::test_detect_feature_drift_mismatched_columns": "PASSED",
+  "tests/test_pipeline.py::test_log_to_mlflow_creates_run": "PASSED",
+  "tests/test_pipeline.py::test_run_pipeline_end_to_end": "PASSED"
+ },
+ "tail": "PASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_load_data_missing_label\nPASSED tests/test_pipeline.py::test_split_data_is_stratified\nPASSED tests/test_pipeline.py::test_build_pipeline_contains_scaler_and_model\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nPASSED tests/test_pipeline.py::test_detect_feature_drift_no_drift\nPASSED tests/test_pipeline.py::test_detect_feature_drift_detects_shift\nPASSED tests/test_pipeline.py::test_detect_feature_drift_mismatched_columns\nPASSED tests/test_pipeline.py::test_log_to_mlflow_creates_run\nPASSED tests/test_pipeline.py::test_run_pipeline_end_to_end\n11 passed in 21.31s"
+}

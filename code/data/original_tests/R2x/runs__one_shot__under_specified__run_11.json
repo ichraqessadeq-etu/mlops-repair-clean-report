@@ -1,0 +1,12 @@
+{
+ "id": "runs/one_shot__under_specified/run_11",
+ "category": "all_pass",
+ "n_tests": 2,
+ "n_passed": 2,
+ "seconds": 6.5,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_model_training": "PASSED",
+  "test_fraud_detection_pipeline.py::test_model_prediction": "PASSED"
+ },
+ "tail": "..                                                                       [100%]\n=================================== PASSES ====================================\n_____________________________ test_model_training _____________________________\n---------------------------- Captured stdout call -----------------------------\nModel accuracy: 0.5\n____________________________ test_model_prediction ____________________________\n---------------------------- Captured stdout call -----------------------------\nModel accuracy: 1.0\n=========================== short test summary info ===========================\nPASSED test_fraud_detection_pipeline.py::test_model_training\nPASSED test_fraud_detection_pipeline.py::test_model_prediction\n2 passed in 4.82s"
+}

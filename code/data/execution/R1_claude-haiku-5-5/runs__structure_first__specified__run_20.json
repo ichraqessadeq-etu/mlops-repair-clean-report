@@ -1,0 +1,11 @@
+{
+ "id": "runs/structure_first__specified/run_20",
+ "category": "some_fail",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 4.6,
+ "outcomes": {
+  "test_pipeline.py::test_pipeline_execution": "FAILED"
+ },
+ "tail": "                    encoding=ioargs.encoding,\n                    errors=errors,\n>                   newline=\"\",\n                )\nE               FileNotFoundError: [Errno 2] No such file or directory: 'dummy_path'\n\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\pandas\\io\\common.py:707: FileNotFoundError\n---------------------------- Captured stdout call -----------------------------\nLoading and preprocessing data...\n=========================== short test summary info ===========================\nFAILED test_pipeline.py::test_pipeline_execution - FileNotFoundError: [Errno ...\n1 failed in 3.39s"
+}

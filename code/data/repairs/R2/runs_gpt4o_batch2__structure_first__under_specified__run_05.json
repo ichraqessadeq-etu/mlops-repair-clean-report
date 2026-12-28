@@ -1,0 +1,38 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_05",
+ "arm": "R2",
+ "files": {
+  "pipeline/data_preprocessing.py": "# pipeline/data_preprocessing.py\n\nimport pandas as pd\nfrom typing import Tuple\n\ndef load_data(file_path: str) -> pd.DataFrame:\n    \"\"\"Load data from a file.\"\"\"\n    try:\n        df = pd.read_csv(file_path)\n        print(f\"Data loaded successfully from {file_path}\")\n        return df\n    except Exception as e:\n        print(f\"Error loading data: {e}\")\n        raise\n\ndef clean_data(df: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Clean the data.\"\"\"\n    try:\n        # Example cleaning steps\n        df = df.dropna()  # Remove missing values\n        df = df.drop_duplicates()  # Remove duplicate rows\n        print(\"Data cleaned successfully.\")\n        return df\n    except Exception as e:\n        print(f\"Error cleaning data: {e}\")\n        raise\n\n\n# pipeline/feature_engineering.py\n\nimport pandas as pd\n\ndef generate_features(df: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Generate features from the data.\"\"\"\n    try:\n        # Example feature engineering\n        df['transaction_amount_log'] = df['transaction_amount'].apply(lambda x: np.log1p(x))\n        print(\"Features generated successfully.\")\n        return df\n    except Exception as e:\n        print(f\"Error generating features: {e}\")\n        raise\n\n\n# pipeline/model_training.py\n\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom typing import Any\n\ndef train_model(features: pd.DataFrame, labels: pd.Series) -> Any:\n    \"\"\"Train the fraud detection model.\"\"\"\n    try:\n        model = RandomForestClassifier(n_estimators=100, random_state=42)\n        model.fit(features, labels)\n        print(\"Model trained successfully.\")\n        return model\n    except Exception as e:\n        print(f\"Error training model: {e}\")\n        raise\n\n\n# pipeline/model_evaluation.py\n\nimport pandas as pd\nfrom sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score\nfrom typing import Any, Dict\n\ndef evaluate_model(model: Any, test_features: pd.DataFrame, test_labels: pd.Series) -> Dict[str, float]:\n    \"\"\"Evaluate the model performance.\"\"\"\n    try:\n        predictions = model.predict(test_features)\n        evaluation_metrics = {\n            \"accuracy\": accuracy_score(test_labels, predictions),\n            \"precision\": precision_score(test_labels, predictions),\n            \"recall\": recall_score(test_labels, predictions),\n            \"f1_score\": f1_score(test_labels, predictions)\n        }\n        print(\"Model evaluated successfully.\")\n        return evaluation_metrics\n    except Exception as e:\n        print(f\"Error evaluating model: {e}\")\n        raise\n\n\n# pipeline/model_deployment.py\n\nfrom typing import Any\n\ndef deploy_model(model: Any, deployment_target: str) -> None:\n    \"\"\"Deploy the model to the specified target.\"\"\"\n    try:\n        # Example deployment step\n        # In practice, this might involve saving the model to a file, or deploying to a cloud service\n        import joblib\n        joblib.dump(model, deployment_target)\n        print(f\"Model deployed successfully to {deployment_target}.\")\n    except Exception as e:\n        print(f\"Error deploying model: {e}\")\n        raise\n",
+  "tests/test_pipeline.py": "# tests/test_pipeline.py\n\nimport pytest\nimport pandas as pd\nimport numpy as np\nfrom pipeline.data_preprocessing import load_data, clean_data\nfrom pipeline.feature_engineering import generate_features\nfrom pipeline.model_training import train_model\nfrom pipeline.model_evaluation import evaluate_model\nfrom sklearn.ensemble import RandomForestClassifier\n\n# Test data\n@pytest.fixture\ndef sample_data():\n    return pd.DataFrame({\n        'transaction_amount': [100, 200, np.nan, 400, 500],\n        'label': [0, 1, 0, 1, 1]\n    })\n\ndef test_load_data(tmpdir):\n    file_path = tmpdir.join(\"test_data.csv\")\n    data = \"transaction_amount,label\\n100,0\\n200,1\\n300,0\\n400,1\\n500,1\"\n    file_path.write(data)\n    \n    df = load_data(file_path)\n    assert not df.empty\n    assert \"transaction_amount\" in df.columns\n    assert \"label\" in df.columns\n\ndef test_clean_data(sample_data):\n    cleaned_df = clean_data(sample_data)\n    assert cleaned_df.isnull().sum().sum() == 0\n    assert cleaned_df.duplicated().sum() == 0\n\ndef test_generate_features(sample_data):\n    sample_data.dropna(inplace=True)\n    features_df = generate_features(sample_data)\n    assert 'transaction_amount_log' in features_df.columns\n    assert not features_df['transaction_amount_log'].isnull().any()\n\ndef test_train_model(sample_data):\n    sample_data.dropna(inplace=True)\n    features = sample_data[['transaction_amount']]\n    labels = sample_data['label']\n    model = train_model(features, labels)\n    assert isinstance(model, RandomForestClassifier)\n    assert model.n_estimators == 100\n\ndef test_evaluate_model(sample_data):\n    sample_data.dropna(inplace=True)\n    features = sample_data[['transaction_amount']]\n    labels = sample_data['label']\n    model = train_model(features, labels)\n    \n    metrics = evaluate_model(model, features, labels)\n    assert \"accuracy\" in metrics\n    assert metrics[\"accuracy\"] >= 0.0\n    assert \"precision\" in metrics\n    assert \"recall\" in metrics\n    assert \"f1_score\" in metrics\n"
+ },
+ "findings": [
+  {
+   "file": "tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.feature_engineering",
+   "line": 7
+  },
+  {
+   "file": "tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.model_training",
+   "line": 8
+  },
+  {
+   "file": "tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.model_evaluation",
+   "line": 9
+  }
+ ],
+ "stats": {
+  "statements": 106,
+  "functions": 7,
+  "tests": 5,
+  "asserts": 14
+ },
+ "changed": false
+}

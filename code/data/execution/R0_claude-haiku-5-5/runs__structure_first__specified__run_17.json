@@ -1,0 +1,20 @@
+{
+ "id": "runs/structure_first__specified/run_17",
+ "category": "all_pass",
+ "n_tests": 10,
+ "n_passed": 10,
+ "seconds": 14.6,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_missing_target": "PASSED",
+  "test_pipeline.py::test_preprocess_data_shapes": "PASSED",
+  "test_pipeline.py::test_preprocess_data_balances_training_only": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_detect_concept_drift_true": "PASSED",
+  "test_pipeline.py::test_detect_concept_drift_false": "PASSED",
+  "test_pipeline.py::test_detect_concept_drift_ignores_missing_baseline_metrics": "PASSED",
+  "test_pipeline.py::test_log_to_mlflow_closes_run": "PASSED"
+ },
+ "tail": "=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_load_data_missing_target\nPASSED test_pipeline.py::test_preprocess_data_shapes\nPASSED test_pipeline.py::test_preprocess_data_balances_training_only\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_detect_concept_drift_true\nPASSED test_pipeline.py::test_detect_concept_drift_false\nPASSED test_pipeline.py::test_detect_concept_drift_ignores_missing_baseline_metrics\nPASSED test_pipeline.py::test_log_to_mlflow_closes_run\n10 passed in 13.41s"
+}

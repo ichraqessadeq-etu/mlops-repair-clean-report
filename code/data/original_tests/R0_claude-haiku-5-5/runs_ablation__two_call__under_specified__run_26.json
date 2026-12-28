@@ -1,0 +1,14 @@
+{
+ "id": "runs_ablation/two_call__under_specified/run_26",
+ "category": "some_fail",
+ "n_tests": 4,
+ "n_passed": 1,
+ "seconds": 6.6,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_save_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data": "FAILED",
+  "test_fraud_detection_pipeline.py::test_preprocess_data": "FAILED",
+  "test_fraud_detection_pipeline.py::test_train_model": "FAILED"
+ },
+ "tail": ">               \"Feature names are unknown; retrain the model with the current pipeline\"\n            )\nE           RuntimeError: Feature names are unknown; retrain the model with the current pipeline\n\nfraud_detection_pipeline.py:94: RuntimeError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_fraud_detection_pipeline.py::test_save_model\nFAILED test_fraud_detection_pipeline.py::test_load_data - FileNotFoundError: ...\nFAILED test_fraud_detection_pipeline.py::test_preprocess_data - RuntimeError:...\nFAILED test_fraud_detection_pipeline.py::test_train_model - RuntimeError: Fea...\n3 failed, 1 passed in 4.94s"
+}

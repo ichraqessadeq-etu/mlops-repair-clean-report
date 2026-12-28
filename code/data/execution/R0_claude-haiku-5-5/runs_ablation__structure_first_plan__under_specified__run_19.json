@@ -1,0 +1,26 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_19",
+ "category": "all_pass",
+ "n_tests": 16,
+ "n_passed": 16,
+ "seconds": 11.1,
+ "outcomes": {
+  "fraud_detection/tests/test_data_preprocessing.py::test_load_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_load_data_missing_file_raises": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_preprocess_data_removes_missing_values": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_preprocess_data_does_not_modify_label": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_preprocess_data_does_not_mutate_input": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_preprocess_data_constant_column_has_no_nan": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_split_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_split_data_missing_target_raises": "PASSED",
+  "fraud_detection/tests/test_model_deployment.py::test_deploy_model": "PASSED",
+  "fraud_detection/tests/test_model_deployment.py::test_deploy_model_invalid_config_raises": "PASSED",
+  "fraud_detection/tests/test_model_deployment.py::test_monitor_model_performance": "PASSED",
+  "fraud_detection/tests/test_model_evaluation.py::test_evaluate_model": "PASSED",
+  "fraud_detection/tests/test_model_evaluation.py::test_generate_evaluation_report": "PASSED",
+  "fraud_detection/tests/test_model_training.py::test_train_model": "PASSED",
+  "fraud_detection/tests/test_model_training.py::test_train_model_mismatched_lengths_raises": "PASSED",
+  "fraud_detection/tests/test_model_training.py::test_save_model": "PASSED"
+ },
+ "tail": "PASSED fraud_detection/tests/test_data_preprocessing.py::test_preprocess_data_constant_column_has_no_nan\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_split_data\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_split_data_missing_target_raises\nPASSED fraud_detection/tests/test_model_deployment.py::test_deploy_model\nPASSED fraud_detection/tests/test_model_deployment.py::test_deploy_model_invalid_config_raises\nPASSED fraud_detection/tests/test_model_deployment.py::test_monitor_model_performance\nPASSED fraud_detection/tests/test_model_evaluation.py::test_evaluate_model\nPASSED fraud_detection/tests/test_model_evaluation.py::test_generate_evaluation_report\nPASSED fraud_detection/tests/test_model_training.py::test_train_model\nPASSED fraud_detection/tests/test_model_training.py::test_train_model_mismatched_lengths_raises\nPASSED fraud_detection/tests/test_model_training.py::test_save_model\n16 passed in 8.66s"
+}

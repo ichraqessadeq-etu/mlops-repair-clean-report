@@ -1,0 +1,21 @@
+{
+ "id": "runs/structure_first__under_specified/run_20",
+ "category": "some_fail",
+ "n_tests": 11,
+ "n_passed": 7,
+ "seconds": 5.0,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data_does_not_encode_target": "PASSED",
+  "test_pipeline.py::test_split_data": "PASSED",
+  "test_pipeline.py::test_split_data_missing_target_raises": "PASSED",
+  "test_pipeline.py::test_load_model_missing_file_raises": "PASSED",
+  "test_pipeline.py::test_train_model": "FAILED",
+  "test_pipeline.py::test_evaluate_model_uses_test_split": "FAILED",
+  "test_pipeline.py::test_save_and_load_model": "FAILED",
+  "test_pipeline.py::test_predict_preserves_index": "FAILED"
+ },
+ "tail": "PASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_load_data_missing_file_raises\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_preprocess_data_does_not_encode_target\nPASSED test_pipeline.py::test_split_data\nPASSED test_pipeline.py::test_split_data_missing_target_raises\nPASSED test_pipeline.py::test_load_model_missing_file_raises\nFAILED test_pipeline.py::test_train_model - ValueError: could not convert str...\nFAILED test_pipeline.py::test_evaluate_model_uses_test_split - ValueError: co...\nFAILED test_pipeline.py::test_save_and_load_model - ValueError: could not con...\nFAILED test_pipeline.py::test_predict_preserves_index - ValueError: could not...\n4 failed, 7 passed in 3.93s"
+}

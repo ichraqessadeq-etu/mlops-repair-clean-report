@@ -1,0 +1,29 @@
+{
+ "id": "runs_ablation/two_call__under_specified/run_13",
+ "category": "some_fail",
+ "n_tests": 19,
+ "n_passed": 18,
+ "seconds": 10.4,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data_empty_file_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_split_sizes": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_stratify_keeps_both_classes_in_test": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_uses_named_label_column": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_missing_label_column_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_rejects_missing_values": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_rejects_single_column": "PASSED",
+  "test_fraud_detection_pipeline.py::test_invalid_test_size_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_train_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_train_model_empty_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_predict_before_training_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_evaluate_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_save_and_load_model_preserves_predictions": "PASSED",
+  "test_fraud_detection_pipeline.py::test_save_model_before_training_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_model_missing_file_raises": "PASSED",
+  "test_fraud_detection_pipeline.py::test_run_end_to_end": "PASSED",
+  "test_fraud_detection_pipeline.py::test_main_cli": "PASSED",
+  "test_fraud_detection_pipeline.py::test_load_data_roundtrip": "FAILED"
+ },
+ "tail": "PASSED test_fraud_detection_pipeline.py::test_invalid_test_size_raises\nPASSED test_fraud_detection_pipeline.py::test_train_model\nPASSED test_fraud_detection_pipeline.py::test_train_model_empty_raises\nPASSED test_fraud_detection_pipeline.py::test_predict_before_training_raises\nPASSED test_fraud_detection_pipeline.py::test_evaluate_model\nPASSED test_fraud_detection_pipeline.py::test_save_and_load_model_preserves_predictions\nPASSED test_fraud_detection_pipeline.py::test_save_model_before_training_raises\nPASSED test_fraud_detection_pipeline.py::test_load_model_missing_file_raises\nPASSED test_fraud_detection_pipeline.py::test_run_end_to_end\nPASSED test_fraud_detection_pipeline.py::test_main_cli\nFAILED test_fraud_detection_pipeline.py::test_load_data_roundtrip - Assertion...\n1 failed, 18 passed in 7.95s"
+}

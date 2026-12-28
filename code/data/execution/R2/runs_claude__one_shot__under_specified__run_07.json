@@ -1,0 +1,11 @@
+{
+ "id": "runs_claude/one_shot__under_specified/run_07",
+ "category": "collection_missing_package",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 18.6,
+ "outcomes": {
+  "tests/test_fraud_detection_pipeline.py": "ERROR"
+ },
+ "tail": "Traceback:\nC:\\Program Files\\Odoo 16.0.20230507\\python\\lib\\importlib\\__init__.py:127: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests\\test_fraud_detection_pipeline.py:21: in <module>\n    from pipeline.fraud_detection_pipeline import FraudDetectionPipeline\npipeline\\fraud_detection_pipeline.py:27: in <module>\n    from evidently.report import Report\nE   ModuleNotFoundError: No module named 'evidently'\n=========================== short test summary info ===========================\nERROR tests/test_fraud_detection_pipeline.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 16.06s"
+}

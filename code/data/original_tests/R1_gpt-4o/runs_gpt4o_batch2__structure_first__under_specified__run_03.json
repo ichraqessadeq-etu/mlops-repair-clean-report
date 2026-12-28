@@ -1,0 +1,19 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_03",
+ "category": "some_fail",
+ "n_tests": 9,
+ "n_passed": 2,
+ "seconds": 2.9,
+ "outcomes": {
+  "tests/test_pipeline.py::test_generate_report": "PASSED",
+  "tests/test_pipeline.py::test_deploy_model": "PASSED",
+  "tests/test_pipeline.py::test_load_data": "FAILED",
+  "tests/test_pipeline.py::test_clean_data": "FAILED",
+  "tests/test_pipeline.py::test_transform_data": "FAILED",
+  "tests/test_pipeline.py::test_split_data": "FAILED",
+  "tests/test_pipeline.py::test_train_model": "FAILED",
+  "tests/test_pipeline.py::test_evaluate_model": "FAILED",
+  "tests/test_pipeline.py::test_save_model": "FAILED"
+ },
+ "tail": "=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_generate_report\nPASSED tests/test_pipeline.py::test_deploy_model\nFAILED tests/test_pipeline.py::test_load_data - assert None is not None\nFAILED tests/test_pipeline.py::test_clean_data - AttributeError: 'NoneType' o...\nFAILED tests/test_pipeline.py::test_transform_data - AttributeError: 'NoneTyp...\nFAILED tests/test_pipeline.py::test_split_data - TypeError: cannot unpack non...\nFAILED tests/test_pipeline.py::test_train_model - TypeError: cannot unpack no...\nFAILED tests/test_pipeline.py::test_evaluate_model - TypeError: cannot unpack...\nFAILED tests/test_pipeline.py::test_save_model - AssertionError: assert False\n7 failed, 2 passed in 1.83s"
+}

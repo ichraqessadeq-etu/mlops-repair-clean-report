@@ -1,0 +1,12 @@
+{
+ "id": "runs/structure_first__specified/run_14",
+ "category": "some_fail",
+ "n_tests": 2,
+ "n_passed": 0,
+ "seconds": 3.8,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "FAILED",
+  "tests/test_pipeline.py::test_preprocess_data": "FAILED"
+ },
+ "tail": "                    ioargs.mode,\n                    encoding=ioargs.encoding,\n                    errors=errors,\n>                   newline=\"\",\n                )\nE               FileNotFoundError: [Errno 2] No such file or directory: 'sample_data.csv'\n\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\pandas\\io\\common.py:707: FileNotFoundError\n=========================== short test summary info ===========================\nFAILED tests/test_pipeline.py::test_load_data - FileNotFoundError: [Errno 2] ...\nFAILED tests/test_pipeline.py::test_preprocess_data - FileNotFoundError: [Err...\n2 failed in 2.84s"
+}

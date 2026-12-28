@@ -1,0 +1,14 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_07",
+ "category": "some_fail",
+ "n_tests": 4,
+ "n_passed": 0,
+ "seconds": 4.8,
+ "outcomes": {
+  "project/tests/test_pipeline.py::test_load_data": "ERROR",
+  "project/tests/test_pipeline.py::test_check_imbalance": "ERROR",
+  "project/tests/test_pipeline.py::test_train_model": "ERROR",
+  "project/tests/test_pipeline.py::test_evaluate_model": "ERROR"
+ },
+ "tail": "        if mask.any():\n            if errors != \"ignore\":\n>               raise KeyError(f\"{labels[mask]} not found in axis\")\nE               KeyError: \"['target'] not found in axis\"\n\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\pandas\\core\\indexes\\base.py:6017: KeyError\n=========================== short test summary info ===========================\nERROR project/tests/test_pipeline.py::test_load_data - KeyError: \"['target'] ...\nERROR project/tests/test_pipeline.py::test_check_imbalance - KeyError: \"['tar...\nERROR project/tests/test_pipeline.py::test_train_model - KeyError: \"['target'...\nERROR project/tests/test_pipeline.py::test_evaluate_model - KeyError: \"['targ...\n4 errors in 3.85s"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_21",
+ "arm": "R1_gpt-4o",
+ "files": {
+  "fraud_detection/pipeline/__init__.py": "# This file can be empty or contain package-level imports if needed.\n# Adding imports to resolve module paths in tests\nfrom .data_loader import load_data\nfrom .model_trainer import train_model\nfrom .model_evaluator import evaluate_model\n",
+  "fraud_detection/tests/test_pipeline.py": "\nimport pytest\nfrom fraud_detection.pipeline import load_data, train_model, evaluate_model\nfrom sklearn.datasets import make_classification\nfrom sklearn.model_selection import train_test_split\nimport pandas as pd\n\ndef test_load_data():\n    \"\"\"Test data loading and preprocessing.\"\"\"\n    # Create a mock dataset\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    mock_data = pd.DataFrame(X, columns=[f'feature_{i}' for i in range(20)])\n    mock_data['target'] = y\n\n    # Save to a temporary CSV file\n    mock_data.to_csv('temp_data.csv', index=False)\n\n    # Test loading function\n    try:\n        X_loaded, y_loaded = load_data('temp_data.csv')\n        assert X_loaded.shape[0] == 100  # Check number of samples\n        assert y_loaded.shape[0] == 100  # Check target size\n    finally:\n        # Cleanup the temporary file\n        import os\n        os.remove('temp_data.csv')\n\ndef test_train_model():\n    \"\"\"Test model training.\"\"\"\n    # Create a mock dataset\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    X_train, _, y_train, _ = train_test_split(X, y, test_size=0.2, random_state=42)\n\n    # Train model\n    model = train_model(X_train, y_train)\n    \n    # Check if the model is a RandomForestClassifier instance\n    from sklearn.ensemble import RandomForestClassifier\n    assert isinstance(model, RandomForestClassifier)\n\ndef test_evaluate_model():\n    \"\"\"Test model evaluation.\"\"\"\n    # Create a mock dataset and split\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\n    # Train and evaluate model\n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n    \n    # Verify metrics\n    assert 'accuracy' in metrics\n    assert 'f1_score' in metrics\n    assert 0 <= metrics['accuracy'] <= 1\n    assert 0 <= metrics['f1_score'] <= 1\n"
+ },
+ "findings": [],
+ "stats": {
+  "statements": 37,
+  "tests": 3,
+  "asserts": 7
+ },
+ "changed": true,
+ "rounds": 2,
+ "usd": 0.01695,
+ "log": [
+  {
+   "round": 1,
+   "prompt_tokens": 1417,
+   "completion_tokens": 554,
+   "truncated": false,
+   "snapshot": "gpt-4o-2024-08-06",
+   "answer": "```python\n# fraud_detection/pipeline/__init__.py\n# This file can be empty or contain package-level imports if needed.\n```\n\n```python\n# fraud_detection/tests/test_pipeline.py\n\nimport pytest\nfrom fraud_detection.pipeline.data_loader import load_data\nfrom fraud_detection.pipeline.model_trainer import train_model\nfrom fraud_detection.pipeline.model_evaluator import evaluate_model\nfrom sklearn.datasets import make_classification\nfrom sklearn.model_selection import train_test_split\nimport pandas as pd\n\ndef test_load_data():\n    \"\"\"Test data loading and preprocessing.\"\"\"\n    # Create a mock dataset\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    mock_data = pd.DataFrame(X, columns=[f'feature_{i}' for i in range(20)])\n    mock_data['target'] = y\n\n    # Save to a temporary CSV file\n    mock_data.to_csv('temp_data.csv', index=False)\n\n    # Test loading function\n    try:\n        X_loaded, y_loaded = load_data('temp_data.csv')\n        assert X_loaded.shape[0] == 100  # Check number of samples\n        assert y_loaded.shape[0] == 100  # Check target size\n    finally:\n        # Cleanup the temporary file\n        import os\n        os.remove('temp_data.csv')\n\ndef test_train_model():\n    \"\"\"Test model training.\"\"\"\n    # Create a mock dataset\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    X_train, _, y_train, _ = train_test_split(X, y, test_size=0.2, random_state=42)\n\n    # Train model\n    model = train_model(X_train, y_train)\n    \n    # Check if the model is a RandomForestClassifier instance\n    from sklearn.ensemble import RandomForestClassifier\n    assert isinstance(model, RandomForestClassifier)\n\ndef test_evaluate_model():\n    \"\"\"Test model evaluation.\"\"\"\n    # Create a mock dataset and split\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\n    # Train and evaluate model\n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n    \n    # Verify metrics\n    assert 'accuracy' in metrics\n    assert 'f1_score' in metrics\n    assert 0 <= metrics['accuracy'] <= 1\n    assert 0 <= metrics['f1_score'] <= 1\n```",
+   "blocks_without_name": 0,
+   "left": 3
+  },
+  {
+   "round": 2,
+   "prompt_tokens": 861,
+   "completion_tokens": 572,
+   "truncated": false,
+   "snapshot": "gpt-4o-2024-08-06",
+   "answer": "```python\n# fraud_detection/pipeline/__init__.py\n# This file can be empty or contain package-level imports if needed.\n# Adding imports to resolve module paths in tests\nfrom .data_loader import load_data\nfrom .model_trainer import train_model\nfrom .model_evaluator import evaluate_model\n```\n\n```python\n# fraud_detection/tests/test_pipeline.py\n\nimport pytest\nfrom fraud_detection.pipeline import load_data, train_model, evaluate_model\nfrom sklearn.datasets import make_classification\nfrom sklearn.model_selection import train_test_split\nimport pandas as pd\n\ndef test_load_data():\n    \"\"\"Test data loading and preprocessing.\"\"\"\n    # Create a mock dataset\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    mock_data = pd.DataFrame(X, columns=[f'feature_{i}' for i in range(20)])\n    mock_data['target'] = y\n\n    # Save to a temporary CSV file\n    mock_data.to_csv('temp_data.csv', index=False)\n\n    # Test loading function\n    try:\n        X_loaded, y_loaded = load_data('temp_data.csv')\n        assert X_loaded.shape[0] == 100  # Check number of samples\n        assert y_loaded.shape[0] == 100  # Check target size\n    finally:\n        # Cleanup the temporary file\n        import os\n        os.remove('temp_data.csv')\n\ndef test_train_model():\n    \"\"\"Test model training.\"\"\"\n    # Create a mock dataset\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    X_train, _, y_train, _ = train_test_split(X, y, test_size=0.2, random_state=42)\n\n    # Train model\n    model = train_model(X_train, y_train)\n    \n    # Check if the model is a RandomForestClassifier instance\n    from sklearn.ensemble import RandomForestClassifier\n    assert isinstance(model, RandomForestClassifier)\n\ndef test_evaluate_model():\n    \"\"\"Test model evaluation.\"\"\"\n    # Create a mock dataset and split\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\n    # Train and evaluate model\n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n    \n    # Verify metrics\n    assert 'accuracy' in metrics\n    assert 'f1_score' in metrics\n    assert 0 <= metrics['accuracy'] <= 1\n    assert 0 <= metrics['f1_score'] <= 1\n```",
+   "blocks_without_name": 0,
+   "left": 0
+  }
+ ]
+}

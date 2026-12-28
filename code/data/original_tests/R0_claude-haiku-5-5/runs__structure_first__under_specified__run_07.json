@@ -1,0 +1,15 @@
+{
+ "id": "runs/structure_first__under_specified/run_07",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 3,
+ "seconds": 11.1,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "tests/test_pipeline.py::test_preprocess_data": "FAILED",
+  "tests/test_pipeline.py::test_deploy_model": "FAILED"
+ },
+ "tail": "  File \"C:\\Users\\user\\AppData\\Local\\Temp\\icais_ext_30944\\R0_claude-haiku-5-5_orig\\runs__structure_first__under_specified__run_07\\tests\\test_pipeline.py\", line 56, in <lambda>\n    mp.setattr(joblib, 'dump', lambda m, f: joblib.dump(m, file_path))\n  [Previous line repeated 956 more times]\nRecursionError: maximum recursion depth exceeded\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_evaluate_model\nFAILED tests/test_pipeline.py::test_preprocess_data - assert 3 == 2\nFAILED tests/test_pipeline.py::test_deploy_model - RecursionError: maximum re...\n2 failed, 3 passed in 8.63s"
+}

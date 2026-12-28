@@ -1,0 +1,16 @@
+{
+ "id": "runs/structure_first__under_specified/run_13",
+ "category": "all_pass",
+ "n_tests": 6,
+ "n_passed": 6,
+ "seconds": 9.6,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_clean_data": "PASSED",
+  "test_pipeline.py::test_generate_features": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_deploy_model": "PASSED"
+ },
+ "tail": "Model accuracy: 0.75\n______________________________ test_deploy_model ______________________________\n---------------------------- Captured stdout call -----------------------------\nModel deployed to C:\\Users\\user\\AppData\\Local\\Temp\\pytest-of-user\\pytest-499\\test_deploy_model0\\model.joblib\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_clean_data\nPASSED test_pipeline.py::test_generate_features\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_deploy_model\n6 passed in 7.16s"
+}

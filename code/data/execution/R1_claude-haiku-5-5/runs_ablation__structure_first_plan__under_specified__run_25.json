@@ -1,0 +1,18 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_25",
+ "category": "some_fail",
+ "n_tests": 8,
+ "n_passed": 3,
+ "seconds": 4.6,
+ "outcomes": {
+  "tests/test_data_preprocessing.py::test_load_data": "PASSED",
+  "tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "tests/test_data_preprocessing.py::test_split_data": "PASSED",
+  "tests/test_model_evaluation.py::test_evaluate_model": "ERROR",
+  "tests/test_model_inference.py::test_load_model": "ERROR",
+  "tests/test_model_inference.py::test_make_predictions": "ERROR",
+  "tests/test_model_training.py::test_train_model": "ERROR",
+  "tests/test_model_training.py::test_save_model": "ERROR"
+ },
+ "tail": "C:\\Users\\user\\AppData\\Local\\Temp\\icais_ext_26688\\R1_claude-haiku-5-5\\runs_ablation__structure_first_plan__under_specified__run_25\\tests\\test_model_training.py:14\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_data_preprocessing.py::test_load_data\nPASSED tests/test_data_preprocessing.py::test_clean_data\nPASSED tests/test_data_preprocessing.py::test_split_data\nERROR tests/test_model_evaluation.py::test_evaluate_model\nERROR tests/test_model_inference.py::test_load_model\nERROR tests/test_model_inference.py::test_make_predictions\nERROR tests/test_model_training.py::test_train_model\nERROR tests/test_model_training.py::test_save_model\n3 passed, 5 errors in 3.17s"
+}

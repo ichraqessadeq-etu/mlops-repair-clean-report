@@ -1,0 +1,13 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_30",
+ "category": "some_fail",
+ "n_tests": 3,
+ "n_passed": 2,
+ "seconds": 12.4,
+ "outcomes": {
+  "fraud_detection/tests/test_pipeline.py::test_train_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "                \"The test_size = %d should be greater or \"\n>               \"equal to the number of classes = %d\" % (n_test, n_classes)\n            )\nE           ValueError: The test_size = 1 should be greater or equal to the number of classes = 2\n\n..\\..\\..\\..\\..\\Roaming\\Python\\Python37\\site-packages\\sklearn\\model_selection\\_split.py:1955: ValueError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_pipeline.py::test_train_model\nPASSED fraud_detection/tests/test_pipeline.py::test_evaluate_model\nFAILED fraud_detection/tests/test_pipeline.py::test_load_data - ValueError: T...\n1 failed, 2 passed in 10.55s"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_23",
+ "category": "some_fail",
+ "n_tests": 4,
+ "n_passed": 3,
+ "seconds": 8.5,
+ "outcomes": {
+  "fraud_detection/tests/test_pipeline.py::test_load_data": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_train_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_detect_concept_drift": "FAILED"
+ },
+ "tail": "        X_ref, _ = make_classification(n_samples=100, n_features=20, random_state=42)\n>       reference_stats = X_ref.mean().to_dict()\nE       AttributeError: 'numpy.float64' object has no attribute 'to_dict'\n\nfraud_detection\\tests\\test_pipeline.py:54: AttributeError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_pipeline.py::test_load_data\nPASSED fraud_detection/tests/test_pipeline.py::test_train_model\nPASSED fraud_detection/tests/test_pipeline.py::test_evaluate_model\nFAILED fraud_detection/tests/test_pipeline.py::test_detect_concept_drift - At...\n1 failed, 3 passed in 7.20s"
+}

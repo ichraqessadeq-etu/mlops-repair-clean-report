@@ -1,0 +1,45 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_20",
+ "arm": "R2",
+ "files": {
+  "data/load_data.py": "# data/load_data.py\n\nimport pandas as pd\n\ndef load_dataset(path: str):\n    \"\"\"Load the dataset from the specified path.\"\"\"\n    return pd.read_csv(path)\n\n# model/train.py\n\nfrom sklearn.ensemble import RandomForestClassifier\nimport joblib\n\ndef train_model(X_train, y_train):\n    \"\"\"Train a RandomForestClassifier model.\"\"\"\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\ndef save_model(model, path: str):\n    \"\"\"Save the trained model to the specified path.\"\"\"\n    joblib.dump(model, path)\n\n# model/evaluate.py\n\nfrom sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score\n\ndef evaluate_model(model, X_test, y_test):\n    \"\"\"Evaluate the model on the test dataset.\"\"\"\n    y_pred = model.predict(X_test)\n    return compute_metrics(y_test, y_pred)\n\ndef compute_metrics(y_true, y_pred):\n    \"\"\"Compute evaluation metrics.\"\"\"\n    metrics = {\n        'accuracy': accuracy_score(y_true, y_pred),\n        'precision': precision_score(y_true, y_pred),\n        'recall': recall_score(y_true, y_pred),\n        'f1_score': f1_score(y_true, y_pred)\n    }\n    return metrics\n\n# model/detect_drift.py\n\nimport numpy as np\nfrom sklearn.metrics import accuracy_score\n\ndef detect_concept_drift(X_train, y_train, X_new, y_new):\n    \"\"\"Detect concept drift between the training and new data.\"\"\"\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    accuracy_train = accuracy_score(y_train, model.predict(X_train))\n    accuracy_new = accuracy_score(y_new, model.predict(X_new))\n\n    drift_detected = np.abs(accuracy_train - accuracy_new) > 0.05\n    return drift_detected\n\n# model/log_to_mlflow.py\n\nimport mlflow\n\ndef log_experiment(params, metrics, model, run_name=\"FraudDetection\"):\n    \"\"\"Log the experiment to MLflow.\"\"\"\n    with mlflow.start_run(run_name=run_name):\n        mlflow.log_params(params)\n        mlflow.log_metrics(metrics)\n        mlflow.sklearn.log_model(model, \"model\")\n\n# tests/test_pipeline.py\n\nimport pytest\nfrom data.load_data import load_dataset\nfrom model.train import train_model\nfrom model.evaluate import evaluate_model\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.datasets import make_classification\n\ndef test_load_dataset():\n    \"\"\"Test the data loading function.\"\"\"\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    df = pd.DataFrame(X)\n    path = \"test_data.csv\"\n    df.to_csv(path, index=False)\n    loaded_data = load_dataset(path)\n    assert not loaded_data.empty\n\ndef test_train_model():\n    \"\"\"Test the model training function.\"\"\"\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    model = train_model(X, y)\n    assert model is not None\n\ndef test_evaluate_model():\n    \"\"\"Test the model evaluation function.\"\"\"\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n    assert 'accuracy' in metrics and metrics['accuracy'] >= 0\n",
+  "tests/test_pipeline.py": "# tests/test_pipeline.py\n\nimport pytest\nimport pandas as pd\nfrom data.load_data import load_dataset\nfrom model.train import train_model\nfrom model.evaluate import evaluate_model\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.datasets import make_classification\nfrom sklearn.metrics import accuracy_score\n\ndef test_load_dataset():\n    \"\"\"Test the data loading function.\"\"\"\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    df = pd.DataFrame(X)\n    path = \"test_data.csv\"\n    df.to_csv(path, index=False)\n    loaded_data = load_dataset(path)\n    assert not loaded_data.empty\n    assert loaded_data.shape[0] == 100\n    assert loaded_data.shape[1] == 20\n\ndef test_train_model():\n    \"\"\"Test the model training function.\"\"\"\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    model = train_model(X, y)\n    assert model is not None\n    assert hasattr(model, \"predict\")\n\ndef test_evaluate_model():\n    \"\"\"Test the model evaluation function.\"\"\"\n    X, y = make_classification(n_samples=100, n_features=20, random_state=42)\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n    assert 'accuracy' in metrics and metrics['accuracy'] >= 0\n    assert 'precision' in metrics\n    assert 'recall' in metrics\n    assert 'f1_score' in metrics\n\ndef test_concept_drift_detection():\n    \"\"\"Test the concept drift detection function.\"\"\"\n    X_train, y_train = make_classification(n_samples=100, n_features=20, random_state=42)\n    X_new, y_new = make_classification(n_samples=100, n_features=20, random_state=24)\n    drift_detected = detect_concept_drift(X_train, y_train, X_new, y_new)\n    assert isinstance(drift_detected, bool)\n"
+ },
+ "findings": [
+  {
+   "file": "data/load_data.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "model.train",
+   "line": 73
+  },
+  {
+   "file": "data/load_data.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "model.evaluate",
+   "line": 74
+  },
+  {
+   "file": "tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "model.train",
+   "line": 6
+  },
+  {
+   "file": "tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "model.evaluate",
+   "line": 7
+  }
+ ],
+ "stats": {
+  "statements": 106,
+  "functions": 7,
+  "tests": 7,
+  "asserts": 13
+ },
+ "changed": false
+}

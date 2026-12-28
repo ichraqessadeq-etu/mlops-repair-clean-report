@@ -1,0 +1,17 @@
+{
+ "id": "runs_ablation/one_shot_seed__specified/run_30",
+ "category": "all_pass",
+ "n_tests": 7,
+ "n_passed": 7,
+ "seconds": 18.0,
+ "outcomes": {
+  "test_pipeline.py::test_load_data_reads_csv": "PASSED",
+  "test_pipeline.py::test_load_data_requires_target_column": "PASSED",
+  "test_pipeline.py::test_preprocess_data_returns_non_empty_splits": "PASSED",
+  "test_pipeline.py::test_preprocess_data_balances_training_set_only": "PASSED",
+  "test_pipeline.py::test_train_model_returns_fitted_classifier": "PASSED",
+  "test_pipeline.py::test_evaluate_model_returns_report_and_matrix": "PASSED",
+  "test_pipeline.py::test_log_experiment_runs_locally": "PASSED"
+ },
+ "tail": "______________________ test_log_experiment_runs_locally _______________________\n---------------------------- Captured stderr call -----------------------------\n2026/12/27 18:09:50 INFO mlflow.tracking.fluent: Experiment with name 'test_experiment' does not exist. Creating a new experiment.\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data_reads_csv\nPASSED test_pipeline.py::test_load_data_requires_target_column\nPASSED test_pipeline.py::test_preprocess_data_returns_non_empty_splits\nPASSED test_pipeline.py::test_preprocess_data_balances_training_set_only\nPASSED test_pipeline.py::test_train_model_returns_fitted_classifier\nPASSED test_pipeline.py::test_evaluate_model_returns_report_and_matrix\nPASSED test_pipeline.py::test_log_experiment_runs_locally\n7 passed in 16.83s"
+}

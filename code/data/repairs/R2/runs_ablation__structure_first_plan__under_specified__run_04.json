@@ -1,0 +1,38 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_04",
+ "arm": "R2",
+ "files": {
+  "pipeline/data_preprocessing.py": "import pandas as pd\nfrom typing import Tuple, Any, Dict\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score, precision_score, recall_score\nimport joblib\n\n# data_preprocessing.py\n\ndef load_data(file_path: str) -> pd.DataFrame:\n    \"\"\"Load data from a file into a DataFrame.\"\"\"\n    try:\n        df = pd.read_csv(file_path)\n        return df\n    except Exception as e:\n        raise RuntimeError(f\"Failed to load data from {file_path}: {e}\")\n\ndef clean_data(df: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Clean the input DataFrame.\"\"\"\n    df = df.dropna()  # Example cleaning step\n    df = df.drop_duplicates()  # Remove duplicates\n    return df\n\ndef feature_engineering(df: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Perform feature engineering on the DataFrame.\"\"\"\n    # Here is where you'd create or transform features\n    df['new_feature'] = df['existing_feature1'] * df['existing_feature2']\n    return df\n\n# model_training.py\n\ndef split_data(df: pd.DataFrame, test_size: float = 0.2, random_state: int = 42) -> Tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:\n    \"\"\"Split the data into training and testing sets.\"\"\"\n    X = df.drop(columns='target')\n    y = df['target']\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=test_size, random_state=random_state)\n    return X_train, X_test, y_train, y_test\n\ndef train_model(X_train: pd.DataFrame, y_train: pd.Series) -> Any:\n    \"\"\"Train the fraud detection model.\"\"\"\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\n# model_evaluation.py\n\ndef evaluate_model(model: Any, X_test: pd.DataFrame, y_test: pd.Series) -> Dict[str, float]:\n    \"\"\"Evaluate the model and return performance metrics.\"\"\"\n    y_pred = model.predict(X_test)\n    metrics = {\n        'accuracy': accuracy_score(y_test, y_pred),\n        'precision': precision_score(y_test, y_pred, average='binary'),\n        'recall': recall_score(y_test, y_pred, average='binary')\n    }\n    return metrics\n\n# model_deployment.py\n\ndef save_model(model: Any, file_path: str) -> None:\n    \"\"\"Save the trained model to a file.\"\"\"\n    joblib.dump(model, file_path)\n\ndef load_model(file_path: str) -> Any:\n    \"\"\"Load the model from a file.\"\"\"\n    return joblib.load(file_path)\n\ndef deploy_model(model: Any) -> None:\n    \"\"\"Deploy the model to the production environment.\"\"\"\n    # This is a placeholder for actual deployment logic\n    print(\"Model is deployed to production.\")\n\n",
+  "test_pipeline.py": "import pytest\nimport pandas as pd\nfrom pipeline.data_preprocessing import load_data, clean_data, feature_engineering\nfrom pipeline.model_training import split_data, train_model\nfrom pipeline.model_evaluation import evaluate_model\nfrom pipeline.model_deployment import save_model, load_model, deploy_model\nfrom sklearn.ensemble import RandomForestClassifier\nimport os\n\n# Sample DataFrame for testing\nsample_data = {\n    'existing_feature1': [1, 2, 3, 4, 5],\n    'existing_feature2': [5, 4, 3, 2, 1],\n    'target': [0, 1, 0, 1, 0]\n}\ndf = pd.DataFrame(sample_data)\n\n# Test data_preprocessing.py\n\ndef test_load_data(monkeypatch):\n    \"\"\"Test the load_data function.\"\"\"\n    def mock_read_csv(file_path):\n        return df\n\n    monkeypatch.setattr(pd, \"read_csv\", mock_read_csv)\n    result = load_data(\"dummy_path\")\n    pd.testing.assert_frame_equal(result, df)\n\ndef test_clean_data():\n    \"\"\"Test the clean_data function.\"\"\"\n    df_with_na = df.copy()\n    df_with_na.loc[0, 'existing_feature1'] = None\n    cleaned_df = clean_data(df_with_na)\n    assert cleaned_df.isnull().sum().sum() == 0\n\ndef test_feature_engineering():\n    \"\"\"Test the feature_engineering function.\"\"\"\n    engineered_df = feature_engineering(df)\n    assert 'new_feature' in engineered_df.columns\n    assert all(engineered_df['new_feature'] == df['existing_feature1'] * df['existing_feature2'])\n\n# Test model_training.py\n\ndef test_split_data():\n    \"\"\"Test the split_data function.\"\"\"\n    X_train, X_test, y_train, y_test = split_data(df)\n    assert len(X_train) + len(X_test) == len(df)\n    assert len(y_train) + len(y_test) == len(df)\n\ndef test_train_model():\n    \"\"\"Test the train_model function.\"\"\"\n    X_train, _, y_train, _ = split_data(df)\n    model = train_model(X_train, y_train)\n    assert isinstance(model, RandomForestClassifier)\n\n# Test model_evaluation.py\n\ndef test_evaluate_model():\n    \"\"\"Test the evaluate_model function.\"\"\"\n    X_train, X_test, y_train, y_test = split_data(df)\n    model = train_model(X_train, y_train)\n    metrics = evaluate_model(model, X_test, y_test)\n    assert 'accuracy' in metrics\n    assert 'precision' in metrics\n    assert 'recall' in metrics\n\n# Test model_deployment.py\n\ndef test_save_model(tmp_path):\n    \"\"\"Test the save_model function.\"\"\"\n    model = RandomForestClassifier(random_state=42)\n    file_path = tmp_path / \"model.joblib\"\n    save_model(model, str(file_path))\n    assert file_path.exists()\n\ndef test_load_model(tmp_path):\n    \"\"\"Test the load_model function.\"\"\"\n    model = RandomForestClassifier(random_state=42)\n    file_path = tmp_path / \"model.joblib\"\n    save_model(model, str(file_path))\n    loaded_model = load_model(str(file_path))\n    assert isinstance(loaded_model, RandomForestClassifier)\n\ndef test_deploy_model(capsys):\n    \"\"\"Test the deploy_model function.\"\"\"\n    model = RandomForestClassifier(random_state=42)\n    deploy_model(model)\n    captured = capsys.readouterr()\n    assert \"Model is deployed to production.\" in captured.out\n"
+ },
+ "findings": [
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.model_training",
+   "line": 4
+  },
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.model_evaluation",
+   "line": 5
+  },
+  {
+   "file": "test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "pipeline.model_deployment",
+   "line": 6
+  }
+ ],
+ "stats": {
+  "statements": 111,
+  "functions": 10,
+  "tests": 9,
+  "asserts": 13
+ },
+ "changed": true
+}

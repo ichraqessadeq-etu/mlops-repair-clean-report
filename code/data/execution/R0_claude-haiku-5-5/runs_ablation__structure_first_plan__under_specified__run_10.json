@@ -1,0 +1,29 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_10",
+ "category": "all_pass",
+ "n_tests": 19,
+ "n_passed": 19,
+ "seconds": 4.0,
+ "outcomes": {
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_load_data": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_clean_data_does_not_modify_input": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_split_data": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_split_data_stratified_preserves_classes": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_split_data_invalid_test_size": "PASSED",
+  "fraud_detection_pipeline/tests/test_data_preprocessing.py::test_split_data_missing_stratify_column": "PASSED",
+  "fraud_detection_pipeline/tests/test_feature_engineering.py::test_generate_features": "PASSED",
+  "fraud_detection_pipeline/tests/test_feature_engineering.py::test_generate_features_does_not_modify_input": "PASSED",
+  "fraud_detection_pipeline/tests/test_feature_engineering.py::test_generate_features_missing_column": "PASSED",
+  "fraud_detection_pipeline/tests/test_feature_engineering.py::test_select_features": "PASSED",
+  "fraud_detection_pipeline/tests/test_feature_engineering.py::test_select_features_custom_columns": "PASSED",
+  "fraud_detection_pipeline/tests/test_feature_engineering.py::test_select_features_missing_columns": "PASSED",
+  "fraud_detection_pipeline/tests/test_model_evaluation.py::test_evaluate_model": "PASSED",
+  "fraud_detection_pipeline/tests/test_model_evaluation.py::test_log_metrics": "PASSED",
+  "fraud_detection_pipeline/tests/test_model_training.py::test_train_model": "PASSED",
+  "fraud_detection_pipeline/tests/test_model_training.py::test_train_model_length_mismatch": "PASSED",
+  "fraud_detection_pipeline/tests/test_model_training.py::test_save_model": "PASSED",
+  "fraud_detection_pipeline/tests/test_model_training.py::test_save_model_creates_parent_directories": "PASSED"
+ },
+ "tail": "PASSED fraud_detection_pipeline/tests/test_feature_engineering.py::test_generate_features_does_not_modify_input\nPASSED fraud_detection_pipeline/tests/test_feature_engineering.py::test_generate_features_missing_column\nPASSED fraud_detection_pipeline/tests/test_feature_engineering.py::test_select_features\nPASSED fraud_detection_pipeline/tests/test_feature_engineering.py::test_select_features_custom_columns\nPASSED fraud_detection_pipeline/tests/test_feature_engineering.py::test_select_features_missing_columns\nPASSED fraud_detection_pipeline/tests/test_model_evaluation.py::test_evaluate_model\nPASSED fraud_detection_pipeline/tests/test_model_evaluation.py::test_log_metrics\nPASSED fraud_detection_pipeline/tests/test_model_training.py::test_train_model\nPASSED fraud_detection_pipeline/tests/test_model_training.py::test_train_model_length_mismatch\nPASSED fraud_detection_pipeline/tests/test_model_training.py::test_save_model\nPASSED fraud_detection_pipeline/tests/test_model_training.py::test_save_model_creates_parent_directories\n19 passed in 2.90s"
+}

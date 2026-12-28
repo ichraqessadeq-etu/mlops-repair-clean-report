@@ -1,0 +1,31 @@
+{
+ "id": "runs/one_shot__under_specified/run_03",
+ "arm": "R1_claude-haiku-5-5",
+ "files": {
+  "fraud_detection_pipeline.py": "# fraud_detection_pipeline.py\n\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\nimport joblib\n\ndef load_data(file_path):\n    return pd.read_csv(file_path)\n\ndef preprocess_data(df):\n    # Example preprocessing step\n    df = df.dropna()\n    return df\n\ndef train_model(X_train, y_train):\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\ndef evaluate_model(model, X_test, y_test):\n    predictions = model.predict(X_test)\n    return accuracy_score(y_test, predictions)\n\ndef save_model(model, file_path):\n    joblib.dump(model, file_path)\n\ndef run_pipeline(data_path, model_path):\n    df = load_data(data_path)\n    df = preprocess_data(df)\n    X = df.drop('target', axis=1)\n    y = df['target']\n    \n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    \n    model = train_model(X_train, y_train)\n    accuracy = evaluate_model(model, X_test, y_test)\n    print(f'Model accuracy: {accuracy}')\n    \n    save_model(model, model_path)\n\nif __name__ == '__main__':\n    run_pipeline('data/fraud_data.csv', 'models/fraud_model.pkl')\n",
+  "test_fraud_detection_pipeline.py": "# test_fraud_detection_pipeline.py\n\nimport pytest\nfrom fraud_detection_pipeline import load_data, preprocess_data, train_model, evaluate_model\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\n\ndef test_load_data():\n    df = load_data('data/fraud_data.csv')\n    assert isinstance(df, pd.DataFrame)\n\ndef test_preprocess_data():\n    df = pd.DataFrame({'feature1': [1, 2, 3], 'target': [0, 1, None]})\n    df = preprocess_data(df)\n    assert df.isnull().sum().sum() == 0\n\ndef test_train_model():\n    X = pd.DataFrame({'feature1': [1, 2, 3], 'feature2': [4, 5, 6]})\n    y = pd.Series([0, 1, 0])\n    model = train_model(X, y)\n    assert isinstance(model, RandomForestClassifier)\n\ndef test_evaluate_model():\n    model = RandomForestClassifier(random_state=42)\n    model.fit(pd.DataFrame({'feature1': [1, 2, 3]}), pd.Series([0, 1, 0]))\n    accuracy = evaluate_model(model, pd.DataFrame({'feature1': [1, 2, 3]}), pd.Series([0, 1, 0]))\n    assert isinstance(accuracy, float)\n"
+ },
+ "findings": [],
+ "stats": {
+  "statements": 52,
+  "functions": 6,
+  "tests": 4,
+  "asserts": 4
+ },
+ "changed": true,
+ "rounds": 1,
+ "usd": 0.00056,
+ "log": [
+  {
+   "round": 1,
+   "prompt_tokens": 1378,
+   "completion_tokens": 845,
+   "truncated": false,
+   "stop_reason": "end_turn",
+   "snapshot": "claude-haiku-5-5",
+   "answer": "```python\n# test_fraud_detection_pipeline.py\n# test_fraud_detection_pipeline.py\n\nimport pytest\nfrom fraud_detection_pipeline import load_data, preprocess_data, train_model, evaluate_model\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\n\ndef test_load_data():\n    df = load_data('data/fraud_data.csv')\n    assert isinstance(df, pd.DataFrame)\n\ndef test_preprocess_data():\n    df = pd.DataFrame({'feature1': [1, 2, 3], 'target': [0, 1, None]})\n    df = preprocess_data(df)\n    assert df.isnull().sum().sum() == 0\n\ndef test_train_model():\n    X = pd.DataFrame({'feature1': [1, 2, 3], 'feature2': [4, 5, 6]})\n    y = pd.Series([0, 1, 0])\n    model = train_model(X, y)\n    assert isinstance(model, RandomForestClassifier)\n\ndef test_evaluate_model():\n    model = RandomForestClassifier(random_state=42)\n    model.fit(pd.DataFrame({'feature1': [1, 2, 3]}), pd.Series([0, 1, 0]))\n    accuracy = evaluate_model(model, pd.DataFrame({'feature1': [1, 2, 3]}), pd.Series([0, 1, 0]))\n    assert isinstance(accuracy, float)\n```",
+   "blocks_without_name": 0,
+   "left": 0
+  }
+ ]
+}

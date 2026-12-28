@@ -1,0 +1,13 @@
+{
+ "id": "runs_ablation/one_shot_seed__specified/run_09",
+ "category": "some_fail",
+ "n_tests": 3,
+ "n_passed": 0,
+ "seconds": 12.0,
+ "outcomes": {
+  "test_pipeline.py::test_preprocess_data": "ERROR",
+  "test_pipeline.py::test_train_model": "ERROR",
+  "test_pipeline.py::test_load_data": "FAILED"
+ },
+ "tail": "            except OSError as err: # timeout error\n>               raise URLError(err)\nE               urllib.error.URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1076)>\n\nC:\\Program Files\\Odoo 16.0.20230507\\python\\lib\\urllib\\request.py:1321: URLError\n------------------------------ Captured log call ------------------------------\nERROR    pipeline:pipeline.py:28 Failed to load data: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1076)>\n=========================== short test summary info ===========================\nERROR test_pipeline.py::test_preprocess_data - NameError: name 'np' is not de...\nERROR test_pipeline.py::test_train_model - NameError: name 'np' is not defined\nFAILED test_pipeline.py::test_load_data - urllib.error.URLError: <urlopen err...\n1 failed, 2 errors in 10.40s"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_15",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 3,
+ "seconds": 13.9,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data": "PASSED",
+  "tests/test_pipeline.py::test_train_model": "PASSED",
+  "tests/test_pipeline.py::test_run_pipeline": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model": "FAILED",
+  "tests/test_pipeline.py::test_detect_concept_drift": "FAILED"
+ },
+ "tail": "tests\\test_pipeline.py:49: AssertionError\n=================================== PASSES ====================================\n______________________________ test_run_pipeline ______________________________\n---------------------------- Captured stdout call -----------------------------\nWarning: Concept drift detected!\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data\nPASSED tests/test_pipeline.py::test_train_model\nPASSED tests/test_pipeline.py::test_run_pipeline\nFAILED tests/test_pipeline.py::test_evaluate_model - TypeError: argument of t...\nFAILED tests/test_pipeline.py::test_detect_concept_drift - assert True is True\n2 failed, 3 passed in 12.83s"
+}

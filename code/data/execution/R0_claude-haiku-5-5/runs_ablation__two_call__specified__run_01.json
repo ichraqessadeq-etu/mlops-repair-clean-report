@@ -1,0 +1,18 @@
+{
+ "id": "runs_ablation/two_call__specified/run_01",
+ "category": "all_pass",
+ "n_tests": 8,
+ "n_passed": 8,
+ "seconds": 16.3,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_missing_target_raises": "PASSED",
+  "test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data_missing_target_raises": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_log_to_mlflow": "PASSED"
+ },
+ "tail": "    newline=\"\",\nFileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-user\\\\pytest-373\\\\test_load_data_missing_file_ra0\\\\does_not_exist.csv'\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_load_data_missing_target_raises\nPASSED test_pipeline.py::test_load_data_missing_file_raises\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_preprocess_data_missing_target_raises\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_log_to_mlflow\n8 passed in 13.78s"
+}

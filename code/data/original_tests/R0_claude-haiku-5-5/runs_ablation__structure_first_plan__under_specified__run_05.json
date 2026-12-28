@@ -1,0 +1,19 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_05",
+ "category": "some_fail",
+ "n_tests": 9,
+ "n_passed": 5,
+ "seconds": 6.9,
+ "outcomes": {
+  "tests/test_data_preprocessing.py::test_load_data": "PASSED",
+  "tests/test_data_preprocessing.py::test_clean_data": "PASSED",
+  "tests/test_data_preprocessing.py::test_feature_engineering": "PASSED",
+  "tests/test_model_evaluation.py::test_generate_report": "PASSED",
+  "tests/test_model_training.py::test_save_model": "PASSED",
+  "tests/test_model_evaluation.py::test_load_model": "ERROR",
+  "tests/test_model_evaluation.py::test_evaluate_model": "ERROR",
+  "tests/test_model_training.py::test_split_data": "FAILED",
+  "tests/test_model_training.py::test_train_model": "FAILED"
+ },
+ "tail": "=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_data_preprocessing.py::test_load_data\nPASSED tests/test_data_preprocessing.py::test_clean_data\nPASSED tests/test_data_preprocessing.py::test_feature_engineering\nPASSED tests/test_model_evaluation.py::test_generate_report\nPASSED tests/test_model_training.py::test_save_model\nERROR tests/test_model_evaluation.py::test_load_model - NameError: name 'spli...\nERROR tests/test_model_evaluation.py::test_evaluate_model - NameError: name '...\nFAILED tests/test_model_training.py::test_split_data - ValueError: The test_s...\nFAILED tests/test_model_training.py::test_train_model - ValueError: The test_...\n2 failed, 5 passed, 2 errors in 5.18s"
+}

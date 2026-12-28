@@ -1,0 +1,9 @@
+{
+ "id": "runs_claude/one_shot__specified/run_08",
+ "category": "timeout",
+ "n_tests": 0,
+ "n_passed": 0,
+ "seconds": 600,
+ "outcomes": {},
+ "tail": ""
+}

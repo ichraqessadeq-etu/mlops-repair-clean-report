@@ -1,0 +1,25 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_17",
+ "category": "all_pass",
+ "n_tests": 15,
+ "n_passed": 15,
+ "seconds": 11.5,
+ "outcomes": {
+  "fraud_detection/tests/test_pipeline.py::test_load_data": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_clean_data": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_clean_data_does_not_mutate_input": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_clean_data_ignores_non_numeric_columns": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_feature_engineering": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_feature_engineering_missing_column": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_split_data": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_split_data_stratified": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_split_data_missing_target": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_train_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_save_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_save_model_creates_parent_directories": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_load_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_evaluate_model": "PASSED",
+  "fraud_detection/tests/test_pipeline.py::test_deploy_model": "PASSED"
+ },
+ "tail": "PASSED fraud_detection/tests/test_pipeline.py::test_feature_engineering\nPASSED fraud_detection/tests/test_pipeline.py::test_feature_engineering_missing_column\nPASSED fraud_detection/tests/test_pipeline.py::test_split_data\nPASSED fraud_detection/tests/test_pipeline.py::test_split_data_stratified\nPASSED fraud_detection/tests/test_pipeline.py::test_split_data_missing_target\nPASSED fraud_detection/tests/test_pipeline.py::test_train_model\nPASSED fraud_detection/tests/test_pipeline.py::test_save_model\nPASSED fraud_detection/tests/test_pipeline.py::test_save_model_creates_parent_directories\nPASSED fraud_detection/tests/test_pipeline.py::test_load_model\nPASSED fraud_detection/tests/test_pipeline.py::test_evaluate_model\nPASSED fraud_detection/tests/test_pipeline.py::test_deploy_model\n15 passed in 9.14s"
+}

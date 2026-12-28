@@ -1,0 +1,20 @@
+{
+ "id": "runs_ablation/two_call__specified/run_20",
+ "category": "all_pass",
+ "n_tests": 10,
+ "n_passed": 10,
+ "seconds": 35.5,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_load_data_missing_file": "PASSED",
+  "test_pipeline.py::test_preprocess_data": "PASSED",
+  "test_pipeline.py::test_preprocess_data_missing_target": "PASSED",
+  "test_pipeline.py::test_split_data_is_stratified": "PASSED",
+  "test_pipeline.py::test_upsample_minority_balances_classes": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model_returns_floats": "PASSED",
+  "test_pipeline.py::test_log_experiment": "PASSED",
+  "test_pipeline.py::test_run_pipeline_without_mlflow": "PASSED"
+ },
+ "tail": "=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_load_data_missing_file\nPASSED test_pipeline.py::test_preprocess_data\nPASSED test_pipeline.py::test_preprocess_data_missing_target\nPASSED test_pipeline.py::test_split_data_is_stratified\nPASSED test_pipeline.py::test_upsample_minority_balances_classes\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model_returns_floats\nPASSED test_pipeline.py::test_log_experiment\nPASSED test_pipeline.py::test_run_pipeline_without_mlflow\n10 passed in 32.73s"
+}

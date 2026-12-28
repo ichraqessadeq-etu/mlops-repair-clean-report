@@ -1,0 +1,17 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_04",
+ "category": "all_pass",
+ "n_tests": 7,
+ "n_passed": 7,
+ "seconds": 7.7,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data_returns_non_empty_splits": "PASSED",
+  "tests/test_pipeline.py::test_load_data_is_stratified": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_target_raises": "PASSED",
+  "tests/test_pipeline.py::test_train_model_returns_fitted_model": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model_returns_expected_metrics": "PASSED",
+  "tests/test_pipeline.py::test_flatten_metrics_handles_nested_dicts": "PASSED"
+ },
+ "tail": ".......                                                                  [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data_returns_non_empty_splits\nPASSED tests/test_pipeline.py::test_load_data_is_stratified\nPASSED tests/test_pipeline.py::test_load_data_missing_file_raises\nPASSED tests/test_pipeline.py::test_load_data_missing_target_raises\nPASSED tests/test_pipeline.py::test_train_model_returns_fitted_model\nPASSED tests/test_pipeline.py::test_evaluate_model_returns_expected_metrics\nPASSED tests/test_pipeline.py::test_flatten_metrics_handles_nested_dicts\n7 passed in 6.52s"
+}

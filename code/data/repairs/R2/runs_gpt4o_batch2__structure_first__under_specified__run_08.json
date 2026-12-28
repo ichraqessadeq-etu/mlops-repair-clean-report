@@ -1,0 +1,45 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_08",
+ "arm": "R2",
+ "files": {
+  "fraud_detection/pipeline/data_preprocessing.py": "# fraud_detection/pipeline/data_preprocessing.py\n\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndef load_data(file_path: str) -> pd.DataFrame:\n    \"\"\"Load data from a given file path.\"\"\"\n    try:\n        data = pd.read_csv(file_path)\n        return data\n    except Exception as e:\n        raise IOError(f\"Error loading data: {e}\")\n\ndef clean_data(data: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Clean the loaded data.\"\"\"\n    data = data.dropna()  # Example: Drop rows with missing values\n    # Add additional cleaning steps as necessary\n    return data\n\ndef split_data(data: pd.DataFrame, test_size: float = 0.2) -> tuple:\n    \"\"\"Split the data into training and testing sets.\"\"\"\n    X = data.drop(columns=['target'])\n    y = data['target']\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=test_size, random_state=42)\n    return X_train, X_test, y_train, y_test\n\n# fraud_detection/pipeline/model_training.py\n\nfrom sklearn.ensemble import RandomForestClassifier\nimport joblib\n\ndef train_model(training_data: tuple) -> RandomForestClassifier:\n    \"\"\"Train the fraud detection model.\"\"\"\n    X_train, _, y_train, _ = training_data\n    model = RandomForestClassifier(n_estimators=100, random_state=42)\n    model.fit(X_train, y_train)\n    return model\n\ndef save_model(model: RandomForestClassifier, file_path: str) -> None:\n    \"\"\"Save the trained model to a file.\"\"\"\n    joblib.dump(model, file_path)\n\n# fraud_detection/pipeline/model_evaluation.py\n\nfrom sklearn.metrics import classification_report\n\ndef evaluate_model(model: RandomForestClassifier, testing_data: tuple) -> dict:\n    \"\"\"Evaluate the model performance.\"\"\"\n    _, X_test, _, y_test = testing_data\n    predictions = model.predict(X_test)\n    metrics = classification_report(y_test, predictions, output_dict=True)\n    return metrics\n\ndef generate_report(metrics: dict) -> None:\n    \"\"\"Generate a performance report based on evaluation metrics.\"\"\"\n    report = classification_report(metrics)\n    print(report)\n\n# fraud_detection/pipeline/model_deployment.py\n\nimport requests\nimport joblib\n\ndef deploy_model(model_path: str, endpoint: str) -> None:\n    \"\"\"Deploy the trained model to a specified endpoint.\"\"\"\n    model = joblib.load(model_path)\n    # Example: Send model binary to a server endpoint\n    response = requests.post(endpoint, files={'model': open(model_path, 'rb')})\n    if response.status_code == 200:\n        print(\"Model successfully deployed.\")\n    else:\n        print(\"Model deployment failed.\")\n\n",
+  "tests/test_pipeline.py": "# tests/test_pipeline.py\n\nimport pytest\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom fraud_detection.pipeline.data_preprocessing import load_data, clean_data, split_data\nfrom fraud_detection.pipeline.model_training import train_model, save_model\nfrom fraud_detection.pipeline.model_evaluation import evaluate_model, generate_report\nfrom fraud_detection.pipeline.model_deployment import deploy_model\nimport os\n\n# Sample data for testing\n@pytest.fixture\ndef sample_data():\n    data = {\n        'feature1': [1, 2, 3, 4, 5],\n        'feature2': [5, 4, 3, 2, 1],\n        'target': [0, 1, 0, 1, 0]\n    }\n    return pd.DataFrame(data)\n\ndef test_load_data(tmp_path):\n    # Create a temporary CSV file\n    csv_file = tmp_path / \"data.csv\"\n    csv_file.write_text(\"feature1,feature2,target\\n1,5,0\\n2,4,1\\n3,3,0\\n4,2,1\\n5,1,0\\n\")\n    \n    # Test loading data\n    data = load_data(str(csv_file))\n    assert not data.empty\n    assert len(data) == 5\n\ndef test_clean_data(sample_data):\n    # Introduce a missing value\n    sample_data.loc[0, 'feature1'] = None\n    cleaned_data = clean_data(sample_data)\n    assert cleaned_data.isnull().sum().sum() == 0\n\ndef test_split_data(sample_data):\n    X_train, X_test, y_train, y_test = split_data(sample_data, test_size=0.2)\n    assert len(X_train) == 4\n    assert len(X_test) == 1\n    assert len(y_train) == 4\n    assert len(y_test) == 1\n\ndef test_train_model(sample_data):\n    X_train, X_test, y_train, y_test = split_data(sample_data, test_size=0.2)\n    model = train_model((X_train, X_test, y_train, y_test))\n    assert isinstance(model, RandomForestClassifier)\n\ndef test_save_model(tmp_path, sample_data):\n    X_train, X_test, y_train, y_test = split_data(sample_data, test_size=0.2)\n    model = train_model((X_train, X_test, y_train, y_test))\n    model_path = tmp_path / \"model.joblib\"\n    save_model(model, str(model_path))\n    assert os.path.exists(model_path)\n\ndef test_evaluate_model(sample_data):\n    X_train, X_test, y_train, y_test = split_data(sample_data, test_size=0.2)\n    model = train_model((X_train, X_test, y_train, y_test))\n    metrics = evaluate_model(model, (X_train, X_test, y_train, y_test))\n    assert 'accuracy' in metrics\n\ndef test_generate_report(capsys, sample_data):\n    X_train, X_test, y_train, y_test = split_data(sample_data, test_size=0.2)\n    model = train_model((X_train, X_test, y_train, y_test))\n    metrics = evaluate_model(model, (X_train, X_test, y_train, y_test))\n    generate_report(metrics)\n    captured = capsys.readouterr()\n    assert \"precision\" in captured.out\n\n# Note: The deploy_model function requires a live endpoint and is typically not tested in unit tests.\n"
+ },
+ "findings": [
+  {
+   "file": "fraud_detection/pipeline/data_preprocessing.py",
+   "cls": "X2",
+   "rule": "X2_unpinned_package",
+   "detail": "requests",
+   "line": 61
+  },
+  {
+   "file": "tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.model_training",
+   "line": 7
+  },
+  {
+   "file": "tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.model_evaluation",
+   "line": 8
+  },
+  {
+   "file": "tests/test_pipeline.py",
+   "cls": "X1",
+   "rule": "X1_unresolved_module",
+   "detail": "fraud_detection.pipeline.model_deployment",
+   "line": 9
+  }
+ ],
+ "stats": {
+  "statements": 98,
+  "functions": 9,
+  "tests": 7,
+  "asserts": 11
+ },
+ "changed": false
+}

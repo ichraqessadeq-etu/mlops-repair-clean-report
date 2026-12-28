@@ -1,0 +1,19 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_04",
+ "category": "some_fail",
+ "n_tests": 9,
+ "n_passed": 8,
+ "seconds": 7.0,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_clean_data": "PASSED",
+  "test_pipeline.py::test_feature_engineering": "PASSED",
+  "test_pipeline.py::test_split_data": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_save_model": "PASSED",
+  "test_pipeline.py::test_load_model": "PASSED",
+  "test_pipeline.py::test_deploy_model": "FAILED"
+ },
+ "tail": "=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_clean_data\nPASSED test_pipeline.py::test_feature_engineering\nPASSED test_pipeline.py::test_split_data\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_save_model\nPASSED test_pipeline.py::test_load_model\nFAILED test_pipeline.py::test_deploy_model - AssertionError: assert 'Model is...\n1 failed, 8 passed in 5.32s"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "runs/structure_first__specified/run_07",
+ "category": "collection_other",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 7.2,
+ "outcomes": {
+  "test_pipeline.py": "ERROR"
+ },
+ "tail": "\n=================================== ERRORS ====================================\n______________________ ERROR collecting test_pipeline.py ______________________\ntest_pipeline.py:10: in <module>\n    from pipeline.mlflow_logger import _flatten_metrics, log_to_mlflow\npipeline\\mlflow_logger.py:25: in <module>\n    run_name: str | None = None,\nE   TypeError: unsupported operand type(s) for |: 'type' and 'NoneType'\n=========================== short test summary info ===========================\nERROR test_pipeline.py - TypeError: unsupported operand type(s) for |: 'type'...\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 6.15s"
+}

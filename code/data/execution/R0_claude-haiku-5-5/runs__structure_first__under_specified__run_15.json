@@ -1,0 +1,20 @@
+{
+ "id": "runs/structure_first__under_specified/run_15",
+ "category": "all_pass",
+ "n_tests": 10,
+ "n_passed": 10,
+ "seconds": 4.9,
+ "outcomes": {
+  "test_pipeline.py::test_load_data": "PASSED",
+  "test_pipeline.py::test_clean_data_drops_missing_rows": "PASSED",
+  "test_pipeline.py::test_feature_engineering_standardizes": "PASSED",
+  "test_pipeline.py::test_feature_engineering_does_not_mutate_input": "PASSED",
+  "test_pipeline.py::test_feature_engineering_excludes_target": "PASSED",
+  "test_pipeline.py::test_split_data": "PASSED",
+  "test_pipeline.py::test_split_data_missing_target": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model_returns_valid_metrics": "PASSED",
+  "test_pipeline.py::test_save_and_load_model": "PASSED"
+ },
+ "tail": "=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data\nPASSED test_pipeline.py::test_clean_data_drops_missing_rows\nPASSED test_pipeline.py::test_feature_engineering_standardizes\nPASSED test_pipeline.py::test_feature_engineering_does_not_mutate_input\nPASSED test_pipeline.py::test_feature_engineering_excludes_target\nPASSED test_pipeline.py::test_split_data\nPASSED test_pipeline.py::test_split_data_missing_target\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model_returns_valid_metrics\nPASSED test_pipeline.py::test_save_and_load_model\n10 passed in 3.82s"
+}

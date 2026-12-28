@@ -1,0 +1,11 @@
+{
+ "id": "runs/structure_first__under_specified/run_08",
+ "category": "collection_import_or_name_error",
+ "n_tests": 1,
+ "n_passed": 0,
+ "seconds": 5.2,
+ "outcomes": {
+  "tests/test_pipeline.py": "ERROR"
+ },
+ "tail": "\n=================================== ERRORS ====================================\n___________________ ERROR collecting tests/test_pipeline.py ___________________\ntests\\test_pipeline.py:8: in <module>\n    from fraud_detection.pipeline.model_evaluation import load_model, evaluate_model\nfraud_detection\\pipeline\\model_evaluation.py:10: in <module>\n    def evaluate_model(model: any, X_test: pd.DataFrame, y_test: pd.Series) -> dict:\nE   NameError: name 'pd' is not defined\n=========================== short test summary info ===========================\nERROR tests/test_pipeline.py - NameError: name 'pd' is not defined\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 3.99s"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "runs/structure_first__specified/run_13",
+ "category": "all_pass",
+ "n_tests": 8,
+ "n_passed": 8,
+ "seconds": 6.7,
+ "outcomes": {
+  "tests/test_pipeline.py::test_load_data_splits_features_and_target": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_target_raises": "PASSED",
+  "tests/test_pipeline.py::test_load_data_missing_file_raises": "PASSED",
+  "tests/test_pipeline.py::test_train_model_returns_fitted_model": "PASSED",
+  "tests/test_pipeline.py::test_train_model_accepts_param_overrides": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model_returns_expected_metrics": "PASSED",
+  "tests/test_pipeline.py::test_evaluate_model_wraps_errors": "PASSED",
+  "tests/test_pipeline.py::test_log_to_mlflow_logs_params_metrics_and_model": "PASSED"
+ },
+ "tail": "........                                                                 [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_load_data_splits_features_and_target\nPASSED tests/test_pipeline.py::test_load_data_missing_target_raises\nPASSED tests/test_pipeline.py::test_load_data_missing_file_raises\nPASSED tests/test_pipeline.py::test_train_model_returns_fitted_model\nPASSED tests/test_pipeline.py::test_train_model_accepts_param_overrides\nPASSED tests/test_pipeline.py::test_evaluate_model_returns_expected_metrics\nPASSED tests/test_pipeline.py::test_evaluate_model_wraps_errors\nPASSED tests/test_pipeline.py::test_log_to_mlflow_logs_params_metrics_and_model\n8 passed in 5.65s"
+}

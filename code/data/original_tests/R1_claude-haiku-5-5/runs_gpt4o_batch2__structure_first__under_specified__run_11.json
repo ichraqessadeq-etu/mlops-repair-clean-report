@@ -1,0 +1,15 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__under_specified/run_11",
+ "category": "some_fail",
+ "n_tests": 5,
+ "n_passed": 4,
+ "seconds": 7.0,
+ "outcomes": {
+  "test_fraud_detection_pipeline.py::test_load_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_preprocess_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_split_data": "PASSED",
+  "test_fraud_detection_pipeline.py::test_train_model": "PASSED",
+  "test_fraud_detection_pipeline.py::test_evaluate_model": "FAILED"
+ },
+ "tail": ">       X_train, X_test, y_train, y_test = split_data(pd.DataFrame(X), test_size=0.2)\nE       ValueError: not enough values to unpack (expected 4, got 2)\n\ntest_fraud_detection_pipeline.py:58: ValueError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_fraud_detection_pipeline.py::test_load_data\nPASSED test_fraud_detection_pipeline.py::test_preprocess_data\nPASSED test_fraud_detection_pipeline.py::test_split_data\nPASSED test_fraud_detection_pipeline.py::test_train_model\nFAILED test_fraud_detection_pipeline.py::test_evaluate_model - ValueError: no...\n1 failed, 4 passed in 5.28s"
+}

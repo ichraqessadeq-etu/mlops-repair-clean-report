@@ -1,0 +1,13 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_19",
+ "category": "some_fail",
+ "n_tests": 3,
+ "n_passed": 2,
+ "seconds": 5.2,
+ "outcomes": {
+  "fraud_detection/tests/test_data_preprocessing.py::test_preprocess_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_split_data": "PASSED",
+  "fraud_detection/tests/test_data_preprocessing.py::test_load_data": "FAILED"
+ },
+ "tail": "            return data\n        except Exception as e:\n>           raise RuntimeError(f\"Error loading data from {file_path}: {str(e)}\")\nE           RuntimeError: Error loading data from test_data.csv: [Errno 2] No such file or directory: 'test_data.csv'\n\nfraud_detection\\pipeline\\data_preprocessing.py:10: RuntimeError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_preprocess_data\nPASSED fraud_detection/tests/test_data_preprocessing.py::test_split_data\nFAILED fraud_detection/tests/test_data_preprocessing.py::test_load_data - Run...\n1 failed, 2 passed in 3.96s"
+}

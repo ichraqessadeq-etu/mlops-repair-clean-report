@@ -1,0 +1,17 @@
+{
+ "id": "runs_ablation/structure_first_plan__under_specified/run_09",
+ "category": "all_pass",
+ "n_tests": 7,
+ "n_passed": 7,
+ "seconds": 4.8,
+ "outcomes": {
+  "test_pipeline_module.py::test_load_data": "PASSED",
+  "test_pipeline_module.py::test_preprocess_data": "PASSED",
+  "test_pipeline_module.py::test_train_model": "PASSED",
+  "test_pipeline_module.py::test_evaluate_model": "PASSED",
+  "test_pipeline_module.py::test_save_model": "PASSED",
+  "test_pipeline_module.py::test_load_model": "PASSED",
+  "test_pipeline_module.py::test_predict": "PASSED"
+ },
+ "tail": ".......                                                                  [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline_module.py::test_load_data\nPASSED test_pipeline_module.py::test_preprocess_data\nPASSED test_pipeline_module.py::test_train_model\nPASSED test_pipeline_module.py::test_evaluate_model\nPASSED test_pipeline_module.py::test_save_model\nPASSED test_pipeline_module.py::test_load_model\nPASSED test_pipeline_module.py::test_predict\n7 passed in 3.76s"
+}

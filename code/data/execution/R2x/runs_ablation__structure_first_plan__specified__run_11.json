@@ -1,0 +1,14 @@
+{
+ "id": "runs_ablation/structure_first_plan__specified/run_11",
+ "category": "some_fail",
+ "n_tests": 4,
+ "n_passed": 3,
+ "seconds": 7.9,
+ "outcomes": {
+  "tests/test_pipeline.py::test_data_loading": "PASSED",
+  "tests/test_pipeline.py::test_model_training": "PASSED",
+  "tests/test_pipeline.py::test_evaluation_metrics": "PASSED",
+  "tests/test_pipeline.py::test_concept_drift_detection": "FAILED"
+ },
+ "tail": ">       assert isinstance(drift_detected, bool)\nE       assert False\nE        +  where False = isinstance(False, bool)\n\ntests\\test_pipeline.py:55: AssertionError\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED tests/test_pipeline.py::test_data_loading\nPASSED tests/test_pipeline.py::test_model_training\nPASSED tests/test_pipeline.py::test_evaluation_metrics\nFAILED tests/test_pipeline.py::test_concept_drift_detection - assert False\n1 failed, 3 passed in 6.78s"
+}

@@ -1,0 +1,9 @@
+{
+ "id": "runs_ablation/two_call__specified/run_18",
+ "category": "no_tests_collected",
+ "n_tests": 0,
+ "n_passed": 0,
+ "seconds": 1.1,
+ "outcomes": {},
+ "tail": "\nno tests ran in 0.01s"
+}

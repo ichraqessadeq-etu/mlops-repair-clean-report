@@ -1,0 +1,18 @@
+{
+ "id": "runs_gpt4o_batch2/structure_first__specified/run_14",
+ "category": "all_pass",
+ "n_tests": 8,
+ "n_passed": 8,
+ "seconds": 16.8,
+ "outcomes": {
+  "test_pipeline.py::test_load_data_structure": "PASSED",
+  "test_pipeline.py::test_load_data_imputes_missing_values": "PASSED",
+  "test_pipeline.py::test_load_data_missing_target_raises": "PASSED",
+  "test_pipeline.py::test_check_concept_drift_no_drift": "PASSED",
+  "test_pipeline.py::test_check_concept_drift_detects_drift": "PASSED",
+  "test_pipeline.py::test_train_model": "PASSED",
+  "test_pipeline.py::test_evaluate_model": "PASSED",
+  "test_pipeline.py::test_log_to_mlflow": "PASSED"
+ },
+ "tail": "........                                                                 [100%]\n=================================== PASSES ====================================\n=========================== short test summary info ===========================\nPASSED test_pipeline.py::test_load_data_structure\nPASSED test_pipeline.py::test_load_data_imputes_missing_values\nPASSED test_pipeline.py::test_load_data_missing_target_raises\nPASSED test_pipeline.py::test_check_concept_drift_no_drift\nPASSED test_pipeline.py::test_check_concept_drift_detects_drift\nPASSED test_pipeline.py::test_train_model\nPASSED test_pipeline.py::test_evaluate_model\nPASSED test_pipeline.py::test_log_to_mlflow\n8 passed in 14.36s"
+}
